@@ -4,10 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="Proyectos, ideas y publicaciones">
-  <title>12fol · Luis Turcio</title>
+  <meta name="description" content="Introducción de los cuantificadores universal y existencial">
+  <title>Lógica de primer orden · Luis Turcio</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   
+  <script>
+    window.MathJax = {
+      tex: { 
+        inlineMath: [['$', '$'], ['\\(', '\\)']], 
+        displayMath: [['\\[', '\\]']], 
+        processEscapes: true, tags: 'ams', 
+        packages: {'[+]': ['ams']} 
+      },
+      options: { 
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code'] 
+      },
+      svg: { 
+        fontCache: 'global' 
+      }
+    };
+  </script>
+  
+<script>
+window.MathJax = window.MathJax || {};
+
+window.MathJax.tex = window.MathJax.tex || {};
+
+window.MathJax.tex.macros = {
+  real: "\\mathbb{R}",
+  nat: "\\mathbb{N}",
+  inte: "\\mathbb{Z}",
+  rac: "\\mathbb{Q}",
+  CC: "\\mathbb{C}",
+  prop : "\\mathrm{Prop}",
+  liff : "\\leftrightarrow",
+
+  abs: ["\\left|#1\\right|", 1],
+  norma: ["\\left\\lVert#1\\right\\rVert", 1],
+  set: ["\\left\\{#1\\right\\}", 1],
+
+  id: "\\operatorname{id}"
+};
+</script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  
+  
+  <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
+  <script defer src="https://tikzjax.com/v1/tikzjax.js"></script>
   
 </head>
 <body>
@@ -15,8 +59,8 @@
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
 <p class="eyebrow">Publicación · <time datetime="2026-11-26">26/11/2026</time></p>
-<h1>12fol</h1>
-
+<h1>Lógica de primer orden</h1>
+<p class="lead">Introducción de los cuantificadores universal y existencial</p>
 
 
 <nav class="toc" data-toc hidden aria-label="Índice de contenidos">
@@ -30,7 +74,100 @@
 
 
 <div class="prose" data-toc-content>
-  
+  <h2 id="introducción">Introducción</h2>
+
+<p>Con lógica de proposiciones es posible estudiar la forma de algunos enunciados
+y verificar si un argumento es válido o no. Sin embargo, esa lógica no es
+suficiente para estudiar la forma de los enunciado matemáticos. De hecho, la
+mayoría de los enunciados que veremos usan un lenguaje que no se puede capturar
+sólo con proposiciones.</p>
+
+<p>Más aún, hemos usado la parte del lenguaje que nos falta aunque no la hayamos
+hecho explícita. Por ejemplo, para decir que la suma de naturales es conmutativa
+decimos que $x+y=y+x$. Si queremos ser totalmente correctos debemos decir que
+esa relación se cumple para cualesquiera $x,y\in\nat$. Es esta última parte la
+que no puede ser capturada con proposiciones.</p>
+
+<p>Cuando escribimos algunas relaciones, por ejemplo $0&lt;x$, aparecen símbolos que
+no tienen un valor fijo. Por esa razón no podemos dar un valor de
+verdad a la relación. Podremos juzgarla hasta que asignemos un valor a $x$. Este
+tipo de símbolos se llaman <em>variables</em> y podemos distinguir dos tipos de ellas.</p>
+
+<p>Si consideramos a los naturales $\nat$ con su orden $\leq$ y formamos la frase
+“todos los elementos $x\in\nat$ satisfacen $y\leq x$”, entonces podemos notar que
+a $y$ tenemos que asignarle un valor para juzgar al enunciado que se forma. Por
+ejemplo, si $y=57$, entonces se forma el enunciado 
+“todos los elementos $x\in\nat$ satisfacen $57\leq x$” lo cual es falso ya que
+$7\in\nat$ y no satisface la relación $57\leq 7$. En cambio $x$ tiene que
+“recorrer” todos los posibles naturales, de forma que
+“todos los elementos $x\in\nat$ satisfacen $0\leq x$” pues sin importar que valor
+tenga $x$ la relación $0\leq x$ es cierta en $\nat$.</p>
+
+<p>El párrafo anterior sugiere que debemos hacer una distinción entre variables.
+Como puede verse, la diferencia radica en que una está siendo afectada por un
+cuantificador y la otra no. Las variables que son “afectadas” por un
+cuantificador se llaman <em>variables acotadas</em>. Las variables que no, se llaman
+<em>variables libres</em>. En el ejemplo del párrafo anterior, $x$ es una variable
+acotada y $y$ es una variable libre.</p>
+
+<p>Otra observación acerca del ejemplo anterior es que la verdad de la frase
+“todos los elementos $x\in\nat$ satisfacen $y\leq x$” depende del valor que demos
+a “x”. Diremos que un natural $n$ <em>satisface</em> el enunciado si
+“todos los elementos $x\in\nat$ satisfacen $y\leq n$” es cierta. En este caso el
+único natural que satisface al enunciado es $0$.</p>
+
+<p>Finalmente, debemos observar que es posible hacer afirmaciones que dependen del
+valor de algunas variables. En este caso escribiremos $\varphi(x_1,\ldots,x_n)$
+para especificar que la afirmación $\varphi$ depende de las variables $x_1$,
+$\ldots$, $x_n$. Así, $\varphi(y)$ podría ser la afirmación “todos los elementos
+$x\in\nat$ satisfacen $y\leq x$”. En este mismo ejemplo, notamos que $\varphi(0)$
+es verdadera mientras que $\varphi(57)$ es falsa.</p>
+
+<h2 id="cuantificadores">Cuantificadores</h2>
+
+<p>De manera intuitiva, afirmaciones como las de la introducción serán llamadas
+<em>fórmulas de primer orden</em>. De nuevo, no daremos una definición formal de
+fórmula, ya que requiere de muchas otras cosas técnicas. Además, leeremos la
+afirmación $\varphi(x)$ como “$x$ satisface la propiedad $\varphi$”.</p>
+
+<p>Una diferencia entre la lógica de primer orden y la de proposiciones es
+que en la primera podemos hacer afirmaciones sobre elementos de estructuras. Una
+vez que esto es posible, hay dos tipos de afirmación que no interesan: “todos
+los $x$ satisfacen $\varphi$” y “existe un $x$ que satisface $\varphi$”.</p>
+
+<p>El cuantificador universal $\forall$ sirve para capturar la primera de las
+afirmaciones del párrafo anterior. Mientras que el cuantificador existencial
+captura la segunda.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Fórmula</th>
+      <th style="text-align: left"> </th>
+      <th>Significado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">$\forall x\;\varphi(x)$</td>
+      <td style="text-align: left"> </td>
+      <td>todos los $x$ satisfacen $\varphi$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">$\exists x\;\varphi(x)$</td>
+      <td style="text-align: left"> </td>
+      <td>existe un $x$  que satisface $\varphi$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Es importante notar que este tipo de afirmaciones cambia respecto a un universo
+de discurso. Esto es, en la estructura $(\nat,\leq)$ la fórmula 
+$\forall x\;\varphi(x)$ dice “todos los naturales cumplen $\varphi$”, mientras
+que en $(\real,+,\cdot,0,1)$ dice “todos los reales cumplen $\varphi$”. Lo mismo
+sucede con el cuantificador existencial. Por ejemplo, $\exists x\;(x^2=2)$ es
+falsa en los naturales, pero es verdadera en los reales. Así, el universo de
+discurso es una parte determinante en el valor de verdad de estas afirmaciones.</p>
 
   
 
@@ -68,6 +205,21 @@
 
 </div>
 </article></main>
+  
+  <script>
+    document.querySelectorAll('script[type="text/tikz"]')
+      .forEach(script => {
+        if (script.parentElement.classList.contains('tikz-white')) {
+          return;
+        }
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'tikz-white';
+
+        script.parentNode.insertBefore(wrapper, script);
+        wrapper.appendChild(script);
+      });
+  </script>
   
   <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>
   <script src="/assets/js/main.js" defer></script>
