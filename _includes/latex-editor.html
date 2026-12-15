@@ -1,0 +1,95 @@
+
+<div class="latex-editor" data-latex-editor>
+
+  <div class="latex-editor-header">
+    <span class="latex-editor-title">
+      {{ include.title | default: "document.tex" | escape }}
+    </span>
+    <span class="latex-editor-language">LaTeX</span>
+  </div>
+
+  <form class="latex-editor-form"
+        action="https://texlive.net/cgi-bin/latexcgi"
+        method="post"
+        enctype="multipart/form-data">
+
+    <input type="hidden"
+           name="filename[]"
+           value="document.tex">
+
+    <input type="hidden"
+           name="return"
+           value="pdfjs">
+
+    <textarea
+      class="latex-editor-source"
+      name="filecontents[]"
+      aria-label="Código fuente LaTeX"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+      wrap="off">{{ include.content | strip | escape }}</textarea>
+
+    <div class="latex-editor-toolbar">
+
+      <select name="engine"
+              aria-label="Motor de compilación">
+
+        <option value="pdflatex"
+          {% if include.engine == "pdflatex" %}selected{% endif %}>
+          pdfLaTeX
+        </option>
+
+        <option value="lualatex"
+          {% if include.engine == "lualatex" %}selected{% endif %}>
+          LuaLaTeX
+        </option>
+
+        <option value="xelatex"
+          {% if include.engine == "xelatex" %}selected{% endif %}>
+          XeLaTeX
+        </option>
+
+      </select>
+
+      <button type="submit"
+              class="latex-compile">
+        Compilar
+      </button>
+
+      <button type="button"
+              data-latex-copy>
+        Copiar
+      </button>
+
+      <button type="reset">
+        Restaurar
+      </button>
+
+      <button type="button"
+              data-latex-clear>
+        Ocultar resultado
+      </button>
+
+    </div>
+
+  </form>
+
+  <div class="latex-editor-status"
+       role="status"
+       aria-live="polite"></div>
+
+  <div class="latex-editor-output" hidden>
+    <iframe
+      class="latex-editor-frame"
+      title="Resultado de la compilación LaTeX"
+      src="about:blank">
+    </iframe>
+  </div>
+
+  <p class="latex-editor-note">
+    La compilación se realiza mediante TeXLive.net.
+    El código se envía a un servidor externo.
+  </p>
+
+</div>
