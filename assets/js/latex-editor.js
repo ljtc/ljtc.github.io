@@ -40,37 +40,54 @@
 
     // Compilar el documento.
 
-    form.addEventListener("submit", event => {
+    let compilationTimer;
 
+    form.addEventListener("submit", event => {
+    
       if (compiling) {
         event.preventDefault();
         return;
       }
-
+    
       if (!source.value.trim()) {
         event.preventDefault();
         status.textContent = "El código está vacío.";
         return;
       }
-
+    
+      form.setAttribute("target", frameName);
+    
       output.hidden = false;
       compiling = true;
-
+    
       status.textContent = "Compilando documento…";
-
+    
+      clearTimeout(compilationTimer);
+    
+      compilationTimer = setTimeout(() => {
+        compiling = false;
+      
+        status.textContent =
+          "No se pudo confirmar la recepción del PDF.";
+      }, 90000);
+    
     });
+
 
     // Detectar la respuesta del servidor.
 
+    
     frame.addEventListener("load", () => {
-
+    
       if (!compiling) return;
-
+    
+      clearTimeout(compilationTimer);
+    
       compiling = false;
-
+    
       status.textContent =
         "Respuesta recibida. Consulta el resultado.";
-
+    
     });
 
     // Copiar el código fuente.
