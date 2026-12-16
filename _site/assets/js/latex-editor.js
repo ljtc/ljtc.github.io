@@ -32,8 +32,9 @@
 
     const frameName = `latex-output-${index + 1}`;
 
-    frame.name = frameName;
-    form.target = frameName;
+    frame.setAttribute("name", frameName);
+    frame.setAttribute("id", frameName);
+    form.setAttribute("target", frameName);
 
     let compiling = false;
 
