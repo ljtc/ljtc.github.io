@@ -282,3 +282,183 @@
 
 }
 
+
+/* ==========================================
+   Autocompletado LaTeX
+   ========================================== */
+
+.latex-codemirror .cm-tooltip-autocomplete {
+  background: #191b20;
+  color: #e6e6e6;
+
+  border: 1px solid #41444c;
+  border-radius: 7px;
+
+  box-shadow: 0 8px 24px #00000050;
+
+  overflow: hidden;
+}
+
+.latex-codemirror .cm-tooltip-autocomplete ul {
+  margin: 0;
+  padding: 4px;
+
+  font-family: monospace;
+  font-size: .85rem;
+
+  max-height: 300px;
+}
+
+.latex-codemirror .cm-tooltip-autocomplete ul li {
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.latex-codemirror
+.cm-tooltip-autocomplete
+ul li[aria-selected="true"] {
+  background: #35435b;
+  color: #ffffff;
+}
+
+.latex-codemirror .cm-completionLabel {
+  color: #c6a0f6;
+}
+
+.latex-codemirror .cm-completionDetail {
+  margin-left: 12px;
+  color: #a0a0a0;
+
+  font-family: sans-serif;
+  font-size: .75rem;
+  font-style: normal;
+}
+
+.latex-codemirror .cm-completionMatchedText {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.latex-codemirror .cm-completionIcon {
+  opacity: .85;
+}
+
+.latex-codemirror .cm-completionIcon-function {
+  color: #c6a0f6;
+}
+
+.latex-codemirror .cm-completionIcon-variable {
+  color: #a6da95;
+}
+
+.latex-codemirror .cm-completionIcon-class {
+  color: #8aadf4;
+}
+
+/* Campos editables de las plantillas */
+
+.latex-codemirror .cm-snippetField {
+  background: #8aadf420;
+  outline: 1px solid #8aadf470;
+}
+
+.latex-codemirror .cm-snippetFieldPosition {
+  border-left: 2px solid #8aadf4;
+}
+
+
+/* ==========================================
+   Diagnósticos LaTeX
+   ========================================== */
+
+.latex-codemirror .cm-lintRange-warning {
+
+  background-image: none;
+
+  text-decoration: underline wavy #e5c07b;
+
+  text-underline-offset: 3px;
+
+}
+
+.latex-codemirror .cm-lintRange-error {
+
+  background-image: none;
+
+  text-decoration: underline wavy #e06c75;
+
+  text-underline-offset: 3px;
+
+}
+
+
+/* Mensajes de diagnóstico */
+
+.latex-codemirror .cm-tooltip-lint {
+
+  background: #25272d;
+
+  color: #e6e6e6;
+
+  border: 1px solid #41444c;
+
+  border-radius: 6px;
+
+  font-size: .85rem;
+
+}
+
+.latex-codemirror .cm-diagnostic {
+
+  padding: 8px 12px;
+
+}
+
+.latex-codemirror .cm-diagnostic-warning {
+
+  border-left: 3px solid #e5c07b;
+
+}
+
+.latex-codemirror .cm-diagnostic-error {
+
+  border-left: 3px solid #e06c75;
+
+}
+
+.latex-codemirror .cm-diagnosticSource {
+
+  color: #a0a0a0;
+
+}
+
+
+/* Panel de problemas */
+
+.latex-codemirror .cm-panel-lint {
+
+  background: #191b20;
+
+  color: #e6e6e6;
+
+  border-top: 1px solid #34363d;
+
+}
+
+.latex-codemirror .cm-panel-lint
+li[aria-selected="true"] {
+
+  background: #35435b;
+
+  color: #ffffff;
+
+}
+
+
+/* Icono de etiquetas en autocompletado */
+
+.latex-codemirror .cm-completionIcon-constant {
+
+  color: #8aadf4;
+
+}

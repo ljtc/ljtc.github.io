@@ -5,10 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
   <meta name="description" content="Proyectos, ideas y publicaciones">
-  <title>Test · Luis Turcio</title>
+  <title>Referencias y macros en LaTeX · Luis Turcio</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   
+  <script>
+    window.MathJax = {
+      tex: { 
+        inlineMath: [['$', '$'], ['\\(', '\\)']], 
+        displayMath: [['\\[', '\\]']], 
+        processEscapes: true, tags: 'ams', 
+        packages: {'[+]': ['ams']} 
+      },
+      options: { 
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code'] 
+      },
+      svg: { 
+        fontCache: 'global' 
+      }
+    };
+  </script>
   
+<script>
+window.MathJax = window.MathJax || {};
+
+window.MathJax.tex = window.MathJax.tex || {};
+
+window.MathJax.tex.macros = {
+  real: "\\mathbb{R}",
+  nat: "\\mathbb{N}",
+  inte: "\\mathbb{Z}",
+  rac: "\\mathbb{Q}",
+  CC: "\\mathbb{C}",
+  prop : "\\mathrm{Prop}",
+  liff : "\\leftrightarrow",
+
+  abs: ["\\left|#1\\right|", 1],
+  norma: ["\\left\\lVert#1\\right\\rVert", 1],
+  set: ["\\left\\{#1\\right\\}", 1],
+
+  id: "\\operatorname{id}"
+};
+</script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  
+  
+  
+  
+  
+  <link rel="stylesheet"
+        href="/assets/css/latex-editor.css">
+  
+  <script defer
+          src="/assets/js/latex-editor.js">
+  </script>
+  
+  <script type="module"
+          src="/assets/js/latex-codemirror.js">
+  </script>
   
   
 </head>
@@ -17,7 +71,7 @@
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
 <p class="eyebrow">Publicación · <time datetime="2026-12-15">15/12/2026</time></p>
-<h1>Test</h1>
+<h1>Referencias y macros en LaTeX</h1>
 
 
 
@@ -32,18 +86,10 @@
 
 
 <div class="prose" data-toc-content>
-  
-<hr />
-<p>layout: post
-title: “Probando CodeMirror 6”
-math: true
-latex_editor: true
-—</p>
+  <h2 id="referencias-cruzadas">Referencias cruzadas</h2>
 
-<h2 id="un-ejemplo-de-álgebra-lineal">Un ejemplo de álgebra lineal</h2>
-
-<p>El siguiente documento contiene una matriz
-y una aplicación lineal.</p>
+<p>Este ejemplo permite experimentar con referencias
+y comandos personalizados.</p>
 
 <div class="latex-editor" data-latex-editor="">
 
@@ -54,40 +100,19 @@ y una aplicación lineal.</p>
     <span class="latex-editor-language">LaTeX</span>
   </div>
 
-  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-matrices" enctype="multipart/form-data">
+  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-referencias" enctype="multipart/form-data">
 
     <input type="hidden" name="filename[]" value="document.tex" />
 
     <input type="hidden" name="return" value="pdfjs" />
 
     <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass{article}
-\usepackage{amsmath,amssymb}
-
-\newcommand{\RR}{\mathbb{R}}
 
 \begin{document}
 
-Consideremos la aplicación lineal
-
-\[
-  T:\RR^2\longrightarrow\RR^2.
-\]
-
-Su matriz asociada es
-
-\[
-  A=
-  \begin{pmatrix}
-    1 &amp; 2 \\
-    3 &amp; 4
-  \end{pmatrix}.
-\]
-
-El determinante de $A$ es
-
-\[
-  \det(A)=-2.
-\]
+\section{Introducción}
+\label{sec:introduccion}
+bla.
 
 \end{document}</textarea>
 
@@ -132,7 +157,7 @@ El determinante de $A$ es
   <div class="latex-editor-status" role="status" aria-live="polite"></div>
 
   <div class="latex-editor-output" hidden="">
-    <iframe class="latex-editor-frame" id="latex-matrices" name="latex-matrices" title="Resultado de la compilación LaTeX" src="about:blank">
+    <iframe class="latex-editor-frame" id="latex-referencias" name="latex-referencias" title="Resultado de la compilación LaTeX" src="about:blank">
     </iframe>
   </div>
 

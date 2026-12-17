@@ -34,6 +34,18 @@ import {
   indentWithTab
 } from "https://esm.sh/@codemirror/commands@6";
 
+import {
+  latexCompletion
+} from "./latex-completion.js";
+
+import {
+  latexEnvironmentExtension
+} from "./latex-environments.js";
+
+import {
+  latexDiagnosticsExtension
+} from "./latex-diagnostics.js";
+
 
 /* ==========================================
    Lenguaje LaTeX
@@ -185,6 +197,12 @@ document.querySelectorAll(
         basicSetup,
 
         latexLanguage,
+
+        latexCompletion,
+
+        latexEnvironmentExtension,
+
+        latexDiagnosticsExtension,
 
         oneDark,
 
