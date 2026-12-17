@@ -164,3 +164,121 @@
   }
 
 }
+
+.latex-editor-output[hidden] {
+  display: block;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+
+/* ==========================================
+   Integración con CodeMirror 6
+   ========================================== */
+
+.latex-editor .latex-editor-source[hidden] {
+  display: none;
+}
+
+.latex-codemirror {
+  width: 100%;
+  min-width: 0;
+  background: #101114;
+}
+
+.latex-codemirror .cm-editor {
+  width: 100%;
+  max-width: 100%;
+}
+
+.latex-codemirror .cm-scroller {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.latex-codemirror .cm-line {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.latex-codemirror .cm-lineNumbers .cm-gutterElement {
+  min-width: 32px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.latex-codemirror .cm-selectionBackground {
+  background: #35435b !important;
+}
+
+
+/* Barra de información */
+
+.latex-codemirror-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 7px 14px;
+
+  background: #15161a;
+  border-top: 1px solid var(--border, #34363d);
+
+  color: var(--muted, #a0a0a0);
+
+  font-family: monospace;
+  font-size: .75rem;
+}
+
+
+/* Panel de búsqueda */
+
+.latex-codemirror .cm-search {
+  padding: 10px;
+}
+
+.latex-codemirror .cm-textfield {
+  background: #101114;
+  color: #eeeeee;
+
+  border: 1px solid #34363d;
+  border-radius: 4px;
+}
+
+.latex-codemirror .cm-button {
+  background: #25272d;
+  color: #eeeeee;
+
+  border: 1px solid #34363d;
+  border-radius: 4px;
+}
+
+.latex-codemirror .cm-button:hover {
+  background: #353840;
+}
+
+
+/* Dispositivos móviles */
+
+@media (max-width: 640px) {
+
+  .latex-codemirror .cm-editor {
+    font-size: 12px;
+  }
+
+  .latex-codemirror .cm-scroller {
+    min-height: 280px;
+    max-height: 450px;
+  }
+
+  .latex-codemirror-info {
+    font-size: .65rem;
+  }
+
+}
+

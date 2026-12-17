@@ -31,13 +31,20 @@
   <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
   <script defer src="https://tikzjax.com/v1/tikzjax.js"></script>
   {% endif %}
+  
   {% if page.latex_editor %}
+  
   <link rel="stylesheet"
         href="{{ '/assets/css/latex-editor.css' | relative_url }}">
-
+  
   <script defer
           src="{{ '/assets/js/latex-editor.js' | relative_url }}">
   </script>
+  
+  <script type="module"
+          src="{{ '/assets/js/latex-codemirror.js' | relative_url }}">
+  </script>
+  
   {% endif %}
 </head>
 <body>
