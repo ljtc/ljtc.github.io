@@ -1,3 +1,4 @@
+{% assign editor_id = include.id | default: "latex-editor-1" %}
 
 <div class="latex-editor" data-latex-editor>
 
@@ -9,17 +10,18 @@
   </div>
 
   <form class="latex-editor-form"
-        action="https://texlive.net/cgi-bin/latexcgi"
-        method="post"
-        enctype="multipart/form-data">
+      action="https://texlive.net/cgi-bin/latexcgi"
+      method="post"
+      target="{{ editor_id }}"
+      enctype="multipart/form-data">
 
     <input type="hidden"
            name="filename[]"
            value="document.tex">
 
     <input type="hidden"
-           name="return"
-           value="pdf">
+       name="return"
+       value="pdfjs">
 
     <textarea
       class="latex-editor-source"
@@ -79,9 +81,11 @@
        role="status"
        aria-live="polite"></div>
 
-  <div class="latex-editor-output" hidden>
+  <div class="latex-editor-output">
     <iframe
       class="latex-editor-frame"
+      id="{{ editor_id }}"
+      name="{{ editor_id }}"
       title="Resultado de la compilación LaTeX"
       src="about:blank">
     </iframe>

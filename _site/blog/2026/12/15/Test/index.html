@@ -93,11 +93,11 @@ directamente desde esta página.</p>
     <span class="latex-editor-language">LaTeX</span>
   </div>
 
-  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" enctype="multipart/form-data">
+  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-ejemplo-1" enctype="multipart/form-data">
 
     <input type="hidden" name="filename[]" value="document.tex" />
 
-    <input type="hidden" name="return" value="pdf" />
+    <input type="hidden" name="return" value="pdfjs" />
 
     <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass{article}
 \usepackage{amsmath,amssymb}
@@ -161,8 +161,8 @@ También podemos calcular la integral
 
   <div class="latex-editor-status" role="status" aria-live="polite"></div>
 
-  <div class="latex-editor-output" hidden="">
-    <iframe class="latex-editor-frame" title="Resultado de la compilación LaTeX" src="about:blank">
+  <div class="latex-editor-output">
+    <iframe class="latex-editor-frame" id="latex-ejemplo-1" name="latex-ejemplo-1" title="Resultado de la compilación LaTeX" src="about:blank">
     </iframe>
   </div>
 
@@ -179,16 +179,16 @@ También podemos calcular la integral
 
   <div class="latex-editor-header">
     <span class="latex-editor-title">
-      diagrama.tex
+      document.tex
     </span>
     <span class="latex-editor-language">LaTeX</span>
   </div>
 
-  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" enctype="multipart/form-data">
+  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-ejemplo-2" enctype="multipart/form-data">
 
     <input type="hidden" name="filename[]" value="document.tex" />
 
-    <input type="hidden" name="return" value="pdf" />
+    <input type="hidden" name="return" value="pdfjs" />
 
     <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass{standalone}
 \usepackage{tikz-cd}
@@ -244,8 +244,8 @@ También podemos calcular la integral
 
   <div class="latex-editor-status" role="status" aria-live="polite"></div>
 
-  <div class="latex-editor-output" hidden="">
-    <iframe class="latex-editor-frame" title="Resultado de la compilación LaTeX" src="about:blank">
+  <div class="latex-editor-output">
+    <iframe class="latex-editor-frame" id="latex-ejemplo-2" name="latex-ejemplo-2" title="Resultado de la compilación LaTeX" src="about:blank">
     </iframe>
   </div>
 

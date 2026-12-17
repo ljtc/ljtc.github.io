@@ -30,11 +30,8 @@
       "[data-latex-clear]"
     );
 
-    const frameName = `latex-output-${index + 1}`;
-
-    frame.setAttribute("name", frameName);
-    frame.setAttribute("id", frameName);
-    form.setAttribute("target", frameName);
+    const frameName = frame.name;
+    form.target = frameName;
 
     let compiling = false;
 
