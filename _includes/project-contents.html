@@ -1,0 +1,58 @@
+<nav class="project-contents" aria-labelledby="project-contents-title">
+  <h2 id="project-contents-title">Contenido</h2>
+  <ol class="project-modules">
+    {% for module in include.modules %}
+      {% assign module_number = forloop.index %}
+      <li class="project-module">
+        {% if module.topic_id %}
+          {% assign matches = site.posts | where: "topic_id", module.topic_id %}
+          <h3 class="project-module-heading">
+            <span class="project-topic-number">{{ module_number }}.</span>
+            {% if matches.size == 1 %}
+              {% assign post = matches | first %}
+              <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            {% else %}
+              <span>{{ module.title | escape }}</span>
+              <span class="project-topic-status">{% if matches.size > 1 %}ID duplicado{% else %}Próximamente{% endif %}</span>
+            {% endif %}
+          </h3>
+        {% else %}
+          <h3 class="project-module-heading"><span class="project-topic-number">{{ module_number }}.</span> {{ module.title | escape }}</h3>
+        {% endif %}
+        {% assign pp_module_index = module_number | minus: 1 %}
+        {% assign pp_single_module = include.modules | slice: pp_module_index, 1 %}
+        {% include project-progress-count.html modules=pp_single_module %}
+        {% if pp_total > 0 %}
+          <div class="project-module-progress">
+            <span>{{ pp_published }}/{{ pp_total }} publicados</span>
+            <progress class="project-progress-bar" value="{{ pp_published }}" max="{{ pp_total }}" aria-label="Progreso de {{ module.title | escape }}">{{ pp_percent }}%</progress>
+          </div>
+        {% endif %}
+        {% if module.topics and module.topics.size > 0 %}
+          <ol class="project-topics">
+            {% for topic in module.topics %}
+              {% assign matches = site.posts | where: "topic_id", topic.id %}
+              {% assign number = module_number | append: '.' | append: forloop.index %}
+              <li>
+                {% if matches.size == 1 %}
+                  {% assign post = matches | first %}
+                  <a class="project-topic-row" href="{{ post.url | relative_url }}">
+                    <span class="project-topic-number">{{ number }}</span>
+                    <span class="project-topic-title">{{ post.title | escape }}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                {% else %}
+                  <div class="project-topic-row project-topic-pending">
+                    <span class="project-topic-number">{{ number }}</span>
+                    <span class="project-topic-title">{{ topic.title | escape }}</span>
+                    <span class="project-topic-status">{% if matches.size > 1 %}ID duplicado{% else %}Próximamente{% endif %}</span>
+                  </div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

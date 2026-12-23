@@ -4,6 +4,41 @@ description: Notas sobre los cursos de álgebra superior de la facultad de cienc
 featured: true
 tags: [Math, Algebra, Clases]
 # repository: https://github.com/USUARIO/REPOSITORIO
+modules:
+- title: Lógica
+  topics:
+  - id: as-proposiciones
+    title: Proposiciones
+  - id: as-primer-orden
+    title: Primer orden
+- title: Conjuntos
+  topics:
+  - id: as-operaciones-conjuntos
+    title: Operaciones básicas
+  - id: as-union-interseccion
+    title: Unión e intersección arbitraria
+- title: Relaciones
+  topics:
+  - id: as-relaciones
+    title: Definición y tipos de relaciones
+  - id: as-equivalencia
+    title: Relaciones de equivalencia
+  - id: as-ordenes
+    title: Órdenes
+- title: Funciones
+  topics:
+  - id: as-funciones
+    title: Definición y tipos de funciones
+  - id: as-imagen-directa-inversa
+    title: Imagen directa e inversa
+- title: Naturales
+  topics:
+  - id: as-recursion
+    title: Recursión
+  - id: as-induccion
+    title: Inducción
+- title: Combinatoria
+  topic_id: as-combinatoria
 ---
 
 ## Descripción
@@ -13,22 +48,3 @@ Este proyecto consiste en dar un resumen sobre los temas de los cursos de
 estas notas incluye dar una formalización en Lean de los resultados de estos
 cursos, con esto intentamos garantizar que los resultados expuestos son
 correctos.
-
-## Temas
-- Lógica
-  - Proposiciones
-  - Primer orden
-- Conjuntos
-  - Operaciones básicas
-  - Unión e intersección arbitraria
-- Relaciones
-  - Definición y tipos de relaciones
-  - Relaciones de equivalencia
-  - Órdenes
-- Funciones
-  - Definición y tipos de funciones
-  - Imagen directa e inversa
-- Naturales
-  - Recursión
-  - Inducción
-- Combinatoria

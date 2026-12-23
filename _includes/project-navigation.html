@@ -1,0 +1,69 @@
+{% if page.topic_id and page.topic_id != empty %}
+  {% assign current_matches = site.posts | where: 'topic_id', page.topic_id %}
+  {% if current_matches.size == 1 %}
+    {% for nav_project in site.projects %}
+      {% assign nav_found = false %}
+      {% assign nav_previous = nil %}
+      {% assign nav_next = nil %}
+      {% assign nav_last = nil %}
+      {% assign nav_last_number = '' %}
+      {% for nav_module in nav_project.modules %}
+        {% assign nav_module_number = forloop.index %}
+        {% assign nav_entries = nav_module.topics %}
+        {% unless nav_entries %}{% assign nav_entries = '' | split: ',' %}{% endunless %}
+        {% if nav_module.topic_id %}
+          {% assign nav_entries = nav_entries | unshift: nav_module %}
+        {% endif %}
+        {% for nav_entry in nav_entries %}
+          {% assign nav_id = nav_entry.topic_id | default: nav_entry.id %}
+          {% if nav_id == nil or nav_id == empty %}{% continue %}{% endif %}
+          {% assign nav_number = nav_module_number %}
+          {% unless nav_entry.topic_id %}
+            {% assign nav_index = forloop.index %}
+            {% if nav_module.topic_id %}{% assign nav_index = nav_index | minus: 1 %}{% endif %}
+            {% assign nav_number = nav_module_number | append: '.' | append: nav_index %}
+          {% endunless %}
+          {% assign nav_matches = site.posts | where: 'topic_id', nav_id %}
+          {% if nav_matches.size != 1 %}{% continue %}{% endif %}
+          {% assign nav_post = nav_matches | first %}
+          {% if nav_id == page.topic_id %}
+            {% unless nav_found %}
+              {% assign nav_found = true %}
+              {% assign nav_current_number = nav_number %}
+              {% assign nav_current_module = nav_module.title %}
+              {% assign nav_previous = nav_last %}
+              {% assign nav_previous_number = nav_last_number %}
+            {% endunless %}
+          {% elsif nav_found %}
+            {% if nav_next == nil %}
+              {% assign nav_next = nav_post %}
+              {% assign nav_next_number = nav_number %}
+            {% endif %}
+          {% else %}
+            {% assign nav_last = nav_post %}
+            {% assign nav_last_number = nav_number %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% if nav_found %}
+        {% if include.position == 'top' %}
+          <nav class="project-breadcrumb" aria-label="Ruta en {{ nav_project.title | escape }}">
+            <a href="{{ '/proyectos/' | relative_url }}">Proyectos</a><span aria-hidden="true"> / </span>
+            <a href="{{ nav_project.url | relative_url }}">{{ nav_project.title | escape }}</a><span aria-hidden="true"> / </span>
+            <span>{{ nav_current_module | escape }} · Tema {{ nav_current_number }}</span>
+          </nav>
+        {% else %}
+          <nav class="project-sequence" aria-label="Navegación en {{ nav_project.title | escape }}">
+            <p class="eyebrow">CONTINUAR LEYENDO</p>
+            <h2>{{ nav_project.title | escape }}</h2>
+            <a class="project-sequence-index" href="{{ nav_project.url | relative_url }}#project-contents-title">Volver al índice del proyecto</a>
+            <div class="project-sequence-grid">
+              {% if nav_previous %}<a class="project-sequence-prev" rel="prev" href="{{ nav_previous.url | relative_url }}"><small>← Anterior · {{ nav_previous_number }}</small><strong>{{ nav_previous.title | escape }}</strong></a>{% endif %}
+              {% if nav_next %}<a class="project-sequence-next" rel="next" href="{{ nav_next.url | relative_url }}"><small>Siguiente · {{ nav_next_number }} →</small><strong>{{ nav_next.title | escape }}</strong></a>{% endif %}
+            </div>
+          </nav>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endif %}

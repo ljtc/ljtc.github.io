@@ -1,0 +1,11 @@
+{%- if pp_matches.size == 1 -%}
+  {%- assign pp_published = pp_published | plus: 1 -%}
+  {%- assign pp_post = pp_matches | first -%}
+  {%- if pp_latest == nil or pp_post.date > pp_latest.date -%}
+    {%- assign pp_latest = pp_post -%}
+  {%- endif -%}
+{%- elsif pp_matches.size > 1 -%}
+  {%- assign pp_conflicts = pp_conflicts | plus: 1 -%}
+{%- else -%}
+  {%- assign pp_pending = pp_pending | plus: 1 -%}
+{%- endif -%}

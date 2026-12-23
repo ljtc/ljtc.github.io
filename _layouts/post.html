@@ -3,6 +3,7 @@ layout: default
 ---
 <article class="article">
 <a class="back-link" href="{{ '/blog/' | relative_url }}">← Volver a las notas</a>
+{% include project-navigation.html position="top" %}
 <p class="eyebrow">Publicación · <time datetime="{{ page.date | date: '%Y-%m-%d'}}">{{ page.date | date: '%d/%m/%Y' }}</time></p>
 <h1>{{ page.title | escape }}</h1>
 {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
@@ -11,4 +12,5 @@ layout: default
   {{ content }}
   {% include comments.html %}
 </div>
+{% include project-navigation.html position="bottom" %}
 </article>

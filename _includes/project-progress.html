@@ -1,0 +1,21 @@
+{% include project-progress-count.html modules=include.modules %}
+{% if pp_total > 0 %}
+<div class="project-progress{% if include.compact %} project-progress-compact{% endif %}">
+  <div class="project-progress-line">
+    <span>{% if pp_published == pp_total %}Completo{% elsif pp_published == 0 %}Planificado{% else %}En desarrollo{% endif %}</span>
+    <strong>{{ pp_percent }}%</strong>
+  </div>
+  <progress class="project-progress-bar" value="{{ pp_published }}" max="{{ pp_total }}" aria-label="Progreso de publicación">{{ pp_percent }}%</progress>
+  {% if include.compact %}
+    <span class="project-progress-meta">{{ pp_published }} de {{ pp_total }} temas publicados</span>
+  {% else %}
+    <div class="project-progress-stats">
+      <span><strong>{{ include.modules.size }}</strong> Módulos</span>
+      <span><strong>{{ pp_published }}/{{ pp_total }}</strong> Publicados</span>
+      <span><strong>{{ pp_pending }}</strong> Pendientes</span>
+    </div>
+    {% if pp_latest %}<div class="project-progress-meta">Última publicación: <a href="{{ pp_latest.url | relative_url }}">{{ pp_latest.title | escape }}</a> · {{ pp_latest.date | date: '%d/%m/%Y' }}</div>{% endif %}
+  {% endif %}
+  {% if pp_conflicts > 0 %}<span class="project-progress-meta">{{ pp_conflicts }} tema(s) con ID duplicado o inválido</span>{% endif %}
+</div>
+{% endif %}

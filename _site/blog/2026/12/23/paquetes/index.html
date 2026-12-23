@@ -77,6 +77,190 @@ window.MathJax.tex.macros = {
   <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
+
+  
+  
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+        
+          <nav class="project-breadcrumb" aria-label="Ruta en Un poco de LaTeX">
+            <a href="/proyectos/">Proyectos</a><span aria-hidden="true"> / </span>
+            <a href="/proyectos/latex/">Un poco de LaTeX</a><span aria-hidden="true"> / </span>
+            <span>Paquetes · Tema 1</span>
+          </nav>
+        
+      
+    
+  
+
+
 <p class="eyebrow">Publicación · <time datetime="2026-12-23">23/12/2026</time></p>
 <h1>Algunos paquetes de LaTeX</h1>
 
@@ -99,11 +283,13 @@ escribir un documento es recomendable cargar ciertos paquetes. Se recomienda
 cargar la menor cantidad de paquetes posible para evitar conflictos o tener
 errores que sean difíciles de interpretar.</p>
 
+<h3 id="mathtools">mathtools</h3>
+
 <p>Un paquete que suele ser usado en todos los documentos es <code class="language-plaintext highlighter-rouge">amsmath</code>. Sin
 embargo, aquí no recomendaremos usar ese paquete, ya que como muchas otras cosas
 de la AMS tiene errores que son conocidos desde hace muchos años y por alguna
 razón no corrigen. Como ejemplo de uno de los errores del paquete veamos el
-siguiente ejemplo.</p>
+siguiente ejemplo:</p>
 
 <div class="latex-editor" data-latex-editor="">
 
@@ -230,6 +416,198 @@ siguiente ejemplo.</p>
 
 </div>
 
+<p>El paquete que recomendamos usar aquí es <code class="language-plaintext highlighter-rouge">mathtools</code>. Este paquete carga
+<code class="language-plaintext highlighter-rouge">amsmath</code>, corrige los errores conocidos y agrega nuevas funciones. Si en el
+cuadro de LaTeX de arriba se sustituye <code class="language-plaintext highlighter-rouge">\usepackage{amsmath}</code> por
+<code class="language-plaintext highlighter-rouge">\usepackage{mathtools}</code>, se podrá ver que el pdf de salida tiene el resultado
+esperado.</p>
+
+<p>Una de las principales funciones de este paquete es que nos permite usar
+ambientes para ecuaciones aisladas.</p>
+
+<ul>
+  <li>equation, equation*</li>
+  <li>align, align*</li>
+  <li>gather, gather*</li>
+  <li>alignat, alignat*</li>
+  <li>multline, multline*</li>
+  <li>flalign, flalign*</li>
+  <li>split</li>
+</ul>
+
+<p>Aquí una demostración de cómo se usa cada uno de ellos y el resultado que
+produce. Las versiones con estrella sirven para que no haya enumeración en las
+ecuaciones.</p>
+
+<div class="latex-editor" data-latex-editor="">
+
+  <div class="latex-editor-header">
+    <span class="latex-editor-title">
+      document.tex
+    </span>
+    <span class="latex-editor-language">LaTeX</span>
+
+    <button type="button" class="latex-fullscreen-toggle" data-latex-fullscreen="" aria-label="Ampliar editor" aria-pressed="false" title="Pantalla completa">
+
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+        <path d="M8 3H3v5" />
+        <path d="M16 3h5v5" />
+        <path d="M21 16v5h-5" />
+        <path d="M3 16v5h5" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="latex-view-controls" hidden="">
+
+    <div class="latex-view-modes" role="group" aria-label="Modo de visualización">
+
+      <button type="button" data-latex-view="code" aria-pressed="false">
+        Código
+      </button>
+
+      <button type="button" data-latex-view="split" aria-pressed="true">
+        Dividida
+      </button>
+
+      <button type="button" data-latex-view="pdf" aria-pressed="false">
+        PDF
+      </button>
+
+    </div>
+
+    <span class="latex-fullscreen-hint">
+      Esc para salir
+    </span>
+
+  </div>
+
+  <div class="latex-workspace">
+
+    <div class="latex-workspace-code">
+      <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="ams-env" enctype="multipart/form-data">
+
+        <input type="hidden" name="filename[]" value="document.tex" />
+
+        <input type="hidden" name="return" value="pdfjs" />
+
+        <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass{article}
+\usepackage{mathtools}
+
+\begin{document}
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{equation}
+  x = y.
+\end{equation}
+
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{align}
+  a &amp; = b &amp;&amp; \text{justificación}\\
+  &amp; = c &amp;&amp; \text{justificación}
+\end{align}
+
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{gather}
+  x = y\\
+  z = w.
+\end{gather}
+
+
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{alignat}{2}
+ x &amp;= y &amp;\qquad a &amp;= b\\
+ z &amp;= w &amp; c &amp;= d.
+\end{alignat}
+
+
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{multline}
+a+b+c+d+e+f\\
++i+j+k+l+m+n.
+\end{multline}
+
+
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{flalign}
+a_{11} + b_{11}&amp; = c_{11}&amp;
+a_{12}&amp; =b_{12}\\
+b_{21}&amp; = c_{21}&amp;
+a_{22}&amp; =b_{22}+c_{22}.
+\end{flalign}
+
+
+Una línea de texto para hacer evidente la separación de los ambientes,
+\begin{equation}
+\begin{split}
+a&amp; =b+c-d\\
+&amp; \quad +e-f\\
+&amp; =i.
+\end{split}
+\end{equation}
+
+\end{document}</textarea>
+
+        <div class="latex-editor-toolbar">
+
+          <select name="engine" aria-label="Motor de compilación">
+
+            <option value="pdflatex">
+              pdfLaTeX
+            </option>
+
+            <option value="lualatex" selected="">
+              LuaLaTeX
+            </option>
+
+            <option value="xelatex">
+              XeLaTeX
+            </option>
+
+          </select>
+
+          <button type="submit" class="latex-compile">
+            Compilar
+          </button>
+
+          <button type="button" data-latex-copy="">
+            Copiar
+          </button>
+
+          <button type="reset">
+            Restaurar
+          </button>
+
+          <button type="button" data-latex-clear="">
+            Ocultar resultado
+          </button>
+
+        </div>
+
+      </form>
+
+      <div class="latex-editor-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="latex-workspace-divider" role="separator" tabindex="0" aria-label="Redimensionar paneles" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50">
+    </div>
+
+    <div class="latex-workspace-preview">
+      <div class="latex-editor-output" hidden="">
+        <iframe class="latex-editor-frame" id="ams-env" name="ams-env" title="Resultado de la compilación LaTeX" src="about:blank">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="latex-editor-note">
+    La compilación se realiza mediante TeXLive.net.
+    El código se envía a un servidor externo.
+  </p>
+
+</div>
+
 
   
 
@@ -266,6 +644,194 @@ siguiente ejemplo.</p>
 
 
 </div>
+
+  
+  
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+        
+          <nav class="project-sequence" aria-label="Navegación en Un poco de LaTeX">
+            <p class="eyebrow">CONTINUAR LEYENDO</p>
+            <h2>Un poco de LaTeX</h2>
+            <a class="project-sequence-index" href="/proyectos/latex/#project-contents-title">Volver al índice del proyecto</a>
+            <div class="project-sequence-grid">
+              
+              
+            </div>
+          </nav>
+        
+      
+    
+  
+
+
 </article></main>
   
   <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>

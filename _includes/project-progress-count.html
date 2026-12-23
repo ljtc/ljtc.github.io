@@ -1,0 +1,25 @@
+{%- assign pp_total = 0 -%}
+{%- assign pp_published = 0 -%}
+{%- assign pp_pending = 0 -%}
+{%- assign pp_conflicts = 0 -%}
+{%- assign pp_latest = nil -%}
+{%- for pp_module in include.modules -%}
+  {%- if pp_module.topic_id and pp_module.topic_id != empty -%}
+    {%- assign pp_total = pp_total | plus: 1 -%}
+    {%- assign pp_matches = site.posts | where: "topic_id", pp_module.topic_id -%}
+    {%- include project-progress-match.html -%}
+  {%- endif -%}
+  {%- for pp_topic in pp_module.topics -%}
+    {%- assign pp_total = pp_total | plus: 1 -%}
+    {%- assign pp_matches = site.posts | where: "topic_id", pp_topic.id -%}
+    {%- if pp_topic.id == nil or pp_topic.id == empty -%}
+      {%- assign pp_conflicts = pp_conflicts | plus: 1 -%}
+    {%- else -%}
+      {%- include project-progress-match.html -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign pp_percent = 0 -%}
+{%- if pp_total > 0 -%}
+  {%- assign pp_percent = pp_published | times: 100.0 | divided_by: pp_total | round -%}
+{%- endif -%}
