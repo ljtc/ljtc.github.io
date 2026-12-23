@@ -270,6 +270,12 @@ document.querySelectorAll(
 
     });
 
+    editor.addEventListener("latex:resize", () => {
+
+    view.requestMeasure();
+
+});
+
   } catch (error) {
 
     container.remove();

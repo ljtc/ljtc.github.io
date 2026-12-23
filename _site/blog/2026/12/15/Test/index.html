@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
   <meta name="description" content="Proyectos, ideas y publicaciones">
-  <title>Análisis sintáctico de LaTeX · Luis Turcio</title>
+  <title>Prueba de pantalla completa · Luis Turcio</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   
   <script>
@@ -52,12 +52,19 @@ window.MathJax.tex.macros = {
   
   
   
-  
+
   <link rel="stylesheet"
         href="/assets/css/latex-editor.css">
   
+  <link rel="stylesheet"
+        href="/assets/css/latex-fullscreen.css">
+  
   <script defer
           src="/assets/js/latex-editor.js">
+  </script>
+  
+  <script defer
+          src="/assets/js/latex-fullscreen.js">
   </script>
   
   <script type="module"
@@ -71,7 +78,7 @@ window.MathJax.tex.macros = {
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
 <p class="eyebrow">Publicación · <time datetime="2026-12-15">15/12/2026</time></p>
-<h1>Análisis sintáctico de LaTeX</h1>
+<h1>Prueba de pantalla completa</h1>
 
 
 
@@ -86,13 +93,10 @@ window.MathJax.tex.macros = {
 
 
 <div class="prose" data-toc-content>
-  <h2 id="aplicaciones-lineales">Aplicaciones lineales</h2>
+  <h2 id="editor-latex">Editor LaTeX</h2>
 
-<p>Este ejemplo permite experimentar con el análisis
-sintáctico y la navegación a definiciones.</p>
-
-<p>Pulsa Ctrl + clic sobre una macro o una referencia
-para desplazarte hasta su definición.</p>
+<p>El siguiente ejemplo permite comprobar
+el modo de pantalla completa.</p>
 
 <div class="latex-editor" data-latex-editor="">
 
@@ -101,135 +105,151 @@ para desplazarte hasta su definición.</p>
       document.tex
     </span>
     <span class="latex-editor-language">LaTeX</span>
+
+    <button type="button" class="latex-fullscreen-toggle" data-latex-fullscreen="" aria-label="Ampliar editor" aria-pressed="false" title="Pantalla completa">
+
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+        <path d="M8 3H3v5" />
+        <path d="M16 3h5v5" />
+        <path d="M21 16v5h-5" />
+        <path d="M3 16v5h5" />
+      </svg>
+    </button>
   </div>
 
-  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-analisis-sintactico" enctype="multipart/form-data">
+  <div class="latex-view-controls" hidden="">
 
-    <input type="hidden" name="filename[]" value="document.tex" />
+    <div class="latex-view-modes" role="group" aria-label="Modo de visualización">
 
-    <input type="hidden" name="return" value="pdfjs" />
+      <button type="button" data-latex-view="code" aria-pressed="false">
+        Código
+      </button>
 
-    <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass{article}
+      <button type="button" data-latex-view="split" aria-pressed="true">
+        Dividida
+      </button>
+
+      <button type="button" data-latex-view="pdf" aria-pressed="false">
+        PDF
+      </button>
+
+    </div>
+
+    <span class="latex-fullscreen-hint">
+      Esc para salir
+    </span>
+
+  </div>
+
+  <div class="latex-workspace">
+
+    <div class="latex-workspace-code">
+      <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-fullscreen-demo" enctype="multipart/form-data">
+
+        <input type="hidden" name="filename[]" value="document.tex" />
+
+        <input type="hidden" name="return" value="pdfjs" />
+
+        <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass[12pt]{article}
 
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{hyperref}
 
 \newcommand{\RR}{\mathbb{R}}
-\newcommand{\vect}[1]{\mathbf{#1}}
-\newcommand{\norma}[1]{\left\lVert#1\right\rVert}
-\newcommand{\funcion}[3]{#1:#2\longrightarrow#3}
 
 \newtheorem{theorem}{Teorema}
-\newtheorem{definition}{Definición}
 
 \begin{document}
 
-\section{Aplicaciones lineales}
-\label{sec:aplicaciones}
+\section{Álgebra lineal}
 
-\begin{definition}
-\label{def:lineal}
-
-Una aplicación $\funcion{T}{\RR^n}{\RR^m}$
-es lineal si
-
-\begin{equation}
-\label{eq:linealidad}
-T(a\vect{u}+b\vect{v})
-=
-aT(\vect{u})+bT(\vect{v}).
-\end{equation}
-
-\end{definition}
+Sea $V$ un espacio vectorial sobre $\RR$.
 
 \begin{theorem}
-\label{thm:matriz}
+\label{thm:dimension}
 
-Toda matriz $A$ de tamaño $m\times n$
-determina una aplicación lineal
-
-\[
-  T(\vect{x})=A\vect{x}.
-\]
+Si $V$ tiene dimensión finita, entonces
+todas sus bases tienen la misma cardinalidad.
 
 \end{theorem}
 
-\begin{proof}
+\section{Matrices}
 
-Por las propiedades del producto matricial,
-
-\begin{align*}
-T(a\vect{u}+b\vect{v})
-  &amp;= A(a\vect{u}+b\vect{v}) \\
-  &amp;= aA\vect{u}+bA\vect{v} \\
-  &amp;= aT(\vect{u})+bT(\vect{v}).
-\end{align*}
-
-\end{proof}
-
-Por la definición \ref{def:lineal}
-y el teorema \ref{thm:matriz},
-se cumple la ecuación \eqref{eq:linealidad}.
-
-Por ejemplo, consideremos
+Consideremos la matriz
 
 \[
-A=
+A =
 \begin{pmatrix}
   1 &amp; 2 \\
   3 &amp; 4
 \end{pmatrix}.
 \]
 
-% Prueba aquí los diagnósticos sintácticos.
+Su determinante es
 
+\[
+\det A = 4 - 6 = -2.
+\]
 
+\section{Conclusiones}
+
+El teorema \ref{thm:dimension}
+permite definir la dimensión de un
+espacio vectorial.
 
 \end{document}</textarea>
 
-    <div class="latex-editor-toolbar">
+        <div class="latex-editor-toolbar">
 
-      <select name="engine" aria-label="Motor de compilación">
+          <select name="engine" aria-label="Motor de compilación">
 
-        <option value="pdflatex" selected="">
-          pdfLaTeX
-        </option>
+            <option value="pdflatex">
+              pdfLaTeX
+            </option>
 
-        <option value="lualatex">
-          LuaLaTeX
-        </option>
+            <option value="lualatex" selected="">
+              LuaLaTeX
+            </option>
 
-        <option value="xelatex">
-          XeLaTeX
-        </option>
+            <option value="xelatex">
+              XeLaTeX
+            </option>
 
-      </select>
+          </select>
 
-      <button type="submit" class="latex-compile">
-        Compilar
-      </button>
+          <button type="submit" class="latex-compile">
+            Compilar
+          </button>
 
-      <button type="button" data-latex-copy="">
-        Copiar
-      </button>
+          <button type="button" data-latex-copy="">
+            Copiar
+          </button>
 
-      <button type="reset">
-        Restaurar
-      </button>
+          <button type="reset">
+            Restaurar
+          </button>
 
-      <button type="button" data-latex-clear="">
-        Ocultar resultado
-      </button>
+          <button type="button" data-latex-clear="">
+            Ocultar resultado
+          </button>
 
+        </div>
+
+      </form>
+
+      <div class="latex-editor-status" role="status" aria-live="polite"></div>
     </div>
 
-  </form>
+    <div class="latex-workspace-divider" role="separator" tabindex="0" aria-label="Redimensionar paneles" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50">
+    </div>
 
-  <div class="latex-editor-status" role="status" aria-live="polite"></div>
+    <div class="latex-workspace-preview">
+      <div class="latex-editor-output" hidden="">
+        <iframe class="latex-editor-frame" id="latex-fullscreen-demo" name="latex-fullscreen-demo" title="Resultado de la compilación LaTeX" src="about:blank">
+        </iframe>
+      </div>
+    </div>
 
-  <div class="latex-editor-output" hidden="">
-    <iframe class="latex-editor-frame" id="latex-analisis-sintactico" name="latex-analisis-sintactico" title="Resultado de la compilación LaTeX" src="about:blank">
-    </iframe>
   </div>
 
   <p class="latex-editor-note">

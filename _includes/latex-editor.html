@@ -7,88 +7,168 @@
       {{ include.title | default: "document.tex" | escape }}
     </span>
     <span class="latex-editor-language">LaTeX</span>
+
+    <button
+      type="button"
+      class="latex-fullscreen-toggle"
+      data-latex-fullscreen
+      aria-label="Ampliar editor"
+      aria-pressed="false"
+      title="Pantalla completa">
+
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+
+        <path d="M8 3H3v5"/>
+        <path d="M16 3h5v5"/>
+        <path d="M21 16v5h-5"/>
+        <path d="M3 16v5h5"/>
+      </svg>
+    </button>
   </div>
 
-  <form class="latex-editor-form"
-      action="https://texlive.net/cgi-bin/latexcgi"
-      method="post"
-      target="{{ editor_id }}"
-      enctype="multipart/form-data">
+  <div class="latex-view-controls" hidden>
 
-    <input type="hidden"
-           name="filename[]"
-           value="document.tex">
+    <div class="latex-view-modes"
+         role="group"
+         aria-label="Modo de visualización">
 
-    <input type="hidden"
-       name="return"
-       value="pdfjs">
-
-    <textarea
-      class="latex-editor-source"
-      name="filecontents[]"
-      aria-label="Código fuente LaTeX"
-      spellcheck="false"
-      autocapitalize="off"
-      autocomplete="off"
-      wrap="off">{{ include.content | strip | escape }}</textarea>
-
-    <div class="latex-editor-toolbar">
-
-      <select name="engine"
-              aria-label="Motor de compilación">
-
-        <option value="pdflatex"
-          {% if include.engine == "pdflatex" %}selected{% endif %}>
-          pdfLaTeX
-        </option>
-
-        <option value="lualatex"
-          {% if include.engine == "lualatex" %}selected{% endif %}>
-          LuaLaTeX
-        </option>
-
-        <option value="xelatex"
-          {% if include.engine == "xelatex" %}selected{% endif %}>
-          XeLaTeX
-        </option>
-
-      </select>
-
-      <button type="submit"
-              class="latex-compile">
-        Compilar
+      <button
+        type="button"
+        data-latex-view="code"
+        aria-pressed="false">
+        Código
       </button>
 
-      <button type="button"
-              data-latex-copy>
-        Copiar
+      <button
+        type="button"
+        data-latex-view="split"
+        aria-pressed="true">
+        Dividida
       </button>
 
-      <button type="reset">
-        Restaurar
-      </button>
-
-      <button type="button"
-              data-latex-clear>
-        Ocultar resultado
+      <button
+        type="button"
+        data-latex-view="pdf"
+        aria-pressed="false">
+        PDF
       </button>
 
     </div>
 
-  </form>
+    <span class="latex-fullscreen-hint">
+      Esc para salir
+    </span>
 
-  <div class="latex-editor-status"
-       role="status"
-       aria-live="polite"></div>
+  </div>
 
-  <div class="latex-editor-output" hidden>
-    <iframe
-      class="latex-editor-frame"
-      id="{{ editor_id }}"
-      name="{{ editor_id }}"
-      title="Resultado de la compilación LaTeX"
-      src="about:blank">
-    </iframe>
+  <div class="latex-workspace">
+
+    <div class="latex-workspace-code">
+      <form class="latex-editor-form"
+          action="https://texlive.net/cgi-bin/latexcgi"
+          method="post"
+          target="{{ editor_id }}"
+          enctype="multipart/form-data">
+
+        <input type="hidden"
+               name="filename[]"
+               value="document.tex">
+
+        <input type="hidden"
+           name="return"
+           value="pdfjs">
+
+        <textarea
+          class="latex-editor-source"
+          name="filecontents[]"
+          aria-label="Código fuente LaTeX"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          wrap="off">{{ include.content | strip | escape }}</textarea>
+
+        <div class="latex-editor-toolbar">
+
+          <select name="engine"
+                  aria-label="Motor de compilación">
+
+            <option value="pdflatex"
+              {% if include.engine == "pdflatex" %}selected{% endif %}>
+              pdfLaTeX
+            </option>
+
+            <option value="lualatex"
+              {% if include.engine == "lualatex" %}selected{% endif %}>
+              LuaLaTeX
+            </option>
+
+            <option value="xelatex"
+              {% if include.engine == "xelatex" %}selected{% endif %}>
+              XeLaTeX
+            </option>
+
+          </select>
+
+          <button type="submit"
+                  class="latex-compile">
+            Compilar
+          </button>
+
+          <button type="button"
+                  data-latex-copy>
+            Copiar
+          </button>
+
+          <button type="reset">
+            Restaurar
+          </button>
+
+          <button type="button"
+                  data-latex-clear>
+            Ocultar resultado
+          </button>
+
+        </div>
+
+      </form>
+
+      <div class="latex-editor-status"
+           role="status"
+           aria-live="polite"></div>
+    </div>
+
+    <div
+      class="latex-workspace-divider"
+      role="separator"
+      tabindex="0"
+      aria-label="Redimensionar paneles"
+      aria-orientation="vertical"
+      aria-valuemin="25"
+      aria-valuemax="75"
+      aria-valuenow="50">
+    </div>
+
+    <div class="latex-workspace-preview">
+      <div class="latex-editor-output" hidden>
+        <iframe
+          class="latex-editor-frame"
+          id="{{ editor_id }}"
+          name="{{ editor_id }}"
+          title="Resultado de la compilación LaTeX"
+          src="about:blank">
+        </iframe>
+      </div>
+    </div>
+
   </div>
 
   <p class="latex-editor-note">

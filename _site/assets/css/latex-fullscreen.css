@@ -1,0 +1,598 @@
+
+/* ==========================================
+   Pantalla completa del editor LaTeX
+   ========================================== */
+
+
+/* ==========================================
+   Botón de ampliación
+   ========================================== */
+
+.latex-fullscreen-toggle {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 30px;
+
+  height: 30px;
+
+  padding: 5px;
+
+  margin: 0;
+
+  background: transparent;
+
+  color: #abb2bf;
+
+  border: 1px solid transparent;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+}
+
+
+.latex-fullscreen-toggle:hover {
+
+  background: #292c34;
+
+  color: #ffffff;
+
+}
+
+
+.latex-fullscreen-toggle:focus-visible {
+
+  outline: 1px solid #8aadf4;
+
+}
+
+
+/* ==========================================
+   Estado normal
+   ========================================== */
+
+.latex-workspace {
+
+  --latex-code-width: 50%;
+
+  min-width: 0;
+
+}
+
+
+.latex-workspace-code,
+
+.latex-workspace-preview {
+
+  min-width: 0;
+
+}
+
+
+.latex-workspace-divider {
+
+  display: none;
+
+}
+
+
+.latex-view-controls[hidden] {
+
+  display: none !important;
+
+}
+
+
+/* ==========================================
+   Contenedor ampliado
+   ========================================== */
+
+.latex-editor.is-expanded {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 10000;
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  height: 100vh;
+
+  height: 100dvh;
+
+  max-width: none;
+
+  max-height: none;
+
+  margin: 0;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 0;
+
+  background: #101114;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+}
+
+
+.latex-editor:fullscreen {
+
+  width: 100%;
+
+  height: 100%;
+
+  background: #101114;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-editor-header {
+
+  flex-shrink: 0;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-editor-note {
+
+  display: none;
+
+}
+
+
+/* ==========================================
+   Controles de visualización
+   ========================================== */
+
+.latex-view-controls {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 6px 12px;
+
+  background: #191b20;
+
+  border-bottom: 1px solid #34363d;
+
+  flex-shrink: 0;
+
+}
+
+
+.latex-view-modes {
+
+  display: flex;
+
+  gap: 4px;
+
+}
+
+
+.latex-view-modes button {
+
+  padding: 5px 12px;
+
+  background: transparent;
+
+  color: #abb2bf;
+
+  border: 1px solid transparent;
+
+  border-radius: 4px;
+
+  font: inherit;
+
+  font-size: .8rem;
+
+  cursor: pointer;
+
+}
+
+
+.latex-view-modes button:hover {
+
+  background: #292c34;
+
+}
+
+
+.latex-view-modes button[aria-pressed="true"] {
+
+  background: #35435b;
+
+  color: #ffffff;
+
+}
+
+
+.latex-fullscreen-hint {
+
+  color: #8b9199;
+
+  font-size: .75rem;
+
+}
+
+
+/* ==========================================
+   Espacio de trabajo
+   ========================================== */
+
+.latex-editor.is-expanded
+.latex-workspace {
+
+  display: grid;
+
+  grid-template-columns:
+
+    minmax(0, var(--latex-code-width))
+
+    6px
+
+    minmax(0, 1fr);
+
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-workspace-code {
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 0;
+
+  overflow: auto;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-workspace-preview {
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #292c32;
+
+}
+
+
+/* ==========================================
+   Separador
+   ========================================== */
+
+.latex-editor.is-expanded
+.latex-workspace-divider {
+
+  display: block;
+
+  position: relative;
+
+  background: #34363d;
+
+  cursor: col-resize;
+
+  touch-action: none;
+
+}
+
+
+.latex-workspace-divider:hover,
+
+.latex-workspace-divider:focus-visible,
+
+.latex-editor.is-resizing
+.latex-workspace-divider {
+
+  background: #668ec0;
+
+}
+
+
+.latex-workspace-divider::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+
+  left: 50%;
+
+  width: 2px;
+
+  height: 30px;
+
+  border-radius: 2px;
+
+  background: #8b9199;
+
+  transform: translate(-50%, -50%);
+
+}
+
+
+.latex-editor.is-resizing {
+
+  user-select: none;
+
+}
+
+
+.latex-editor.is-resizing iframe {
+
+  pointer-events: none;
+
+}
+
+
+/* ==========================================
+   Formulario y CodeMirror
+   ========================================== */
+
+.latex-editor.is-expanded
+.latex-editor-form {
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  min-height: 0;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-codemirror {
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  min-height: 0;
+
+  overflow: hidden;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-codemirror .cm-editor {
+
+  flex: 1;
+
+  height: 100%;
+
+  min-height: 0;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-codemirror .cm-scroller {
+
+  min-height: 0 !important;
+
+  max-height: none !important;
+
+  overflow: auto;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-editor-toolbar {
+
+  flex-shrink: 0;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-editor-source:not([hidden]) {
+
+  flex: 1;
+
+  min-height: 0;
+
+  resize: none;
+
+}
+
+
+/* ==========================================
+   Visor PDF
+   ========================================== */
+
+.latex-editor.is-expanded
+.latex-editor-output:not([hidden]) {
+
+  display: flex;
+
+  flex: 1;
+
+  flex-direction: column;
+
+  min-height: 0;
+
+  margin: 0;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 0;
+
+}
+
+
+.latex-editor.is-expanded
+.latex-editor-frame {
+
+  display: block;
+
+  flex: 1;
+
+  width: 100%;
+
+  height: 100%;
+
+  min-height: 0;
+
+  border: none;
+
+}
+
+
+/* ==========================================
+   Modo solo código
+   ========================================== */
+
+.latex-editor.is-expanded[data-latex-view="code"]
+.latex-workspace {
+
+  grid-template-columns: minmax(0, 1fr);
+
+}
+
+
+.latex-editor.is-expanded[data-latex-view="code"]
+.latex-workspace-divider,
+
+.latex-editor.is-expanded[data-latex-view="code"]
+.latex-workspace-preview {
+
+  display: none;
+
+}
+
+
+/* ==========================================
+   Modo solo PDF
+   ========================================== */
+
+.latex-editor.is-expanded[data-latex-view="pdf"]
+.latex-workspace {
+
+  grid-template-columns: minmax(0, 1fr);
+
+}
+
+
+.latex-editor.is-expanded[data-latex-view="pdf"]
+.latex-workspace-divider,
+
+.latex-editor.is-expanded[data-latex-view="pdf"]
+.latex-workspace-code {
+
+  display: none;
+
+}
+
+
+/* ==========================================
+   Dispositivos móviles
+   ========================================== */
+
+@media (max-width: 760px) {
+
+  .latex-editor.is-expanded
+  .latex-workspace {
+
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-rows:
+
+      minmax(0, var(--latex-code-width))
+
+      6px
+
+      minmax(0, 1fr);
+
+  }
+
+
+  .latex-editor.is-expanded
+  .latex-workspace-divider {
+
+    cursor: row-resize;
+
+  }
+
+
+  .latex-workspace-divider::after {
+
+    width: 30px;
+
+    height: 2px;
+
+  }
+
+
+  .latex-editor.is-expanded[data-latex-view="code"]
+  .latex-workspace,
+
+  .latex-editor.is-expanded[data-latex-view="pdf"]
+  .latex-workspace {
+
+    grid-template-rows: minmax(0, 1fr);
+
+  }
+
+
+  .latex-fullscreen-hint {
+
+    display: none;
+
+  }
+
+
+  .latex-view-controls {
+
+    justify-content: center;
+
+  }
+
+}

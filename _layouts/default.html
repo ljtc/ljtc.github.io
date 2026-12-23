@@ -33,12 +33,19 @@
   {% endif %}
   
   {% if page.latex_editor %}
-  
+
   <link rel="stylesheet"
         href="{{ '/assets/css/latex-editor.css' | relative_url }}">
   
+  <link rel="stylesheet"
+        href="{{ '/assets/css/latex-fullscreen.css' | relative_url }}">
+  
   <script defer
           src="{{ '/assets/js/latex-editor.js' | relative_url }}">
+  </script>
+  
+  <script defer
+          src="{{ '/assets/js/latex-fullscreen.js' | relative_url }}">
   </script>
   
   <script type="module"
