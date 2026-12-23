@@ -462,3 +462,38 @@ li[aria-selected="true"] {
   color: #8aadf4;
 
 }
+
+/* ==========================================
+   Navegación a definiciones LaTeX
+   ========================================== */
+
+.latex-codemirror .cm-latex-navigable {
+
+  text-decoration-line: underline;
+
+  text-decoration-style: dotted;
+
+  text-decoration-color: #8aadf460;
+
+  text-underline-offset: 3px;
+
+}
+
+.latex-codemirror .cm-latex-navigable:hover {
+
+  text-decoration-style: solid;
+
+  text-decoration-color: #8aadf4;
+
+  cursor: pointer;
+
+}
+
+
+/* Resaltar selecciones después de navegar */
+
+.latex-codemirror .cm-selectionBackground {
+
+  background: #35435b !important;
+
+}

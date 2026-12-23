@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
   <meta name="description" content="Proyectos, ideas y publicaciones">
-  <title>Referencias y macros en LaTeX · Luis Turcio</title>
+  <title>Análisis sintáctico de LaTeX · Luis Turcio</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   
   <script>
@@ -71,7 +71,7 @@ window.MathJax.tex.macros = {
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
 <p class="eyebrow">Publicación · <time datetime="2026-12-15">15/12/2026</time></p>
-<h1>Referencias y macros en LaTeX</h1>
+<h1>Análisis sintáctico de LaTeX</h1>
 
 
 
@@ -86,10 +86,13 @@ window.MathJax.tex.macros = {
 
 
 <div class="prose" data-toc-content>
-  <h2 id="referencias-cruzadas">Referencias cruzadas</h2>
+  <h2 id="aplicaciones-lineales">Aplicaciones lineales</h2>
 
-<p>Este ejemplo permite experimentar con referencias
-y comandos personalizados.</p>
+<p>Este ejemplo permite experimentar con el análisis
+sintáctico y la navegación a definiciones.</p>
+
+<p>Pulsa Ctrl + clic sobre una macro o una referencia
+para desplazarte hasta su definición.</p>
 
 <div class="latex-editor" data-latex-editor="">
 
@@ -100,7 +103,7 @@ y comandos personalizados.</p>
     <span class="latex-editor-language">LaTeX</span>
   </div>
 
-  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-referencias" enctype="multipart/form-data">
+  <form class="latex-editor-form" action="https://texlive.net/cgi-bin/latexcgi" method="post" target="latex-analisis-sintactico" enctype="multipart/form-data">
 
     <input type="hidden" name="filename[]" value="document.tex" />
 
@@ -108,11 +111,79 @@ y comandos personalizados.</p>
 
     <textarea class="latex-editor-source" name="filecontents[]" aria-label="Código fuente LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">\documentclass{article}
 
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\norma}[1]{\left\lVert#1\right\rVert}
+\newcommand{\funcion}[3]{#1:#2\longrightarrow#3}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{definition}{Definición}
+
 \begin{document}
 
-\section{Introducción}
-\label{sec:introduccion}
-bla.
+\section{Aplicaciones lineales}
+\label{sec:aplicaciones}
+
+\begin{definition}
+\label{def:lineal}
+
+Una aplicación $\funcion{T}{\RR^n}{\RR^m}$
+es lineal si
+
+\begin{equation}
+\label{eq:linealidad}
+T(a\vect{u}+b\vect{v})
+=
+aT(\vect{u})+bT(\vect{v}).
+\end{equation}
+
+\end{definition}
+
+\begin{theorem}
+\label{thm:matriz}
+
+Toda matriz $A$ de tamaño $m\times n$
+determina una aplicación lineal
+
+\[
+  T(\vect{x})=A\vect{x}.
+\]
+
+\end{theorem}
+
+\begin{proof}
+
+Por las propiedades del producto matricial,
+
+\begin{align*}
+T(a\vect{u}+b\vect{v})
+  &amp;= A(a\vect{u}+b\vect{v}) \\
+  &amp;= aA\vect{u}+bA\vect{v} \\
+  &amp;= aT(\vect{u})+bT(\vect{v}).
+\end{align*}
+
+\end{proof}
+
+Por la definición \ref{def:lineal}
+y el teorema \ref{thm:matriz},
+se cumple la ecuación \eqref{eq:linealidad}.
+
+Por ejemplo, consideremos
+
+\[
+A=
+\begin{pmatrix}
+  1 &amp; 2 \\
+  3 &amp; 4
+\end{pmatrix}.
+\]
+
+% Prueba aquí los diagnósticos sintácticos.
+
+
 
 \end{document}</textarea>
 
@@ -157,7 +228,7 @@ bla.
   <div class="latex-editor-status" role="status" aria-live="polite"></div>
 
   <div class="latex-editor-output" hidden="">
-    <iframe class="latex-editor-frame" id="latex-referencias" name="latex-referencias" title="Resultado de la compilación LaTeX" src="about:blank">
+    <iframe class="latex-editor-frame" id="latex-analisis-sintactico" name="latex-analisis-sintactico" title="Resultado de la compilación LaTeX" src="about:blank">
     </iframe>
   </div>
 

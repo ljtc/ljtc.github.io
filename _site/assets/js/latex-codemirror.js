@@ -46,6 +46,10 @@ import {
   latexDiagnosticsExtension
 } from "./latex-diagnostics.js";
 
+import {
+  latexNavigationExtension
+} from "./latex-navigation.js";
+
 
 /* ==========================================
    Lenguaje LaTeX
@@ -203,6 +207,8 @@ document.querySelectorAll(
         latexEnvironmentExtension,
 
         latexDiagnosticsExtension,
+
+        latexNavigationExtension,
 
         oneDark,
 

@@ -17,6 +17,10 @@ import {
 
 } from "./latex-analysis.js";
 
+import {
+  parseLatex
+} from "./latex-parser.js";
+
 
 /* ==========================================
    Analizar problemas del documento
@@ -26,7 +30,7 @@ function latexDiagnostics(view) {
 
   const analysis = analyzeLatex(view.state);
 
-  const diagnostics = [];
+  const diagnostics = parseLatex(view.state);
 
 
   /* ----------------------------------------
