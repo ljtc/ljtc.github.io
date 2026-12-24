@@ -399,3 +399,15 @@ a.project-topic-row:hover .project-topic-title { text-decoration: underline; tex
 .project-progress-compact { margin:.75rem 0; padding:0; border:0; }
 .project-module-progress { margin:.3rem 0 .7rem; font-size:.75rem; color:#a0a3ad; }
 .project-module-progress .project-progress-bar { height:3px; margin:.3rem 0; }
+
+/* Formalizaciones Lean */
+.lean-formalization { margin: 24px 0; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.lean-formalization > summary { padding: 14px 20px; cursor: pointer; color: var(--text); font-weight: 600; }
+.lean-formalization-body { padding: 16px 20px; border-top: 1px solid var(--border); min-width: 0; }
+.lean-meta { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.lean-formalization pre { overflow: auto; white-space: pre; margin: 12px 0; background: var(--bg); }
+.lean-formalization pre code { overflow-wrap: normal; }
+.lean-formalization .k, .lean-formalization .kd, .lean-formalization .kn { color: #c8a8df; }
+.lean-formalization .c, .lean-formalization .c1 { color: #a0a3ad; }
+.lean-formalization .s, .lean-formalization .s1, .lean-formalization .s2 { color: #a8c5a0; }
+@media(max-width:640px) { .lean-formalization > summary, .lean-formalization-body { padding: 12px; } }

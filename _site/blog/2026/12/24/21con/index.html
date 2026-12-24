@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Veremos las primeras propiedades con conjuntos">
+  <title>Operaciones básicas con conjuntos · Luis Turcio</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  
+  <script>
+    window.MathJax = {
+      tex: { 
+        inlineMath: [['$', '$'], ['\\(', '\\)']], 
+        displayMath: [['\\[', '\\]']], 
+        processEscapes: true, tags: 'ams', 
+        packages: {'[+]': ['ams']} 
+      },
+      options: { 
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code'] 
+      },
+      svg: { 
+        fontCache: 'global' 
+      }
+    };
+  </script>
+  
+<script>
+window.MathJax = window.MathJax || {};
+
+window.MathJax.tex = window.MathJax.tex || {};
+
+window.MathJax.tex.macros = {
+  real: "\\mathbb{R}",
+  nat: "\\mathbb{N}",
+  inte: "\\mathbb{Z}",
+  rac: "\\mathbb{Q}",
+  CC: "\\mathbb{C}",
+  prop : "\\mathrm{Prop}",
+  liff : "\\leftrightarrow",
+
+  abs: ["\\left|#1\\right|", 1],
+  norma: ["\\left\\lVert#1\\right\\rVert", 1],
+  set: ["\\left\\{#1\\right\\}", 1],
+
+  id: "\\operatorname{id}"
+};
+</script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  
+  
+  
+  
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
+  <main id="contenido" class="container main-content"><article class="article">
+<a class="back-link" href="/blog/">← Volver a las notas</a>
+
+  
+  
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+        
+          <nav class="project-breadcrumb" aria-label="Ruta en Álgebra Superior">
+            <a href="/proyectos/">Proyectos</a><span aria-hidden="true"> / </span>
+            <a href="/proyectos/algebrasuperior/">Álgebra Superior</a><span aria-hidden="true"> / </span>
+            <span>Conjuntos · Tema 2.1</span>
+          </nav>
+        
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+    
+  
+
+
+<p class="eyebrow">Publicación · <time datetime="2026-12-24">24/12/2026</time></p>
+<h1>Operaciones básicas con conjuntos</h1>
+<p class="lead">Veremos las primeras propiedades con conjuntos</p>
+
+
+<nav class="toc" data-toc hidden aria-label="Índice de contenidos">
+  <details class="toc-details" open>
+    <summary class="toc-heading">
+      <span>Índice de contenidos</span>
+    </summary>
+    <ol class="toc-list" data-toc-list></ol>
+  </details>
+</nav>
+
+
+<div class="prose" data-toc-content>
+  <h2 id="introducción">Introducción</h2>
+<p>Una definición intuitiva de conjunto es como una colección de objetos que
+satisfacen una propiedad. Si denotamos con $\varphi(x)$ una propiedad, entonces
+la notación para el “conjunto” de objetos que satisfacen $\varphi$ es</p>
+
+\[\set{x \mid \varphi(x)}.\]
+
+<p>Diremos que un objeto es miembro de esta colección exactamente cuando satisfaga
+la propiedad $\varphi$. En símbolos,</p>
+
+<p>\begin{equation}
+\label{mem_set}
+y\in\set{x \mid \varphi(x)} \iff \varphi(y).
+\end{equation}</p>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean · Mathlib</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>mem_setOf</code> · 2-1Basic.lean</p>
+    <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">mem_setOf</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<p>Con esto tenemos las dos nociones principales para hablar de conjuntos, los
+conjuntos y la pertenencia.</p>
+
+<p>Es importante notar que en teoría de conjuntos no hay una definición de qué es
+un conjunto, sólo hay axiomas que nos dicen cómo se comportan los conjuntos.
+Así, nuestra definición intuitiva debe tener alguna falla. El siguiente
+argumento para mostrar la falla de nuestra “definición” fue hecho por Bertrand
+Russell. Es conocido como la <em>paradoja de Russell</em>. Consideremos</p>
+
+\[R=\set{x \mid x\notin x}.\]
+
+<p>Notemos que $R$ es un conjunto ya que es una colección de objetos definida
+mediante una propiedad, “no pertenecer a sí mismo”. Luego, podemos preguntarnos
+si $R$ es elemento de sí mismo o no. Si desarrollamos las dos posibilidades (e
+elemento o no es elemento) obtenemos lo siguiente:</p>
+
+\[R\in R \implies R\notin R,\]
+
+<p>ya que al tener $R\in R$ debe satisfacer la propiedad de los elementos que
+definen a $R$; y</p>
+
+\[R\notin R \implies R\in R,\]
+
+<p>pues si $R\notin R$ entonces $R$ satisface la propiedad que define a los
+elementos de $R$, por lo que debe ser elemento de esta colección.</p>
+
+<p>Tomando en cuenta las dos posibilidades obtenemos que no es posible determinar
+si $R\in R$ por lo que $R$ no debe ser un conjunto. De esta manera, la
+definición intuitiva falla.</p>
+
+<p>Aunque a veces nos demos una idea de que queremos hacer mediante la definición
+intuitiva de conjunto, no debemos pensar que podemos hacer argumentos formales
+con ella.</p>
+
+<h2 id="operaciones-y-relaciones-entre-conjuntos">Operaciones y relaciones entre conjuntos</h2>
+
+<h3 id="contención-e-igualdad">Contención e igualdad</h3>
+
+<p>Como mencionamos antes la pertenencia es la relación más importante entre
+conjuntos. Ahora veremos cómo definir nuevas relaciones a partir de esta.</p>
+
+<div class="math-statement" data-statement="definicion" id="def-cont">
+  <div class="statement-heading"><strong class="statement-label">Definicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-body">
+<p>Dados dos conjuntos $A$ y $B$ diremos que $A$ está contenido en $B$, denotado
+con $A\subseteq B$, si para cualquier $x$ se satisface que si $x\in A$ entonces
+$x\in B$.</p>
+
+<p>Además, diremos que dos conjuntos son iguales si $A\subseteq B$ y
+$B\subseteq A$. En esta situación escribimos $A=B$.</p>
+</div>
+</div>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean · Mathlib</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>subset_def</code> · 2-1Basic.lean</p>
+    <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">subset_def</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<p>Un conjunto especial, cuya existencia está dada por un axioma de la teoría de
+conjuntos, es el <em>conjunto vacío</em>. Se denota $\emptyset$ y tiene la propiedad de
+que nadie es elemento de él. Es símbolos,</p>
+
+\[\forall x\:(x\notin\emptyset).\]
+
+<div class="math-statement" data-statement="proposicion" id="vacio_sub">
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-body">
+<p>Si $A$ es un conjunto, entonces $\emptyset\subseteq A$.</p>
+</div>
+</div>
+
+<details class="math-proof">
+
+  <summary class="proof-heading">
+    <span class="proof-title">
+      Demostración
+    </span>
+    <span class="proof-toggle" aria-hidden="true"></span>
+  </summary>
+
+  <div class="proof-content">
+    <div class="proof-body">
+      
+Sea $x$ y supongamos que $x\in\emptyset$. Notemos que la suposición
+$x\in\emptyset$ es una contradicción, ya que el vacío no tiene elementos. de
+esta contradicción podemos concluir lo que sea, en particular $x\in A$, como
+queríamos.
+
+    </div>
+
+    <span class="qed" aria-label="Fin de demostración">
+      □
+    </span>
+  </div>
+
+</details>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>vacio_sub</code> · 2-1Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">vacio_sub</span> : <span class="err">∅</span> <span class="err">⊆</span> <span class="n">A</span> := <span class="k">by</span>
+  <span class="n">intro</span> <span class="n">x</span> <span class="n">xe</span>
+  <span class="n">contradiction</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<h3 id="unión">Unión</h3>
+
+<p>La primera operación que veremos tiene una relación muy cercana con la
+disyunción que vimos en lógica de proposiciones. La relación tan cercana que
+podremos demostrar las propiedades de la unión usando las propiedades de la
+disyunción.</p>
+
+<div class="math-statement" data-statement="definicion" id="def-un">
+  <div class="statement-heading"><strong class="statement-label">Definicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-body">
+<p>Sean $A$ y $B$ dos conjuntos. Definimos la unión de $A$ y $B$ como</p>
+
+\[A\cup B=\set{x \mid x\in A \lor x\in B}.\]
+</div>
+</div>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean · Mathlib</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>union_def</code> · 2-1Basic.lean</p>
+    <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">union_def</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<p>De la definición de unión y la ecuación \eqref{mem_set} tenemos</p>
+
+<p>\begin{equation}
+\label{mem_union}
+x\in A\cup B\iff x\in A\lor x\in B.
+\end{equation}</p>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean · Mathlib</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>mem_union</code> · 2-1Basic.lean</p>
+    <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">mem_union</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<p>Ahora, algunas propiedades de la unión son las siguientes.</p>
+
+<div class="math-statement" data-statement="proposicion" id="izq_cont_un">
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-body">
+<p>Sean $A$ y $B$ dos conjuntos. Sucede que $A\subseteq A\cup B$.</p>
+</div>
+</div>
+
+<details class="math-proof">
+
+  <summary class="proof-heading">
+    <span class="proof-title">
+      Demostración
+    </span>
+    <span class="proof-toggle" aria-hidden="true"></span>
+  </summary>
+
+  <div class="proof-content">
+    <div class="proof-body">
+      
+Sea $x$ y supongamos que $x\in A$. Entonces, se satisface $x\in A \lor x\in B$.
+Con lo cual concluimos $x\in A\cup B$.
+
+    </div>
+
+    <span class="qed" aria-label="Fin de demostración">
+      □
+    </span>
+  </div>
+
+</details>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>izq_cont_un</code> · 2-1Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">izq_cont_un</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
+  <span class="n">intro</span> <span class="n">x</span> <span class="n">xA</span>
+  <span class="n">left</span>
+  <span class="n">assumption</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<p>Por supuesto que también es cierta la proposición con el otro uniendo. Como la
+demostración es análoga, no la veremos.</p>
+
+<div class="math-statement" data-statement="proposicion" id="der_cont_un">
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-body">
+<p>Sean $A$ y $B$ dos conjuntos. Sucede que $B\subseteq A\cup B$.</p>
+</div>
+</div>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>der_cont_un</code> · 2-1Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">der_cont_un</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
+  <span class="n">intro</span> <span class="n">x</span> <span class="n">xB</span>
+  <span class="n">right</span>
+  <span class="n">assumption</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+<p>Con estas dos proposiciones tenemos que la unión es un conjunto más grande,
+respecto a la contención, que cualquiera de sus uniendos. Además, es posible
+demostrar que es el más pequeño con esta propiedad.</p>
+
+<div class="math-statement" data-statement="proposicion" id="un_cont">
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-body">
+<p>Si $A\subseteq C$ y $B\subseteq C$, entonces $A\cup B\subseteq C$.</p>
+</div>
+</div>
+
+<details class="math-proof">
+
+  <summary class="proof-heading">
+    <span class="proof-title">
+      Demostración
+    </span>
+    <span class="proof-toggle" aria-hidden="true"></span>
+  </summary>
+
+  <div class="proof-content">
+    <div class="proof-body">
+      
+Si $x\in A\cup B$, entonces $x\in A$ o $x\in B$. Por lo que procedemos por
+casos.
+
+Si $x\in A$, entonces por hipótesis ($A\subseteq C$) tenemos que $x\in C$.
+
+Si $x\in B$, entonces por hipótesis ($B\subseteq C$) tenemos que $x\in C$.
+
+De esta manera concluimos que $x\in C$, como queríamos.
+
+    </div>
+
+    <span class="qed" aria-label="Fin de demostración">
+      □
+    </span>
+  </div>
+
+</details>
+
+<details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>un_cont</code> · 2-1Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">un_cont</span> (<span class="n">hA</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">C</span>) (<span class="n">hB</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span>) : <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span> := <span class="k">by</span>
+  <span class="n">rintro</span> <span class="n">x</span> (<span class="n">xA</span> <span class="o">|</span> <span class="n">xB</span>)
+  <span class="err">·</span> <span class="n">apply</span> <span class="n">hA</span>
+    <span class="n">exact</span> <span class="n">xA</span>
+  <span class="err">·</span> <span class="n">apply</span> <span class="n">hB</span>
+    <span class="n">exact</span> <span class="n">xB</span>
+</code></pre></div></div>
+
+    
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+
+
+  
+
+<section class="article-comments"
+         aria-labelledby="comments-title">
+
+  <h2 id="comments-title">Comentarios</h2>
+
+  <p class="comments-intro">
+    ¿Tienes alguna pregunta, sugerencia o corrección?
+    Puedes compartirla aquí utilizando tu cuenta de GitHub.
+  </p>
+
+  <div class="giscus"></div>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="ljtc/ljtc.github.io"
+          data-repo-id="R_kgDOVt3FVw"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOVt3FV84DLRat"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="dark"
+          data-lang="es"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
+</section>
+
+
+
+</div>
+
+  
+  
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+        
+          <nav class="project-sequence" aria-label="Navegación en Álgebra Superior">
+            <p class="eyebrow">CONTINUAR LEYENDO</p>
+            <h2>Álgebra Superior</h2>
+            <a class="project-sequence-index" href="/proyectos/algebrasuperior/#project-contents-title">Volver al índice del proyecto</a>
+            <div class="project-sequence-grid">
+              <a class="project-sequence-prev" rel="prev" href="/blog/2026/11/26/12fol/"><small>← Anterior · 1.2</small><strong>Lógica de primer orden</strong></a>
+              
+            </div>
+          </nav>
+        
+      
+    
+      
+      
+      
+      
+      
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+        
+        
+        
+        
+        
+          
+          
+          
+          
+          
+          
+      
+      
+    
+  
+
+
+</article></main>
+  
+  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

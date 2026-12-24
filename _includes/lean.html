@@ -1,0 +1,19 @@
+{%- assign lean_topic = include.topic | default: page.topic_id -%}
+{%- assign lean_entry = site.data.lean.results[lean_topic][include.id] -%}
+{% if lean_entry %}
+<details class="lean-formalization"{% if include.open %} open{% endif %}>
+  <summary>Formalización en Lean{% if lean_entry.kind == 'mathlib' %} · Mathlib{% endif %}</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>{{ lean_entry.declaration | escape }}</code> · {{ lean_entry.file | escape }}</p>
+    {% if lean_entry.kind == 'mathlib' %}<p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>{% endif %}
+    {% capture lean_fence %}~~~lean
+{{ lean_entry.code }}
+~~~{% endcapture %}
+    {{ lean_fence | markdownify }}
+    {% if lean_entry.source_url %}<p><a href="{{ lean_entry.source_url | escape }}">Ver código fuente ↗</a></p>{% endif %}
+    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+  </div>
+</details>
+{% else %}
+<p class="lean-meta">Formalización pendiente: {{ include.id | escape }}</p>
+{% endif %}

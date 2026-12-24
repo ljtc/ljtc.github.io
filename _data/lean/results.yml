@@ -1,0 +1,94 @@
+as-operaciones-conjuntos:
+  vacio_sub:
+    declaration: vacio_sub
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem vacio_sub : ∅ ⊆ A := by
+        intro x xe
+        contradiction
+  sub_total:
+    declaration: sub_total
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem sub_total : A ⊆ ⊤ := by
+        intro x xA
+        trivial
+  izq_cont_un:
+    declaration: izq_cont_un
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem izq_cont_un : A ⊆ A ∪ B := by
+        intro x xA
+        left
+        assumption
+  der_cont_un:
+    declaration: der_cont_un
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem der_cont_un : B ⊆ A ∪ B := by
+        intro x xB
+        right
+        assumption
+  un_cont:
+    declaration: un_cont
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem un_cont (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by
+        rintro x (xA | xB)
+        · apply hA
+          exact xA
+        · apply hB
+          exact xB
+  in_cont_izq:
+    declaration: in_cont_izq
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem in_cont_izq : A ∩ B ⊆ A := by
+        intro x ⟨xA, _⟩
+        assumption
+  in_cont_der:
+    declaration: in_cont_der
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem in_cont_der : A ∩ B ⊆ B := by
+        intro x ⟨_, xB⟩
+        assumption
+  cont_in:
+    declaration: cont_in
+    file: 2-1Basic.lean
+    kind: own
+    code: |-
+      theorem cont_in (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by
+        intro x xC
+        constructor
+        · apply hA
+          assumption
+        · apply hB
+          assumption
+  def-cont:
+    declaration: subset_def
+    file: 2-1Basic.lean
+    kind: mathlib
+    code: '#check subset_def'
+  def-un:
+    declaration: union_def
+    file: 2-1Basic.lean
+    kind: mathlib
+    code: '#check union_def'
+  mem_set:
+    declaration: mem_setOf
+    file: 2-1Basic.lean
+    kind: mathlib
+    code: '#check mem_setOf'
+  mem_union:
+    declaration: mem_union
+    file: 2-1Basic.lean
+    kind: mathlib
+    code: '#check mem_union'
