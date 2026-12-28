@@ -1,61 +1,160 @@
 as-operaciones-conjuntos:
   mem_set:
     declaration: mem_setOf
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check mem_setOf'
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L6-L8
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: Set.mem_setOf
+      axioms: []
   def-cont:
     declaration: subset_def
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check subset_def'
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L9-L11
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: Set.subset_def
+      axioms: []
   def-un:
     declaration: union_def
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check union_def'
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L14-L16
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: Set.union_def
+      axioms: []
   mem_union:
     declaration: mem_union
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check mem_union'
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L17-L19
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: Set.mem_union
+      axioms: []
   vacio_sub:
     declaration: vacio_sub
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem vacio_sub : ∅ ⊆ A := by\n  intro x xe\n  contradiction"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L25-L29
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: vacio_sub
+      axioms: []
   sub_total:
     declaration: sub_total
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem sub_total : A ⊆ ⊤ := by\n  intro x xA\n  trivial"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L31-L35
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: sub_total
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
   izq_cont_un:
     declaration: izq_cont_un
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem izq_cont_un : A ⊆ A ∪ B := by\n  intro x xA\n  left\n  assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L37-L42
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: izq_cont_un
+      axioms: []
   der_cont_un:
     declaration: der_cont_un
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem der_cont_un : B ⊆ A ∪ B := by\n  intro x xB\n  right\n  assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L44-L49
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: der_cont_un
+      axioms: []
   un_cont:
     declaration: un_cont
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem un_cont (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by\n  rintro x (xA | xB)\n  · apply hA\n    exact xA\n  · apply hB\n    exact xB"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L51-L58
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: un_cont
+      axioms: []
   in_cont_izq:
     declaration: in_cont_izq
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem in_cont_izq : A ∩ B ⊆ A := by\n  intro x ⟨xA, _⟩\n  assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L60-L64
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: in_cont_izq
+      axioms: []
   in_cont_der:
     declaration: in_cont_der
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem in_cont_der : A ∩ B ⊆ B := by\n  intro x ⟨_, xB⟩\n  assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L66-L70
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: in_cont_der
+      axioms: []
   cont_in:
     declaration: cont_in
-    file: AS1Lean/Conjuntos/2-1Basic.lean
+    file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem cont_in (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by\n  intro x xC\n  constructor\n  · apply hA\n    assumption\n  · apply hB\n    assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L72-L80
+    verification:
+      status: verified
+      commit: 9234f5fe39f42df46c2103e8756643485e0ecb7a
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: cont_in
+      axioms: []
