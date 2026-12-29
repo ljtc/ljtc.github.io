@@ -172,6 +172,15 @@
       }
       const node = nodes.get(selected);
       detail.append(element("h2", selected), linkIndex(node));
+      if (root.dataset.docUrl) {
+        const ficha = element("p");
+        const url = new URL(root.dataset.docUrl, location.href);
+        url.searchParams.set("declaracion", selected);
+        const a = element("a", "Abrir ficha de documentación");
+        a.href = url.href;
+        ficha.append(a);
+        detail.append(ficha);
+      }
       detail.append(element("p", node.aliases.map(a=>a.topic + " / " + a.id).join(" · "), "ld-caption"));
       if (!node.data) detail.append(element("p", "No existe una extracción válida para esta declaración. Sus dependencias de salida son desconocidas."));
       else {

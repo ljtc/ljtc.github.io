@@ -123,6 +123,7 @@
           </div>
           <p class="li-file"><code>{{ li_entry.file | escape }}</code> <span class="li-id">· ID: <code>{{ li_id | escape }}</code></span></p>
           <div class="li-links">
+            <a href="{{ '/formalizacion/' | relative_url }}?tema={{ li_topic_id | url_encode }}&amp;id={{ li_id | url_encode }}">Abrir ficha ↗</a>
             {% if li_post %}<a href="{{ li_post.url | relative_url }}">Ver publicación ↗</a>{% endif %}
             {% if li_source_prefix == "https://" %}<a href="{{ li_entry.source_url | escape }}" rel="noopener noreferrer">Código fuente ↗</a>{% endif %}
           </div>
