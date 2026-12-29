@@ -47,6 +47,10 @@ modules:
   Consultar el índice de formalizaciones ↗
 </a>
 
+<a href="{{ '/dependencias/' | relative_url }}">
+  Explorar dependencias de Lean
+</a>
+
 ## Descripción
 
 Este proyecto consiste en dar un resumen sobre los temas de los cursos de

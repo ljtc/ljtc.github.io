@@ -1,0 +1,65 @@
+<section class="lean-deps" data-lean-deps data-index-url="{{ '/formalizaciones/' | relative_url }}" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/lean-dependencies.css' | relative_url }}">
+  <h1>Dependencias en Lean</h1>
+  <p>Explora los vínculos entre los resultados del curso y las constantes que Lean utiliza en sus enunciados y demostraciones.</p>
+  <p><a href="{{ '/formalizaciones/' | relative_url }}">Consultar índice de formalizaciones</a></p>
+  <template data-ld-records>
+    {% for topic in site.data.lean.results %}
+      {% for pair in topic[1] %}
+        {% assign entry = pair[1] %}
+        <span
+          data-topic="{{ topic[0] | escape }}"
+          data-id="{{ pair[0] | escape }}"
+          data-name="{{ entry.verification.resolved_declaration | default: entry.declaration | escape }}"
+          data-status="{{ entry.verification.status | escape }}"
+          data-commit="{{ entry.verification.commit | escape }}"
+          data-kind="{{ entry.kind | escape }}"
+          data-deps="{{ entry.dependencies | jsonify | escape }}"></span>
+      {% endfor %}
+    {% endfor %}
+  </template>
+  <noscript><p>Activa JavaScript para explorar el grafo. Puedes consultar todas las declaraciones en el índice de formalizaciones.</p></noscript>
+  <p class="ld-message" data-ld-message role="status">Cargando dependencias…</p>
+  <div data-ld-app hidden>
+    <div class="ld-controls">
+      <label>Declaración
+        <select data-ld-focus><option value="">Vista general</option></select>
+      </label>
+      <label>Recorrido
+        <select data-ld-direction>
+          <option value="both">Dependencias y usos</option>
+          <option value="needs">De qué depende</option>
+          <option value="uses">Dónde se usa</option>
+        </select>
+      </label>
+      <label>Profundidad
+        <select data-ld-depth>
+          <option value="direct">Directas</option>
+          <option value="all">Transitivas (en el índice)</option>
+        </select>
+      </label>
+      <label>Expresiones
+        <select data-ld-expr>
+          <option value="both">Tipo y cuerpo</option>
+          <option value="type">Solo tipo</option>
+          <option value="body">Solo cuerpo</option>
+        </select>
+      </label>
+    </div>
+    <label class="ld-check"><input type="checkbox" data-ld-external> Mostrar constantes externas directas de la selección (máx. 24 en la gráfica)</label>
+    <div class="ld-legend">
+      <span><i class="ld-dot ld-own"></i> Lean propio</span>
+      <span><i class="ld-dot ld-mathlib"></i> Mathlib</span>
+      <span><i class="ld-dot ld-external"></i> Fuera del índice</span>
+      <span><i class="ld-dot ld-unknown"></i> Sin extracción</span>
+      <span><i class="ld-line"></i> Tipo</span>
+      <span><i class="ld-line ld-line-body"></i> Cuerpo</span>
+      <span><i class="ld-line ld-line-both"></i> Ambos</span>
+    </div>
+    <p class="ld-caption">Las flechas van del requisito al resultado que lo utiliza. Selecciona un nodo para ver sus relaciones. Desplaza horizontalmente la gráfica si es necesario.</p>
+    <div class="ld-canvas" data-ld-canvas tabindex="0" aria-label="Grafo de dependencias desplazable"></div>
+    <section class="ld-detail" data-ld-detail aria-live="polite"></section>
+    <p class="ld-caption">El recorrido transitivo pasa exclusivamente por declaraciones registradas. Las constantes externas se muestran como referencias directas, sin expandir Mathlib. Un cuerpo no disponible no equivale a una demostración sin dependencias.</p>
+  </div>
+  <script src="{{ '/assets/js/lean-dependencies.js' | relative_url }}" defer></script>
+</section>

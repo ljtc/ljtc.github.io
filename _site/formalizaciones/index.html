@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Índice de declaraciones formalizadas y referencias comprobadas de Mathlib.">
+  <title>Formalizaciones en Lean · Luis Turcio</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  
+  
+  
+  
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
+  <main id="contenido" class="container main-content"><section class="lean-index" data-lean-index="" aria-label="Índice de formalizaciones en Lean">
+  <link rel="stylesheet" href="/assets/css/lean-index.css" />
+  <header class="li-header">
+    <h1>Formalizaciones en Lean</h1>
+    <p>Consulta las declaraciones propias y las referencias a Mathlib del último registro publicado.</p>
+  </header>
+  <form class="li-toolbar" data-li-form="" hidden="" role="search" aria-label="Buscar formalizaciones">
+    <div class="li-field li-field-query">
+      <label for="li-query">Buscar declaraciones</label>
+      <input id="li-query" data-li-query="" type="search" placeholder="Nombre, tema, símbolo, archivo, código…" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="li-filters">
+      <div class="li-field">
+        <label for="li-topic">Tema</label>
+        <select id="li-topic" data-li-topic=""><option value="">Todos los temas</option></select>
+      </div>
+      <div class="li-field">
+        <label for="li-kind">Tipo</label>
+        <select id="li-kind" data-li-kind="">
+          <option value="">Todos</option>
+          <option value="own">Lean propio</option>
+          <option value="mathlib">Mathlib</option>
+          <option value="other">Otro tipo</option>
+        </select>
+      </div>
+      <div class="li-field">
+        <label for="li-status">Verificación</label>
+        <select id="li-status" data-li-status="">
+          <option value="">Todos los estados</option>
+          <option value="verified">Verificado</option>
+          <option value="unverified">Sin verificar</option>
+        </select>
+      </div>
+      <div class="li-field">
+        <label for="li-sort">Orden</label>
+        <select id="li-sort" data-li-sort="">
+          <option value="name">Nombre A–Z</option>
+          <option value="topic">Por tema</option>
+          <option value="registry">Orden del registro</option>
+        </select>
+      </div>
+    </div>
+    <div class="li-toolbar-actions">
+      <button type="button" class="li-button li-reset" data-li-reset="">Limpiar filtros</button>
+    </div>
+  </form>
+  <div class="li-count-line">
+    <p class="li-count" data-li-count="" role="status" aria-live="polite">12 resultados</p>
+    <span class="li-count-note">No incluye objetivos todavía sin código registrado.</span>
+  </div>
+  <noscript><p class="li-muted">Puedes consultar el índice y desplegar el código sin JavaScript. Actívalo para buscar, filtrar y copiar.</p></noscript>
+  <div class="li-results" data-li-list=""><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="mem_set" data-kind="mathlib" data-status="verified" data-name="Set.mem_setOf" data-declaration="mem_setOf" data-label="Pertenencia a un conjunto por comprensión" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>Set.mem_setOf</code></h2>
+              <p class="li-label">Pertenencia a un conjunto por comprensión</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-mathlib">Mathlib</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>mem_set</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L6-L8" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            <p class="li-muted">Referencia a una declaración existente de Mathlib; no es una prueba propia.</p>
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">#check mem_setOf</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="def-cont" data-kind="mathlib" data-status="verified" data-name="Set.subset_def" data-declaration="subset_def" data-label="Caracterización de la contención" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>Set.subset_def</code></h2>
+              <p class="li-label">Caracterización de la contención</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-mathlib">Mathlib</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>def-cont</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L9-L11" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            <p class="li-muted">Referencia a una declaración existente de Mathlib; no es una prueba propia.</p>
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">#check subset_def</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="def-un" data-kind="mathlib" data-status="verified" data-name="Set.union_def" data-declaration="union_def" data-label="Caracterización de la unión" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>Set.union_def</code></h2>
+              <p class="li-label">Caracterización de la unión</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-mathlib">Mathlib</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>def-un</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L14-L16" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            <p class="li-muted">Referencia a una declaración existente de Mathlib; no es una prueba propia.</p>
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">#check union_def</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="mem_union" data-kind="mathlib" data-status="verified" data-name="Set.mem_union" data-declaration="mem_union" data-label="Pertenencia a la unión" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>Set.mem_union</code></h2>
+              <p class="li-label">Pertenencia a la unión</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-mathlib">Mathlib</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>mem_union</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L17-L19" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            <p class="li-muted">Referencia a una declaración existente de Mathlib; no es una prueba propia.</p>
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">#check mem_union</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="vacio_sub" data-kind="own" data-status="verified" data-name="vacio_sub" data-declaration="vacio_sub" data-label="El conjunto vacío está contenido en todo conjunto" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>vacio_sub</code></h2>
+              <p class="li-label">El conjunto vacío está contenido en todo conjunto</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>vacio_sub</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L25-L29" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem vacio_sub : ∅ ⊆ A := by
+  intro x xe
+  contradiction</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="sub_total" data-kind="own" data-status="verified" data-name="sub_total" data-declaration="sub_total" data-label="Todo conjunto está contenido en el conjunto total" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>sub_total</code></h2>
+              <p class="li-label">Todo conjunto está contenido en el conjunto total</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>sub_total</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L31-L35" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem sub_total : A ⊆ ⊤ := by
+  intro x xA
+  trivial</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd><code>Classical.choice, Quot.sound, propext</code></dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="izq_cont_un" data-kind="own" data-status="verified" data-name="izq_cont_un" data-declaration="izq_cont_un" data-label="El primer conjunto está contenido en la unión" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>izq_cont_un</code></h2>
+              <p class="li-label">El primer conjunto está contenido en la unión</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>izq_cont_un</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L37-L42" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem izq_cont_un : A ⊆ A ∪ B := by
+  intro x xA
+  left
+  assumption</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="der_cont_un" data-kind="own" data-status="verified" data-name="der_cont_un" data-declaration="der_cont_un" data-label="El segundo conjunto está contenido en la unión" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>der_cont_un</code></h2>
+              <p class="li-label">El segundo conjunto está contenido en la unión</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>der_cont_un</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L44-L49" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem der_cont_un : B ⊆ A ∪ B := by
+  intro x xB
+  right
+  assumption</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="un_cont" data-kind="own" data-status="verified" data-name="un_cont" data-declaration="un_cont" data-label="Propiedad universal de la unión" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>un_cont</code></h2>
+              <p class="li-label">Propiedad universal de la unión</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>un_cont</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L51-L58" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem un_cont (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by
+  rintro x (xA | xB)
+  · apply hA
+    exact xA
+  · apply hB
+    exact xB</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="in_cont_izq" data-kind="own" data-status="verified" data-name="in_cont_izq" data-declaration="in_cont_izq" data-label="La intersección está contenida en el primer conjunto" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>in_cont_izq</code></h2>
+              <p class="li-label">La intersección está contenida en el primer conjunto</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>in_cont_izq</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L60-L64" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem in_cont_izq : A ∩ B ⊆ A := by
+  intro x ⟨xA, _⟩
+  assumption</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="in_cont_der" data-kind="own" data-status="verified" data-name="in_cont_der" data-declaration="in_cont_der" data-label="La intersección está contenida en el segundo conjunto" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>in_cont_der</code></h2>
+              <p class="li-label">La intersección está contenida en el segundo conjunto</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>in_cont_der</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L66-L70" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem in_cont_der : A ∩ B ⊆ B := by
+  intro x ⟨_, xB⟩
+  assumption</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article><article class="li-result" data-li-entry="" data-topic="as-operaciones-conjuntos" data-topic-title="Operaciones básicas con conjuntos" data-id="cont_in" data-kind="own" data-status="verified" data-name="cont_in" data-declaration="cont_in" data-label="Propiedad universal de la intersección" data-file="AS1Lean/Conjuntos/Basic.lean">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>cont_in</code></h2>
+              <p class="li-label">Propiedad universal de la intersección</p>
+              <p class="li-topic-name">Operaciones básicas con conjuntos</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-own">Lean propio</span>
+              <span class="li-badge li-status-verified">Verificado</span>
+            </div>
+          </div>
+          <p class="li-file"><code>AS1Lean/Conjuntos/Basic.lean</code> <span class="li-id">· ID: <code>cont_in</code></span></p>
+          <div class="li-links">
+            <a href="/blog/2026/12/24/21con/">Ver publicación ↗</a>
+            <a href="https://github.com/ljtc/AS1Lean/blob/630af259140ce70f5b77cbcecec439ac1f8de9a0/AS1Lean/Conjuntos/Basic.lean#L72-L80" rel="noopener noreferrer">Código fuente ↗</a>
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy="" hidden="">Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message="" role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code="">theorem cont_in (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by
+  intro x xC
+  constructor
+  · apply hA
+    assumption
+  · apply hB
+    assumption</code></pre>
+            
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>leanprover/lean4:v4.38.0-rc2</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="630af259140ce70f5b77cbcecec439ac1f8de9a0">630af259140c</code></dd></div>
+              <div><dt>Axiomas</dt><dd>Ninguno registrado</dd></div>
+            </dl>
+            
+          </details>
+        </article></div>
+  
+    <p class="li-empty" data-li-empty="" hidden="">No se encontraron resultados. Prueba con otra búsqueda o limpia los filtros.</p>
+  
+  <script src="/assets/js/lean-index.js" defer=""></script>
+</section>
+
+</main>
+  
+  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
