@@ -1,0 +1,88 @@
+/* Índice de Lean. Estilos locales; no modifica el tema ni los otros buscadores. */
+.lean-index {
+  --li-bg: var(--bg, #101114);
+  --li-panel: var(--panel, #191b20);
+  --li-border: var(--border, #30333a);
+  --li-text: var(--text, #f4f4f5);
+  --li-muted: var(--muted, #a0a3ad);
+  --li-link: #a7bfdc;
+  --li-verified: #8cc7a7;
+  --li-pending: #e4c18a;
+  width: min(100%, 940px);
+  margin: 0 auto;
+  padding: clamp(2.5rem,6vw,4.5rem) 0 5rem;
+  color: var(--li-text);
+  line-height: 1.55;
+}
+.lean-index, .lean-index * { box-sizing: border-box; }
+.lean-index [hidden] { display: none !important; }
+.lean-index .li-header { margin: 0 0 1.65rem; }
+.lean-index .li-header h1 {
+  margin: 0 0 .65rem; font-size: clamp(2rem,5vw,3.1rem); line-height: 1.15; letter-spacing: -.04em;
+}
+.lean-index .li-header p { margin: 0; max-width: 65ch; font-size: 1rem; color: var(--li-muted); }
+.lean-index .li-toolbar { padding: 1rem; margin: 0 0 1.15rem; border: 1px solid var(--li-border); border-radius: .65rem; background: var(--li-panel); }
+.lean-index .li-field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.lean-index .li-field label { color: var(--li-muted); font-size: .78rem; font-weight: 600; }
+.lean-index .li-field-query label { color: var(--li-text); font-size: .9rem; }
+.lean-index input, .lean-index select {
+  width: 100%; min-width: 0; min-height: 2.65rem; padding: .55rem .7rem;
+  border: 1px solid var(--li-border); border-radius: .4rem; background: var(--li-bg);
+  color: var(--li-text); font: inherit; font-size: .86rem;
+}
+.lean-index input { font-size: 1rem; min-height: 3rem; }
+.lean-index input::placeholder { color: var(--li-muted); opacity: 1; }
+.lean-index .li-filters { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr 1fr; gap: .75rem; margin-top: .9rem; }
+.lean-index .li-toolbar-actions { display: flex; justify-content: flex-end; margin-top: .75rem; }
+.lean-index .li-button {
+  width: auto; min-height: 2rem; appearance: none; cursor: pointer; padding: .35rem .7rem;
+  border: 1px solid var(--li-border); border-radius: .4rem; background: var(--li-bg);
+  color: var(--li-text); font: inherit; font-size: .82rem;
+}
+.lean-index .li-button:hover:not(:disabled) { border-color: var(--li-muted); }
+.lean-index .li-button:disabled { opacity: .45; cursor: default; }
+.lean-index .li-reset { background: transparent; border-color: transparent; color: var(--li-link); }
+.lean-index .li-count-line { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; margin: .8rem 0; }
+.lean-index .li-count { margin: 0; font-size: .92rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lean-index .li-count-note { font-size: .77rem; color: var(--li-muted); }
+.lean-index .li-results { border-top: 1px solid var(--li-border); }
+.lean-index .li-result { padding: 1.1rem .05rem; border-bottom: 1px solid var(--li-border); }
+.lean-index .li-result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem 1rem; }
+.lean-index .li-identity { flex: 1 1 auto; min-width: 0; }
+.lean-index .li-declaration { margin: 0 0 .35rem; font-size: 1.13rem; font-weight: 650; letter-spacing: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.lean-index .li-declaration code { color: var(--li-text); font-size: inherit; font-weight: inherit; }
+.lean-index .li-label { margin: .2rem 0; font-size: .93rem; overflow-wrap: anywhere; }
+.lean-index .li-topic-name { margin: .3rem 0; color: var(--li-muted); font-size: .81rem; overflow-wrap: anywhere; }
+.lean-index .li-file { margin: .35rem 0; font-size: .76rem; color: var(--li-muted); overflow-wrap: anywhere; }
+.lean-index .li-id { color: var(--li-muted); }
+.lean-index .li-badges { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .3rem; max-width: 45%; }
+.lean-index .li-badge { border: 1px solid var(--li-border); border-radius: .3rem; padding: .14rem .42rem; font-size: .72rem; color: var(--li-muted); white-space: nowrap; }
+.lean-index .li-kind-mathlib { color: var(--li-link); }
+.lean-index .li-status-verified { color: var(--li-verified); border-color: #395b49; }
+.lean-index .li-status-unverified { color: var(--li-pending); border-color: #635435; }
+.lean-index .li-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .6rem 0; }
+.lean-index .li-links a { font-size: .8rem; color: var(--li-link); text-decoration: underline; text-underline-offset: .18em; }
+.lean-index .li-code-details { margin: .5rem 0 0; }
+.lean-index .li-code-details > summary { cursor: pointer; color: var(--li-text); font-size: .83rem; }
+.lean-index .li-code-details[open] > summary { margin-bottom: .7rem; }
+.lean-index .li-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.lean-index .li-copy-message, .lean-index .li-muted { color: var(--li-muted); font-size: .8rem; margin: .35rem 0; }
+.lean-index .li-code-block { max-width: 100%; padding: .9rem; margin: .55rem 0 .8rem; overflow-x: auto; background: var(--li-panel); border: 1px solid var(--li-border); border-radius: .4rem; color: var(--li-text); font-size: .86rem; line-height: 1.65; }
+.lean-index .li-code-block code { white-space: pre; overflow-wrap: normal; word-break: normal; }
+.lean-index .li-provenance { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; margin: .7rem 0 0; font-size: .77rem; }
+.lean-index .li-provenance > div { min-width: 0; max-width: 100%; }
+.lean-index .li-provenance dt { color: var(--li-muted); }
+.lean-index .li-provenance dd { margin: .12rem 0 0; overflow-wrap: anywhere; }
+.lean-index .li-empty { padding: 1.2rem 0; color: var(--li-muted); font-size: .9rem; }
+.lean-index :is(input,select,button,a,summary):focus-visible { outline: 2px solid var(--accent, #c8d0e0); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .lean-index .li-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .lean-index .li-toolbar { padding: .8rem; }
+  .lean-index .li-result-top { flex-direction: column; gap: .45rem; }
+  .lean-index .li-badges { max-width: none; justify-content: flex-start; }
+  .lean-index .li-filters { gap: .6rem; }
+  .lean-index .li-field select { font-size: .8rem; padding: .45rem; }
+  .lean-index .li-links a, .lean-index .li-code-details > summary { min-height: 1.8rem; }
+}

@@ -1,0 +1,157 @@
+{%- assign li_registry = site.data.lean.results -%}
+{%- assign li_total = 0 -%}
+{%- assign li_hex_digits = "0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f" | split: "," -%}
+{%- for li_pair in li_registry -%}
+  {%- assign li_topic_size = li_pair[1] | size -%}
+  {%- assign li_total = li_total | plus: li_topic_size -%}
+{%- endfor -%}
+<section class="lean-index" data-lean-index aria-label="Índice de formalizaciones en Lean" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/lean-index.css' | relative_url }}">
+  <header class="li-header">
+    <h1>Formalizaciones en Lean</h1>
+    <p>Consulta las declaraciones propias y las referencias a Mathlib del último registro publicado.</p>
+  </header>
+  <form class="li-toolbar" data-li-form hidden role="search" aria-label="Buscar formalizaciones">
+    <div class="li-field li-field-query">
+      <label for="li-query">Buscar declaraciones</label>
+      <input id="li-query" data-li-query type="search" placeholder="Nombre, tema, símbolo, archivo, código…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="li-filters">
+      <div class="li-field">
+        <label for="li-topic">Tema</label>
+        <select id="li-topic" data-li-topic><option value="">Todos los temas</option></select>
+      </div>
+      <div class="li-field">
+        <label for="li-kind">Tipo</label>
+        <select id="li-kind" data-li-kind>
+          <option value="">Todos</option>
+          <option value="own">Lean propio</option>
+          <option value="mathlib">Mathlib</option>
+          <option value="other">Otro tipo</option>
+        </select>
+      </div>
+      <div class="li-field">
+        <label for="li-status">Verificación</label>
+        <select id="li-status" data-li-status>
+          <option value="">Todos los estados</option>
+          <option value="verified">Verificado</option>
+          <option value="unverified">Sin verificar</option>
+        </select>
+      </div>
+      <div class="li-field">
+        <label for="li-sort">Orden</label>
+        <select id="li-sort" data-li-sort>
+          <option value="name">Nombre A–Z</option>
+          <option value="topic">Por tema</option>
+          <option value="registry">Orden del registro</option>
+        </select>
+      </div>
+    </div>
+    <div class="li-toolbar-actions">
+      <button type="button" class="li-button li-reset" data-li-reset>Limpiar filtros</button>
+    </div>
+  </form>
+  <div class="li-count-line">
+    <p class="li-count" data-li-count role="status" aria-live="polite">{{ li_total }} {% if li_total == 1 %}resultado{% else %}resultados{% endif %}</p>
+    <span class="li-count-note">No incluye objetivos todavía sin código registrado.</span>
+  </div>
+  <noscript><p class="li-muted">Puedes consultar el índice y desplegar el código sin JavaScript. Actívalo para buscar, filtrar y copiar.</p></noscript>
+  <div class="li-results" data-li-list>
+    {%- for li_topic_pair in li_registry -%}
+      {%- assign li_topic_id = li_topic_pair[0] -%}
+      {%- assign li_posts = site.posts | where: "topic_id", li_topic_id -%}
+      {%- assign li_post = nil -%}
+      {%- assign li_topic_title = li_topic_id -%}
+      {%- if li_posts.size == 1 -%}
+        {%- assign li_post = li_posts | first -%}
+        {%- assign li_topic_title = li_post.title -%}
+      {%- endif -%}
+      {%- assign li_goals = nil -%}
+      {%- for li_plan_pair in site.data.lean.plans -%}
+        {%- assign li_plan_topics = li_plan_pair[1].topics -%}
+        {%- assign li_plan_topic = li_plan_topics[li_topic_id] -%}
+        {%- if li_plan_topic -%}
+          {%- assign li_goals = li_plan_topic.goals -%}
+          {%- if li_post == nil and li_plan_topic.title -%}
+            {%- assign li_topic_title = li_plan_topic.title -%}
+          {%- endif -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for li_entry_pair in li_topic_pair[1] -%}
+        {%- assign li_id = li_entry_pair[0] -%}
+        {%- assign li_entry = li_entry_pair[1] -%}
+        {%- assign li_v = li_entry.verification -%}
+        {%- assign li_name = li_v.resolved_declaration | default: li_entry.declaration | default: li_id -%}
+        {%- assign li_kind = "other" -%}
+        {%- if li_entry.kind == "own" or li_entry.kind == "mathlib" -%}
+          {%- assign li_kind = li_entry.kind -%}
+        {%- endif -%}
+        {%- assign li_commit = li_v.commit | strip -%}
+        {%- assign li_commit_length = li_commit | size -%}
+        {%- assign li_commit_residue = li_commit | downcase -%}
+        {%- for li_digit in li_hex_digits -%}
+          {%- assign li_commit_residue = li_commit_residue | remove: li_digit -%}
+        {%- endfor -%}
+        {%- assign li_toolchain = li_v.toolchain | strip -%}
+        {%- assign li_axiom_count = li_v.axioms | size -%}
+        {%- assign li_status = "unverified" -%}
+        {%- if li_v.status == "verified" and li_commit_length == 40 and li_commit_residue == empty and li_toolchain != empty and li_kind != "other" -%}
+          {%- assign li_status = "verified" -%}
+        {%- endif -%}
+        {%- assign li_label = nil -%}
+        {%- if li_goals -%}
+          {%- assign li_goal = li_goals | where: "id", li_id | first -%}
+          {%- assign li_label = li_goal.label -%}
+        {%- endif -%}
+        {%- assign li_source_prefix = li_entry.source_url | slice: 0, 8 -%}
+        <article class="li-result" data-li-entry data-topic="{{ li_topic_id | escape }}"
+          data-topic-title="{{ li_topic_title | escape }}" data-id="{{ li_id | escape }}"
+          data-kind="{{ li_kind }}" data-status="{{ li_status }}"
+          data-name="{{ li_name | escape }}" data-declaration="{{ li_entry.declaration | escape }}"
+          data-label="{{ li_label | escape }}" data-file="{{ li_entry.file | escape }}">
+          <div class="li-result-top">
+            <div class="li-identity">
+              <h2 class="li-declaration"><code>{{ li_name | escape }}</code></h2>
+              {% if li_label %}<p class="li-label">{{ li_label | escape }}</p>{% endif %}
+              <p class="li-topic-name">{{ li_topic_title | escape }}</p>
+            </div>
+            <div class="li-badges">
+              <span class="li-badge li-kind-{{ li_kind }}">{% if li_kind == "own" %}Lean propio{% elsif li_kind == "mathlib" %}Mathlib{% else %}Otro tipo{% endif %}</span>
+              <span class="li-badge li-status-{{ li_status }}">{% if li_status == "verified" %}Verificado{% else %}Sin verificar{% endif %}</span>
+            </div>
+          </div>
+          <p class="li-file"><code>{{ li_entry.file | escape }}</code> <span class="li-id">· ID: <code>{{ li_id | escape }}</code></span></p>
+          <div class="li-links">
+            {% if li_post %}<a href="{{ li_post.url | relative_url }}">Ver publicación ↗</a>{% endif %}
+            {% if li_source_prefix == "https://" %}<a href="{{ li_entry.source_url | escape }}" rel="noopener noreferrer">Código fuente ↗</a>{% endif %}
+          </div>
+          <details class="li-code-details">
+            <summary>Ver código Lean</summary>
+            {% if li_kind == "mathlib" %}<p class="li-muted">Referencia a una declaración existente de Mathlib; no es una prueba propia.</p>{% endif %}
+            <div class="li-copy-row">
+              <button type="button" class="li-button" data-li-copy hidden>Copiar código</button>
+              <span class="li-copy-message" data-li-copy-message role="status"></span>
+            </div>
+            <pre class="li-code-block"><code data-li-code>{{ li_entry.code | escape }}</code></pre>
+            {% if li_status == "verified" %}
+            <dl class="li-provenance">
+              <div><dt>Toolchain</dt><dd><code>{{ li_v.toolchain | escape }}</code></dd></div>
+              <div><dt>Commit auditado</dt><dd><code title="{{ li_v.commit | escape }}">{{ li_v.commit | slice: 0, 12 | escape }}</code></dd></div>
+              <div><dt>Axiomas</dt><dd>{% if li_axiom_count > 0 %}<code>{{ li_v.axioms | join: ", " | escape }}</code>{% else %}Ninguno registrado{% endif %}</dd></div>
+            </dl>
+            {% else %}
+            <p class="li-muted">Verificación automática no registrada; el código se muestra como referencia.</p>
+            {% endif %}
+          </details>
+        </article>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  {% if li_total == 0 %}
+    <p class="li-empty" data-li-empty> Todavía no hay formalizaciones en el registro publicado.</p>
+  {% else %}
+    <p class="li-empty" data-li-empty hidden>No se encontraron resultados. Prueba con otra búsqueda o limpia los filtros.</p>
+  {% endif %}
+  <script src="{{ '/assets/js/lean-index.js' | relative_url }}" defer></script>
+</section>

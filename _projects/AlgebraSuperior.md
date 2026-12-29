@@ -43,6 +43,10 @@ modules:
 
 {% include lean-progress.html plan="algebra-superior" %}
 
+<a href="{{ '/formalizaciones/' | relative_url }}">
+  Consultar el índice de formalizaciones ↗
+</a>
+
 ## Descripción
 
 Este proyecto consiste en dar un resumen sobre los temas de los cursos de
