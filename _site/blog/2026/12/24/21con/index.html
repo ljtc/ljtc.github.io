@@ -278,14 +278,24 @@ y\in\set{x \mid \varphi(x)} \iff \varphi(y).
 <details class="lean-formalization">
   <summary>Formalización en Lean · Mathlib</summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>mem_setOf</code> · 2-1Basic.lean</p>
+    <p class="lean-meta"><code>mem_setOf</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">mem_setOf</span>
 </code></pre></div></div>
 
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L6-L8">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración de Mathlib comprobada</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
   </div>
 </details>
 
@@ -331,7 +341,7 @@ con ella.</p>
 conjuntos. Ahora veremos cómo definir nuevas relaciones a partir de esta.</p>
 
 <div class="math-statement" data-statement="definicion" id="def-cont">
-  <div class="statement-heading"><strong class="statement-label">Definicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-heading"><strong class="statement-label">Definicion <span class="statement-number" aria-label="Número"></span></strong><span class="statement-lean-status">Mathlib</span></div>
   <div class="statement-body">
 <p>Dados dos conjuntos $A$ y $B$ diremos que $A$ está contenido en $B$, denotado
 con $A\subseteq B$, si para cualquier $x$ se satisface que si $x\in A$ entonces
@@ -340,21 +350,36 @@ $x\in B$.</p>
 <p>Además, diremos que dos conjuntos son iguales si $A\subseteq B$ y
 $B\subseteq A$. En esta situación escribimos $A=B$.</p>
 </div>
-</div>
-
-<details class="lean-formalization">
+  
+  <div class="statement-lean">
+    <details class="lean-formalization">
   <summary>Formalización en Lean · Mathlib</summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>subset_def</code> · 2-1Basic.lean</p>
+    <p class="lean-meta"><code>subset_def</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">subset_def</span>
 </code></pre></div></div>
 
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L9-L11">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración de Mathlib comprobada</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
   </div>
 </details>
+
+
+  </div>
+  
+</div>
 
 <p>Un conjunto especial, cuya existencia está dada por un axioma de la teoría de
 conjuntos, es el <em>conjunto vacío</em>. Se denota $\emptyset$ y tiene la propiedad de
@@ -363,10 +388,41 @@ que nadie es elemento de él. Es símbolos,</p>
 \[\forall x\:(x\notin\emptyset).\]
 
 <div class="math-statement" data-statement="proposicion" id="vacio_sub">
-  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong><span class="statement-lean-status">Lean</span></div>
   <div class="statement-body">
 <p>Si $A$ es un conjunto, entonces $\emptyset\subseteq A$.</p>
 </div>
+  
+  <div class="statement-lean">
+    <details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>vacio_sub</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">vacio_sub</span> : <span class="err">∅</span> <span class="err">⊆</span> <span class="n">A</span> := <span class="k">by</span>
+  <span class="n">intro</span> <span class="n">x</span> <span class="n">xe</span>
+  <span class="n">contradiction</span>
+</code></pre></div></div>
+
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L25-L29">Ver fragmento fuente ↗</a></p>
+    
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración verificada en Lean</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
+  </div>
+</details>
+
+
+  </div>
+  
 </div>
 
 <details class="math-proof">
@@ -395,22 +451,6 @@ queríamos.
 
 </details>
 
-<details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
-  <div class="lean-formalization-body">
-    <p class="lean-meta"><code>vacio_sub</code> · 2-1Basic.lean</p>
-    
-    
-    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">vacio_sub</span> : <span class="err">∅</span> <span class="err">⊆</span> <span class="n">A</span> := <span class="k">by</span>
-  <span class="n">intro</span> <span class="n">x</span> <span class="n">xe</span>
-  <span class="n">contradiction</span>
-</code></pre></div></div>
-
-    
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
-  </div>
-</details>
-
 <h3 id="unión">Unión</h3>
 
 <p>La primera operación que veremos tiene una relación muy cercana con la
@@ -419,27 +459,42 @@ podremos demostrar las propiedades de la unión usando las propiedades de la
 disyunción.</p>
 
 <div class="math-statement" data-statement="definicion" id="def-un">
-  <div class="statement-heading"><strong class="statement-label">Definicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-heading"><strong class="statement-label">Definicion <span class="statement-number" aria-label="Número"></span></strong><span class="statement-lean-status">Mathlib</span></div>
   <div class="statement-body">
 <p>Sean $A$ y $B$ dos conjuntos. Definimos la unión de $A$ y $B$ como</p>
 
 \[A\cup B=\set{x \mid x\in A \lor x\in B}.\]
 </div>
-</div>
-
-<details class="lean-formalization">
+  
+  <div class="statement-lean">
+    <details class="lean-formalization">
   <summary>Formalización en Lean · Mathlib</summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>union_def</code> · 2-1Basic.lean</p>
+    <p class="lean-meta"><code>union_def</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">union_def</span>
 </code></pre></div></div>
 
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L14-L16">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración de Mathlib comprobada</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
   </div>
 </details>
+
+
+  </div>
+  
+</div>
 
 <p>De la definición de unión y la ecuación \eqref{mem_set} tenemos</p>
 
@@ -451,24 +506,66 @@ x\in A\cup B\iff x\in A\lor x\in B.
 <details class="lean-formalization">
   <summary>Formalización en Lean · Mathlib</summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>mem_union</code> · 2-1Basic.lean</p>
+    <p class="lean-meta"><code>mem_union</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">mem_union</span>
 </code></pre></div></div>
 
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L17-L19">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración de Mathlib comprobada</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
   </div>
 </details>
 
 <p>Ahora, algunas propiedades de la unión son las siguientes.</p>
 
 <div class="math-statement" data-statement="proposicion" id="izq_cont_un">
-  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong><span class="statement-lean-status">Lean</span></div>
   <div class="statement-body">
 <p>Sean $A$ y $B$ dos conjuntos. Sucede que $A\subseteq A\cup B$.</p>
 </div>
+  
+  <div class="statement-lean">
+    <details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>izq_cont_un</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">izq_cont_un</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
+  <span class="n">intro</span> <span class="n">x</span> <span class="n">xA</span>
+  <span class="n">left</span>
+  <span class="n">assumption</span>
+</code></pre></div></div>
+
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L37-L42">Ver fragmento fuente ↗</a></p>
+    
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración verificada en Lean</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
+  </div>
+</details>
+
+
+  </div>
+  
 </div>
 
 <details class="math-proof">
@@ -495,37 +592,20 @@ Con lo cual concluimos $x\in A\cup B$.
 
 </details>
 
-<details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
-  <div class="lean-formalization-body">
-    <p class="lean-meta"><code>izq_cont_un</code> · 2-1Basic.lean</p>
-    
-    
-    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">izq_cont_un</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
-  <span class="n">intro</span> <span class="n">x</span> <span class="n">xA</span>
-  <span class="n">left</span>
-  <span class="n">assumption</span>
-</code></pre></div></div>
-
-    
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
-  </div>
-</details>
-
 <p>Por supuesto que también es cierta la proposición con el otro uniendo. Como la
 demostración es análoga, no la veremos.</p>
 
 <div class="math-statement" data-statement="proposicion" id="der_cont_un">
-  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong><span class="statement-lean-status">Lean</span></div>
   <div class="statement-body">
 <p>Sean $A$ y $B$ dos conjuntos. Sucede que $B\subseteq A\cup B$.</p>
 </div>
-</div>
-
-<details class="lean-formalization">
+  
+  <div class="statement-lean">
+    <details class="lean-formalization">
   <summary>Formalización en Lean</summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>der_cont_un</code> · 2-1Basic.lean</p>
+    <p class="lean-meta"><code>der_cont_un</code> · AS1Lean/Conjuntos/Basic.lean</p>
     
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">der_cont_un</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
@@ -534,20 +614,69 @@ demostración es análoga, no la veremos.</p>
   <span class="n">assumption</span>
 </code></pre></div></div>
 
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L44-L49">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración verificada en Lean</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
   </div>
 </details>
+
+
+  </div>
+  
+</div>
 
 <p>Con estas dos proposiciones tenemos que la unión es un conjunto más grande,
 respecto a la contención, que cualquiera de sus uniendos. Además, es posible
 demostrar que es el más pequeño con esta propiedad.</p>
 
 <div class="math-statement" data-statement="proposicion" id="un_cont">
-  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong></div>
+  <div class="statement-heading"><strong class="statement-label">Proposicion <span class="statement-number" aria-label="Número"></span></strong><span class="statement-lean-status">Lean</span></div>
   <div class="statement-body">
 <p>Si $A\subseteq C$ y $B\subseteq C$, entonces $A\cup B\subseteq C$.</p>
 </div>
+  
+  <div class="statement-lean">
+    <details class="lean-formalization">
+  <summary>Formalización en Lean</summary>
+  <div class="lean-formalization-body">
+    <p class="lean-meta"><code>un_cont</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    
+    
+    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">un_cont</span> (<span class="n">hA</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">C</span>) (<span class="n">hB</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span>) : <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span> := <span class="k">by</span>
+  <span class="n">rintro</span> <span class="n">x</span> (<span class="n">xA</span> <span class="o">|</span> <span class="n">xB</span>)
+  <span class="err">·</span> <span class="n">apply</span> <span class="n">hA</span>
+    <span class="n">exact</span> <span class="n">xA</span>
+  <span class="err">·</span> <span class="n">apply</span> <span class="n">hB</span>
+    <span class="n">exact</span> <span class="n">xB</span>
+</code></pre></div></div>
+
+    <p><a href="https://github.com/ljtc/AS1Lean/blob/9234f5fe39f42df46c2103e8756643485e0ecb7a/AS1Lean/Conjuntos/Basic.lean#L51-L58">Ver fragmento fuente ↗</a></p>
+    
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ Declaración verificada en Lean</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
+      · Commit: <code>9234f5fe39f4</code>.
+      Sin dependencias axiomáticas.
+    </p>
+    
+  </div>
+</details>
+
+
+  </div>
+  
 </div>
 
 <details class="math-proof">
@@ -578,25 +707,6 @@ De esta manera concluimos que $x\in C$, como queríamos.
     </span>
   </div>
 
-</details>
-
-<details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
-  <div class="lean-formalization-body">
-    <p class="lean-meta"><code>un_cont</code> · 2-1Basic.lean</p>
-    
-    
-    <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">un_cont</span> (<span class="n">hA</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">C</span>) (<span class="n">hB</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span>) : <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span> := <span class="k">by</span>
-  <span class="n">rintro</span> <span class="n">x</span> (<span class="n">xA</span> <span class="o">|</span> <span class="n">xB</span>)
-  <span class="err">·</span> <span class="n">apply</span> <span class="n">hA</span>
-    <span class="n">exact</span> <span class="n">xA</span>
-  <span class="err">·</span> <span class="n">apply</span> <span class="n">hB</span>
-    <span class="n">exact</span> <span class="n">xB</span>
-</code></pre></div></div>
-
-    
-    <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
-  </div>
 </details>
 
 

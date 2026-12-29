@@ -1,6 +1,7 @@
 {%- assign lean_topic = include.topic | default: page.topic_id -%}
 {%- assign lean_entry = site.data.lean.results[lean_topic][include.id] -%}
 {% if lean_entry %}
+{%- assign verification = lean_entry.verification -%}
 <details class="lean-formalization"{% if include.open %} open{% endif %}>
   <summary>Formalización en Lean{% if lean_entry.kind == 'mathlib' %} · Mathlib{% endif %}</summary>
   <div class="lean-formalization-body">
@@ -10,8 +11,22 @@
 {{ lean_entry.code }}
 ~~~{% endcapture %}
     {{ lean_fence | markdownify }}
-    {% if lean_entry.source_url %}<p><a href="{{ lean_entry.source_url | escape }}">Ver código fuente ↗</a></p>{% endif %}
+    {% if lean_entry.source_url %}<p><a href="{{ lean_entry.source_url | escape }}">Ver fragmento fuente ↗</a></p>{% endif %}
+    {% if verification.status == 'verified' and verification.commit and verification.toolchain %}
+    <p class="lean-meta" style="color: inherit;">
+      <strong>✓ {% if lean_entry.kind == 'mathlib' %}Declaración de Mathlib comprobada{% else %}Declaración verificada en Lean{% endif %}</strong>
+      · sin sorryAx ni axiomas ajenos a la lista admitida.
+    </p>
+    <p class="lean-meta">
+      Toolchain: <code>{{ verification.toolchain | escape }}</code>
+      · Commit: <code>{{ verification.commit | slice: 0, 12 | escape }}</code>.
+      {% if verification.axioms.size > 0 %}
+      Axiomas: <code>{{ verification.axioms | join: ', ' | escape }}</code>.
+      {% else %}Sin dependencias axiomáticas.{% endif %}
+    </p>
+    {% else %}
     <p class="lean-meta">Código de referencia · verificación automática pendiente.</p>
+    {% endif %}
   </div>
 </details>
 {% else %}

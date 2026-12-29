@@ -1,5 +1,23 @@
+{%- assign theorem_lean_enabled = false -%}
+{%- if page.lean == true or include.lean == true -%}
+  {%- assign theorem_lean_enabled = true -%}
+{%- endif -%}
+{%- if include.lean == false -%}
+  {%- assign theorem_lean_enabled = false -%}
+{%- endif -%}
+{%- assign theorem_lean_id = include.lean_id | default: include.id -%}
+{%- assign theorem_lean_open = include.lean_open -%}
+{%- assign theorem_lean_entry = nil -%}
+{%- if theorem_lean_enabled and page.topic_id and theorem_lean_id -%}
+  {%- assign theorem_lean_entry = site.data.lean.results[page.topic_id][theorem_lean_id] -%}
+{%- endif -%}
 {% assign theorem_kind = include.type | default: 'teorema' | downcase %}
 <div class="math-statement" data-statement="{{ theorem_kind | escape }}" {% if include.id %}id="{{ include.id | escape }}"{% endif %}>
-  <div class="statement-heading"><strong class="statement-label">{{ theorem_kind | capitalize }} <span class="statement-number" aria-label="Número"></span></strong>{% if include.title %}<span class="statement-title">({{ include.title | escape }})</span>{% endif %}</div>
+  <div class="statement-heading"><strong class="statement-label">{{ theorem_kind | capitalize }} <span class="statement-number" aria-label="Número"></span></strong>{% if include.title %}<span class="statement-title">({{ include.title | escape }})</span>{% endif %}{% if theorem_lean_enabled and page.topic_id and theorem_lean_id %}<span class="statement-lean-status">{% if theorem_lean_entry %}{% if theorem_lean_entry.kind == 'mathlib' %}Mathlib{% else %}Lean{% endif %}{% else %}Pendiente{% endif %}</span>{% endif %}</div>
   <div class="statement-body">{{ include.content | markdownify }}</div>
+  {% if theorem_lean_enabled and page.topic_id and theorem_lean_id %}
+  <div class="statement-lean">
+    {% include lean.html id=theorem_lean_id open=theorem_lean_open %}
+  </div>
+  {% endif %}
 </div>

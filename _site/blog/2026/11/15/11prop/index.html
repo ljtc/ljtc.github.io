@@ -285,6 +285,7 @@ enunciado es una proposición.</p>
 decidir de manera efectiva si es verdadero o falso. Cuando hayamos decidido si
 es verdadero o falso diremos que hemos dado su <em>valor de verdad</em>.</p>
 </div>
+  
 </div>
 
 <div class="math-statement" data-statement="ejemplo" id="ej-prop">
@@ -306,6 +307,7 @@ asignarle un valor de verdad.</p>
 <p>“$57$” no es una proposición ya que el número $57$ no puede ser ni verdadero ni
 falso por sí mismo.</p>
 </div>
+  
 </div>
 
 <p>Podemos pensar que proposiciones como las del ejemplo son “proposiciones
@@ -449,6 +451,7 @@ $v\colon\prop\to \set{0,1}$) podemos distinguir tres tipos de proposición.</p>
   <li><em>contingente</em> si no es ninguna de las anteriores.</li>
 </ol>
 </div>
+  
 </div>
 
 <p>En términos de funciones diríamos que una fórmula proposicional $\alpha$ es una
@@ -464,6 +467,7 @@ satisface $v(\alpha)=0$.</p>
 <p>Si $\alpha$ y $\beta$ son tautologías, entonces $\alpha\land\beta$,
 $\alpha\lor\beta$, $\alpha\to\beta$ y $\alpha\liff\beta$ son tautologías.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
@@ -496,6 +500,7 @@ proposiciones usadas tienen $1$.
   <div class="statement-body">
 <p>Si $\alpha\land\beta$ es una tautología entonces $\alpha$ y $\beta$ son tautologías.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
@@ -529,6 +534,7 @@ sólo aparecen $1$.
   <div class="statement-body">
 <p>Si $\alpha$ es una tautología, entonces $\neg\alpha$ es una contradicción.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
@@ -575,6 +581,7 @@ $v(P\land Q)\leq v(P\lor Q)$. En general, tenemos la siguiente definición.</p>
 satisface $v(\alpha)\leq v(\beta)$. En esta situación escribimos
 $\alpha\vDash\beta$.</p>
 </div>
+  
 </div>
 
 <p>Definimos implicación lógica en términos de funciones pues es una forma más
@@ -592,6 +599,7 @@ $v(P\to Q)=0$ es cuando $v(P)=1$ y $v(Q)=0$.</p>
 <p>Sean $P$ y $Q$ dos proposiciones. Sucede que $v(P\to Q)=1$ si y sólo si
 $v(P)\leq v(Q)$.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
@@ -629,6 +637,7 @@ usar $v(P\to Q)=\max\set{1-v(P), v(Q)}$.</p>
 <p>Sean $\alpha$ y $\beta$ dos fórmulas proposicionales. Sucede que
 $\alpha\vDash\beta$ si y sólo si $\alpha\to\beta$ es una tautología.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
@@ -676,6 +685,7 @@ queremos.</p>
 $\beta$ son lógicamente equivalentes si para cualquier
 $v\colon\prop\to\set{0,1}$ se satisface $v(\alpha)=v(\beta)$</p>
 </div>
+  
 </div>
 
 <p>De nuevo, esta noción tiene un equivalente con tablas de verdad.</p>
@@ -687,6 +697,7 @@ $v\colon\prop\to\set{0,1}$ se satisface $v(\alpha)=v(\beta)$</p>
 lógicamente equivalente a $\beta$ si y sólo si $\alpha\liff\beta$ es una
 tautología.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
@@ -736,6 +747,7 @@ es la conclusión.</p>
 <p>Además, diremos que el argumento es válido si $\alpha_1\land\dots\land\alpha_n$
 implica lógicamente a $\beta$.</p>
 </div>
+  
 </div>
 
 <p>Otra notación para los argumentos es</p>
@@ -774,6 +786,7 @@ es el siguiente resultado.</p>
 <p>Sea $v\colon\prop\to\set{0,1}$. Si $v(\alpha)=1$ y $v(\alpha\to\beta)=1$,
 entonces $v(\beta)=1$.</p>
 </div>
+  
 </div>
 
 <details class="math-proof">
