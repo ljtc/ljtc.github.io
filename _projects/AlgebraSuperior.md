@@ -41,6 +41,8 @@ modules:
   topic_id: as-combinatoria
 ---
 
+{% include lean-progress.html plan="algebra-superior" %}
+
 ## Descripción
 
 Este proyecto consiste en dar un resumen sobre los temas de los cursos de

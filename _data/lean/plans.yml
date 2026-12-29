@@ -1,0 +1,46 @@
+# Objetivos que se desean vincular y verificar; no son conteos manuales.
+# Agrega metas de nuevos topics con su mismo topic_id de las notas.
+algebra-superior:
+  topics:
+    as-operaciones-conjuntos:
+      title: Operaciones básicas con conjuntos
+      goals:
+        - id: mem_set
+          label: Pertenencia a un conjunto por comprensión
+          kind: mathlib
+        - id: def-cont
+          label: Caracterización de la contención
+          kind: mathlib
+        - id: vacio_sub
+          label: El conjunto vacío está contenido en todo conjunto
+          kind: own
+        - id: sub_total
+          label: Todo conjunto está contenido en el conjunto total
+          kind: own
+        - id: def-un
+          label: Caracterización de la unión
+          kind: mathlib
+        - id: mem_union
+          label: Pertenencia a la unión
+          kind: mathlib
+        - id: izq_cont_un
+          label: El primer conjunto está contenido en la unión
+          kind: own
+        - id: der_cont_un
+          label: El segundo conjunto está contenido en la unión
+          kind: own
+        - id: un_cont
+          label: Propiedad universal de la unión
+          kind: own
+        - id: in_cont_izq
+          label: La intersección está contenida en el primer conjunto
+          kind: own
+        - id: in_cont_der
+          label: La intersección está contenida en el segundo conjunto
+          kind: own
+        - id: cont_in
+          label: Propiedad universal de la intersección
+          kind: own
+        - id: inter_conm
+          label: Conmutatividad de la intersección
+          kind: own

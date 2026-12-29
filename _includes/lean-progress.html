@@ -1,0 +1,40 @@
+{%- assign lp_plan_key = include.plan | default: "algebra-superior" -%}
+{%- assign lp_plan = site.data.lean.plans[lp_plan_key] -%}
+{%- assign lp_modules = include.modules | default: page.modules -%}
+<section class="lean-dashboard" data-lean-dashboard
+  data-plan="{{ lp_plan | jsonify | escape }}"
+  data-modules="{{ lp_modules | jsonify | escape }}"
+  aria-label="Progreso de las formalizaciones en Lean" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/lean-progress.css' | relative_url }}">
+  <h2 class="ld-heading">Formalización en Lean</h2>
+  <p class="ld-intro">Avance de los objetivos planificados, según el último registro publicado.</p>
+  <template data-lean-records>
+    {%- for lp_topic_pair in site.data.lean.results -%}
+      {%- for lp_entry_pair in lp_topic_pair[1] -%}
+        {%- assign lp_entry = lp_entry_pair[1] -%}
+        <span data-topic="{{ lp_topic_pair[0] | escape }}"
+          data-id="{{ lp_entry_pair[0] | escape }}"
+          data-kind="{{ lp_entry.kind | escape }}"
+          data-declaration="{{ lp_entry.declaration | escape }}"
+          data-status="{{ lp_entry.verification.status | escape }}"
+          data-commit="{{ lp_entry.verification.commit | escape }}"
+          data-toolchain="{{ lp_entry.verification.toolchain | escape }}"
+          data-source="{{ lp_entry.source_url | escape }}"></span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </template>
+  <template data-lean-posts>
+    {%- for lp_post in site.posts -%}
+      {%- if lp_post.topic_id -%}
+        <span data-topic="{{ lp_post.topic_id | escape }}"
+          data-title="{{ lp_post.title | escape }}"
+          data-url="{{ lp_post.url | relative_url | escape }}"></span>
+      {%- endif -%}
+    {%- endfor -%}
+  </template>
+  <div data-lean-content aria-live="polite">
+    <p class="ld-muted">Cargando progreso de Lean…</p>
+  </div>
+  <noscript><p>Activa JavaScript para consultar el panel de progreso.</p></noscript>
+  <script src="{{ '/assets/js/lean-progress.js' | relative_url }}" defer></script>
+</section>
