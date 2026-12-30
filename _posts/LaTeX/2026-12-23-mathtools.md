@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Algunos paquetes de LaTeX"
+title: "mathtools"
 topic_id: l-mathtools
 math: true
 latex_editor: true
