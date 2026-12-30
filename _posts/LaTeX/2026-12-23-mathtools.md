@@ -1,18 +1,12 @@
 ---
 layout: post
 title: "Algunos paquetes de LaTeX"
-topic_id: l-paquetes
+topic_id: l-mathtools
 math: true
 latex_editor: true
 ---
 
-## Algunos paquetes
-Para extender las capacidades de LaTeX es necesario usar paquetes. Así, para
-escribir un documento es recomendable cargar ciertos paquetes. Se recomienda
-cargar la menor cantidad de paquetes posible para evitar conflictos o tener
-errores que sean difíciles de interpretar.
-
-### mathtools
+## mathtools
 
 Un paquete que suele ser usado en todos los documentos es `amsmath`. Sin
 embargo, aquí no recomendaremos usar ese paquete, ya que como muchas otras cosas
@@ -25,12 +19,12 @@ siguiente ejemplo:
 \usepackage{amsmath}
 
 \begin{document}
-\[
+\begin{equation}
   \begin{gathered}
     [c] = a\\
     [d] = b
   \end{gathered}
-\]
+\end{equation}
 \end{document}
 {% endcapture %}
 
