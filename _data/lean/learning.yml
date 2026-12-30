@@ -1,0 +1,7 @@
+# Agrupación didáctica del catálogo de EJERCICIOS, independiente de results.yml.
+# Cada topic_id pertenece a un solo capítulo. Los no asignados aparecen aparte.
+chapters:
+  conjuntos:
+    title: Conjuntos
+    topics:
+      - as-operaciones-conjuntos

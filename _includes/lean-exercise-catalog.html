@@ -1,0 +1,61 @@
+<section class="lexp-catalog" data-lexp-catalog markdown="0">
+  <div class="lexp-dashboard" data-lexp-dashboard hidden>
+    <div class="lexp-dashboard-head">
+      <h2>Mi progreso</h2>
+      <button type="button" class="lexp-button lexp-primary" data-lexp-continue>Continuar práctica</button>
+    </div>
+    <p class="lexp-explainer">Los estados son personales. Marcar un ejercicio como completado no acredita una demostración verificada por Lean.</p>
+    <div class="lexp-overview" data-lexp-overview aria-live="polite"></div>
+    <div class="lexp-chapters" data-lexp-chapters></div>
+    <div class="lexp-backup">
+      <button type="button" class="lexp-button" data-lexp-export>Exportar progreso</button>
+      <button type="button" class="lexp-button" data-lexp-import>Importar progreso</button>
+      <input type="file" data-lexp-file accept=".json,application/json" hidden>
+      <button type="button" class="lexp-button lexp-reset" data-lexp-reset>Restablecer estados</button>
+    </div>
+    <p class="lexp-memory" data-lexp-memory></p>
+    <p class="lexp-message" data-lexp-message role="status" aria-live="polite"></p>
+  </div>
+  <div class="lexp-filters" data-lexp-filters hidden>
+    <label class="lexp-search"><span>Buscar ejercicio</span><input type="search" data-lexp-search placeholder="Título, tema o palabra clave"></label>
+    <label><span>Capítulo</span><select data-lexp-chapter><option value="">Todos</option></select></label>
+    <label><span>Tema</span><select data-lexp-topic><option value="">Todos</option></select></label>
+    <label><span>Dificultad</span><select data-lexp-level><option value="">Todas</option></select></label>
+    <label><span>Estado</span><select data-lexp-state><option value="">Todos</option><option value="unfinished">Por completar</option><option value="pending">Pendiente</option><option value="in-progress">En progreso</option><option value="completed">Completado</option></select></label>
+    <button type="button" class="lexp-button" data-lexp-clear>Limpiar filtros</button>
+    <p class="lexp-results" data-lexp-results role="status" tabindex="-1"></p>
+  </div>
+  {% for lex_topic_pair in site.data.lean.exercises %}
+    {% assign lex_cat_topic = lex_topic_pair[0] %}
+    {% assign lex_cat_title = lex_cat_topic %}
+    {% for lex_cat_plan in site.data.lean.plans %}
+      {% assign lex_cat_topics = lex_cat_plan[1].topics %}
+      {% assign lex_cat_match = lex_cat_topics[lex_cat_topic] %}
+      {% if lex_cat_match and lex_cat_match.title %}
+        {% assign lex_cat_title = lex_cat_match.title %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% assign lex_cat_chapter = '' %}
+    {% assign lex_cat_chapter_title = 'Sin capítulo asignado' %}
+    {% for lex_chapter_pair in site.data.lean.learning.chapters %}
+      {% assign lex_chapter_entry = lex_chapter_pair[1] %}
+      {% if lex_chapter_entry.topics contains lex_cat_topic %}
+        {% assign lex_cat_chapter = lex_chapter_pair[0] %}
+        {% assign lex_cat_chapter_title = lex_chapter_entry.title | default: lex_cat_chapter %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    <section class="lexp-topic-group" data-lexp-topic-group data-topic="{{ lex_cat_topic | escape }}" data-topic-title="{{ lex_cat_title | escape }}" data-chapter="{{ lex_cat_chapter | escape }}" data-chapter-title="{{ lex_cat_chapter_title | escape }}">
+      <div class="lexp-topic-head">
+        <h2>{{ lex_cat_title | escape }}</h2>
+        <div class="lexp-topic-progress" data-lexp-topic-progress hidden></div>
+      </div>
+      {% for lex_item in lex_topic_pair[1] %}
+        {% assign lex_cat_id = lex_item[0] %}
+        {% include lean-exercise.html topic=lex_cat_topic id=lex_cat_id %}
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <p class="lexp-empty" data-lexp-empty hidden>No hay ejercicios que coincidan con los filtros.</p>
+</section>
