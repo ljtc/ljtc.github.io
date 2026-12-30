@@ -1,0 +1,98 @@
+# Rutas DIDÁCTICAS. Los requisitos se eligen para estudiar; no se infieren
+# de las referencias de Lean. Cada concepto tiene un identificador estable.
+schema: 1
+concepts:
+  pertenencia:
+    title: Pertenencia y comprensión de conjuntos
+    topic: as-operaciones-conjuntos
+    result: mem_set
+    study: Revisa la pertenencia de un elemento a un conjunto definido por una propiedad.
+    requires: []
+    exercises: []
+  contencion:
+    title: Contención de conjuntos
+    topic: as-operaciones-conjuntos
+    result: def-cont
+    study: Entiende la definición de A ⊆ B como una implicación entre pertenencias. Practica introducir un elemento arbitrario y su hipótesis de pertenencia.
+    requires:
+      - pertenencia
+    exercises: []
+    optional_exercises:
+      - cont_reflexiva
+  conjunto-vacio:
+    title: Contención del conjunto vacío
+    topic: as-operaciones-conjuntos
+    result: vacio_sub
+    study: Usa la imposibilidad de pertenecer al conjunto vacío para demostrar una contención.
+    requires:
+      - contencion
+    exercises:
+      - vacio_sub
+  union:
+    title: Pertenencia a una unión
+    topic: as-operaciones-conjuntos
+    result: mem_union
+    study: Interpreta la pertenencia a A ∪ B como una disyunción y revisa sus dos casos.
+    requires:
+      - pertenencia
+    exercises: []
+  inclusion-union:
+    title: Contenciones en la unión
+    topic: as-operaciones-conjuntos
+    result: izq_cont_un
+    study: Introduce una pertenencia y construye el caso izquierdo de la disyunción.
+    requires:
+      - contencion
+      - union
+    exercises:
+      - izq_cont_un
+  union-universal:
+    title: Propiedad universal de la unión
+    topic: as-operaciones-conjuntos
+    result: un_cont
+    study: Descompón la pertenencia a la unión en dos casos y usa las hipótesis de contención.
+    requires:
+      - inclusion-union
+    exercises:
+      - un_cont
+  interseccion:
+    title: Pertenencia a una intersección
+    topic: as-operaciones-conjuntos
+    result: in_cont_izq
+    study: Interpreta la pertenencia a A ∩ B como una conjunción y revisa las proyecciones de sus componentes. La ficha relacionada ejemplifica una de las contenciones.
+    requires:
+      - pertenencia
+      - contencion
+    exercises: []
+  interseccion-universal:
+    title: Propiedad universal de la intersección
+    topic: as-operaciones-conjuntos
+    result: cont_in
+    study: Construye ambas componentes de la conjunción a partir de las dos hipótesis de contención.
+    requires:
+      - interseccion
+    exercises:
+      - cont_in
+routes:
+  operaciones-conjuntos:
+    title: Operaciones básicas con conjuntos
+    description: Revisa la pertenencia y la contención, y practica las propiedades básicas del conjunto vacío, la unión y la intersección.
+    targets:
+      - conjunto-vacio
+      - union-universal
+      - interseccion-universal
+  contencion-vacio:
+    title: Contención y conjunto vacío
+    description: Un recorrido breve para practicar implicaciones y contradicción.
+    targets:
+      - conjunto-vacio
+  propiedad-union:
+    title: Propiedad universal de la unión
+    description: Desde la pertenencia a conjuntos hasta razonamientos por casos.
+    targets:
+      - union-universal
+  propiedad-interseccion:
+    title: Propiedad universal de la intersección
+    description: Desde las contenciones hasta la construcción de una conjunción.
+    targets:
+      - interseccion-universal

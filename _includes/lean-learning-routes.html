@@ -1,0 +1,55 @@
+<section class="lroute" data-lroute data-route-config="{{ site.data.lean.routes | jsonify | escape }}" data-catalog-url="{{ '/ejercicios-lean/' | relative_url }}" data-doc-url="{{ '/formalizacion/' | relative_url }}" data-graph-url="{{ '/dependencias/' | relative_url }}" data-routes-url="{{ '/rutas-lean/' | relative_url }}" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/lean-learning-routes.css' | relative_url }}">
+  <h1>Rutas de aprendizaje</h1>
+  <p>Elige un objetivo del curso y revisa los conceptos previos. Las rutas son recomendaciones didácticas: no bloquean el acceso a ninguna nota ni acreditan una prueba formal.</p>
+  <nav class="lroute-nav" aria-label="Recursos de Lean">
+    <a href="{{ '/ejercicios-lean/' | relative_url }}">Catálogo de ejercicios</a>
+    <a href="{{ '/dependencias/' | relative_url }}">Grafo de dependencias de Lean</a>
+  </nav>
+  <template data-lroute-exercises>
+    {% for lr_topic_pair in site.data.lean.exercises %}
+      {% for lr_ex_pair in lr_topic_pair[1] %}
+      <span data-topic="{{ lr_topic_pair[0] | escape }}" data-id="{{ lr_ex_pair[0] | escape }}" data-title="{{ lr_ex_pair[1].title | default: lr_ex_pair[0] | escape }}" data-level="{{ lr_ex_pair[1].level | escape }}"></span>
+      {% endfor %}
+    {% endfor %}
+  </template>
+  <template data-lroute-resources>
+    {% for lr_concept_pair in site.data.lean.routes.concepts %}
+      {% assign lr_c = lr_concept_pair[1] %}
+      {% assign lr_record = site.data.lean.results[lr_c.topic][lr_c.result] %}
+      {% assign lr_posts = site.posts | where: "topic_id", lr_c.topic %}
+      {% assign lr_post_url = '' %}
+      {% if lr_posts.size == 1 %}
+        {% assign lr_post = lr_posts | first %}
+        {% assign lr_post_url = lr_post.url | relative_url %}
+      {% endif %}
+      <span data-concept="{{ lr_concept_pair[0] | escape }}" data-post-url="{{ lr_post_url | escape }}"
+        data-exists="{% if lr_record %}true{% else %}false{% endif %}"
+        data-name="{{ lr_record.verification.resolved_declaration | default: lr_record.declaration | escape }}"
+        data-status="{{ lr_record.verification.status | escape }}"
+        data-commit="{{ lr_record.verification.commit | escape }}"
+        data-deps="{{ lr_record.dependencies | jsonify | escape }}"></span>
+    {% endfor %}
+  </template>
+  <p class="lroute-message" data-lroute-message role="status">Cargando rutas…</p>
+  <noscript><p>Activa JavaScript para calcular las rutas y consultar tu progreso. El catálogo de ejercicios y las notas siguen disponibles.</p></noscript>
+  <div data-lroute-app hidden>
+    <section class="lroute-overview">
+      <label class="lroute-picker">Objetivo de estudio <select data-lroute-pick></select></label>
+      <p data-lroute-description class="lroute-description"></p>
+      <div data-lroute-summary class="lroute-summary" aria-live="polite"></div>
+      <div data-lroute-next class="lroute-next"></div>
+      <button data-lroute-continue type="button" class="lroute-button lroute-primary">Continuar ruta</button>
+    </section>
+    <div class="lroute-backup">
+      <button type="button" class="lroute-button" data-lroute-export>Exportar lecturas</button>
+      <button type="button" class="lroute-button" data-lroute-import>Importar lecturas</button>
+      <input type="file" accept=".json,application/json" data-lroute-file hidden>
+      <button type="button" class="lroute-button" data-lroute-reset>Restablecer lecturas</button>
+    </div>
+    <p data-lroute-memory class="lroute-muted"></p>
+    <p data-lroute-notice class="lroute-muted" role="status" aria-live="polite"></p>
+    <div data-lroute-path class="lroute-path"></div>
+  </div>
+  <script src="{{ '/assets/js/lean-learning-routes.js' | relative_url }}" data-routes-url="{{ '/rutas-lean/' | relative_url }}" defer></script>
+</section>
