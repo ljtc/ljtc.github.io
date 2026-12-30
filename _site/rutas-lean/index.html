@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Estudia los prerrequisitos y practica los conceptos de Álgebra Superior en Lean.">
+  <title>Rutas de aprendizaje de Lean · Luis Turcio</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  
+  
+  
+  
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
+  <main id="contenido" class="container main-content"><section class="lroute" data-lroute="" data-route-config="{&quot;schema&quot;:1,&quot;concepts&quot;:{&quot;pertenencia&quot;:{&quot;title&quot;:&quot;Pertenencia y comprensión de conjuntos&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;mem_set&quot;,&quot;study&quot;:&quot;Revisa la pertenencia de un elemento a un conjunto definido por una propiedad.&quot;,&quot;requires&quot;:[],&quot;exercises&quot;:[]},&quot;contencion&quot;:{&quot;title&quot;:&quot;Contención de conjuntos&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;def-cont&quot;,&quot;study&quot;:&quot;Entiende la definición de A ⊆ B como una implicación entre pertenencias. Practica introducir un elemento arbitrario y su hipótesis de pertenencia.&quot;,&quot;requires&quot;:[&quot;pertenencia&quot;],&quot;exercises&quot;:[],&quot;optional_exercises&quot;:[&quot;cont_reflexiva&quot;]},&quot;conjunto-vacio&quot;:{&quot;title&quot;:&quot;Contención del conjunto vacío&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;vacio_sub&quot;,&quot;study&quot;:&quot;Usa la imposibilidad de pertenecer al conjunto vacío para demostrar una contención.&quot;,&quot;requires&quot;:[&quot;contencion&quot;],&quot;exercises&quot;:[&quot;vacio_sub&quot;]},&quot;union&quot;:{&quot;title&quot;:&quot;Pertenencia a una unión&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;mem_union&quot;,&quot;study&quot;:&quot;Interpreta la pertenencia a A ∪ B como una disyunción y revisa sus dos casos.&quot;,&quot;requires&quot;:[&quot;pertenencia&quot;],&quot;exercises&quot;:[]},&quot;inclusion-union&quot;:{&quot;title&quot;:&quot;Contenciones en la unión&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;izq_cont_un&quot;,&quot;study&quot;:&quot;Introduce una pertenencia y construye el caso izquierdo de la disyunción.&quot;,&quot;requires&quot;:[&quot;contencion&quot;,&quot;union&quot;],&quot;exercises&quot;:[&quot;izq_cont_un&quot;]},&quot;union-universal&quot;:{&quot;title&quot;:&quot;Propiedad universal de la unión&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;un_cont&quot;,&quot;study&quot;:&quot;Descompón la pertenencia a la unión en dos casos y usa las hipótesis de contención.&quot;,&quot;requires&quot;:[&quot;inclusion-union&quot;],&quot;exercises&quot;:[&quot;un_cont&quot;]},&quot;interseccion&quot;:{&quot;title&quot;:&quot;Pertenencia a una intersección&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;in_cont_izq&quot;,&quot;study&quot;:&quot;Interpreta la pertenencia a A ∩ B como una conjunción y revisa las proyecciones de sus componentes. La ficha relacionada ejemplifica una de las contenciones.&quot;,&quot;requires&quot;:[&quot;pertenencia&quot;,&quot;contencion&quot;],&quot;exercises&quot;:[]},&quot;interseccion-universal&quot;:{&quot;title&quot;:&quot;Propiedad universal de la intersección&quot;,&quot;topic&quot;:&quot;as-operaciones-conjuntos&quot;,&quot;result&quot;:&quot;cont_in&quot;,&quot;study&quot;:&quot;Construye ambas componentes de la conjunción a partir de las dos hipótesis de contención.&quot;,&quot;requires&quot;:[&quot;interseccion&quot;],&quot;exercises&quot;:[&quot;cont_in&quot;]}},&quot;routes&quot;:{&quot;operaciones-conjuntos&quot;:{&quot;title&quot;:&quot;Operaciones básicas con conjuntos&quot;,&quot;description&quot;:&quot;Revisa la pertenencia y la contención, y practica las propiedades básicas del conjunto vacío, la unión y la intersección.&quot;,&quot;targets&quot;:[&quot;conjunto-vacio&quot;,&quot;union-universal&quot;,&quot;interseccion-universal&quot;]},&quot;contencion-vacio&quot;:{&quot;title&quot;:&quot;Contención y conjunto vacío&quot;,&quot;description&quot;:&quot;Un recorrido breve para practicar implicaciones y contradicción.&quot;,&quot;targets&quot;:[&quot;conjunto-vacio&quot;]},&quot;propiedad-union&quot;:{&quot;title&quot;:&quot;Propiedad universal de la unión&quot;,&quot;description&quot;:&quot;Desde la pertenencia a conjuntos hasta razonamientos por casos.&quot;,&quot;targets&quot;:[&quot;union-universal&quot;]},&quot;propiedad-interseccion&quot;:{&quot;title&quot;:&quot;Propiedad universal de la intersección&quot;,&quot;description&quot;:&quot;Desde las contenciones hasta la construcción de una conjunción.&quot;,&quot;targets&quot;:[&quot;interseccion-universal&quot;]}}}" data-catalog-url="/ejercicios-lean/" data-doc-url="/formalizacion/" data-graph-url="/dependencias/" data-routes-url="/rutas-lean/">
+  <link rel="stylesheet" href="/assets/css/lean-learning-routes.css" />
+  <h1>Rutas de aprendizaje</h1>
+  <p>Elige un objetivo del curso y revisa los conceptos previos. Las rutas son recomendaciones didácticas: no bloquean el acceso a ninguna nota ni acreditan una prueba formal.</p>
+  <nav class="lroute-nav" aria-label="Recursos de Lean">
+    <a href="/ejercicios-lean/">Catálogo de ejercicios</a>
+    <a href="/dependencias/">Grafo de dependencias de Lean</a>
+  </nav>
+  <template data-lroute-exercises="">
+    
+      
+      <span data-topic="as-operaciones-conjuntos" data-id="vacio_sub" data-title="El conjunto vacío está contenido en todo conjunto" data-level="Inicial"></span>
+      
+      <span data-topic="as-operaciones-conjuntos" data-id="izq_cont_un" data-title="El primer conjunto está contenido en la unión" data-level="Inicial"></span>
+      
+      <span data-topic="as-operaciones-conjuntos" data-id="un_cont" data-title="Propiedad universal de la unión" data-level="Intermedio"></span>
+      
+      <span data-topic="as-operaciones-conjuntos" data-id="cont_in" data-title="Propiedad universal de la intersección" data-level="Intermedio"></span>
+      
+      <span data-topic="as-operaciones-conjuntos" data-id="cont_reflexiva" data-title="Reflexividad de la contención" data-level="Inicial"></span>
+      
+    
+  </template>
+  <template data-lroute-resources="">
+    
+      
+      
+      
+      
+      
+      <span data-concept="pertenencia" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="Set.mem_setOf" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;Set.mem_setOf&quot;,&quot;type_refs&quot;:[&quot;Iff&quot;,&quot;Membership.mem&quot;,&quot;Set&quot;,&quot;Set.instMembership&quot;,&quot;Set.ofPred&quot;],&quot;body_refs&quot;:[&quot;Set.mem_ofPred&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="contencion" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="Set.subset_def" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;Set.subset_def&quot;,&quot;type_refs&quot;:[&quot;Eq&quot;,&quot;LE.le&quot;,&quot;Membership.mem&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMembership&quot;],&quot;body_refs&quot;:[&quot;LE.le&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;rfl&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="conjunto-vacio" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="vacio_sub" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;vacio_sub&quot;,&quot;type_refs&quot;:[&quot;EmptyCollection.emptyCollection&quot;,&quot;LE.le&quot;,&quot;Set&quot;,&quot;Set.instEmptyCollection&quot;,&quot;Set.instLE&quot;],&quot;body_refs&quot;:[&quot;EmptyCollection.emptyCollection&quot;,&quot;False&quot;,&quot;False.casesOn&quot;,&quot;False.elim&quot;,&quot;Membership.mem&quot;,&quot;Set&quot;,&quot;Set.instEmptyCollection&quot;,&quot;Set.instMembership&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="union" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="Set.mem_union" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;Set.mem_union&quot;,&quot;type_refs&quot;:[&quot;Iff&quot;,&quot;Max.max&quot;,&quot;Membership.mem&quot;,&quot;Or&quot;,&quot;Set&quot;,&quot;Set.instMax&quot;,&quot;Set.instMembership&quot;],&quot;body_refs&quot;:[&quot;Iff.rfl&quot;,&quot;Max.max&quot;,&quot;Membership.mem&quot;,&quot;Set&quot;,&quot;Set.instMax&quot;,&quot;Set.instMembership&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="inclusion-union" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="izq_cont_un" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;izq_cont_un&quot;,&quot;type_refs&quot;:[&quot;LE.le&quot;,&quot;Max.max&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMax&quot;],&quot;body_refs&quot;:[&quot;Membership.mem&quot;,&quot;Or.inl&quot;,&quot;Set&quot;,&quot;Set.instMembership&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="union-universal" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="un_cont" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;un_cont&quot;,&quot;type_refs&quot;:[&quot;LE.le&quot;,&quot;Max.max&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMax&quot;],&quot;body_refs&quot;:[&quot;LE.le&quot;,&quot;Max.max&quot;,&quot;Membership.mem&quot;,&quot;Or.casesOn&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMax&quot;,&quot;Set.instMembership&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="interseccion" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="in_cont_izq" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;in_cont_izq&quot;,&quot;type_refs&quot;:[&quot;LE.le&quot;,&quot;Min.min&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMin&quot;],&quot;body_refs&quot;:[&quot;Membership.mem&quot;,&quot;Min.min&quot;,&quot;Set&quot;,&quot;Set.instMembership&quot;,&quot;Set.instMin&quot;,&quot;in_cont_izq.match_1_1&quot;]}"></span>
+    
+      
+      
+      
+      
+      
+      <span data-concept="interseccion-universal" data-post-url="/blog/2026/12/24/21con/" data-exists="true" data-name="cont_in" data-status="verified" data-commit="a4870325dddfd867ec56c146bbd7b33eb996de79" data-deps="{&quot;schema&quot;:1,&quot;commit&quot;:&quot;a4870325dddfd867ec56c146bbd7b33eb996de79&quot;,&quot;declaration&quot;:&quot;cont_in&quot;,&quot;type_refs&quot;:[&quot;LE.le&quot;,&quot;Min.min&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMin&quot;],&quot;body_refs&quot;:[&quot;And.intro&quot;,&quot;LE.le&quot;,&quot;Membership.mem&quot;,&quot;Set&quot;,&quot;Set.instLE&quot;,&quot;Set.instMembership&quot;]}"></span>
+    
+  </template>
+  <p class="lroute-message" data-lroute-message="" role="status">Cargando rutas…</p>
+  <noscript><p>Activa JavaScript para calcular las rutas y consultar tu progreso. El catálogo de ejercicios y las notas siguen disponibles.</p></noscript>
+  <div data-lroute-app="" hidden="">
+    <section class="lroute-overview">
+      <label class="lroute-picker">Objetivo de estudio <select data-lroute-pick=""></select></label>
+      <p data-lroute-description="" class="lroute-description"></p>
+      <div data-lroute-summary="" class="lroute-summary" aria-live="polite"></div>
+      <div data-lroute-next="" class="lroute-next"></div>
+      <button data-lroute-continue="" type="button" class="lroute-button lroute-primary">Continuar ruta</button>
+    </section>
+    <div class="lroute-backup">
+      <button type="button" class="lroute-button" data-lroute-export="">Exportar lecturas</button>
+      <button type="button" class="lroute-button" data-lroute-import="">Importar lecturas</button>
+      <input type="file" accept=".json,application/json" data-lroute-file="" hidden="" />
+      <button type="button" class="lroute-button" data-lroute-reset="">Restablecer lecturas</button>
+    </div>
+    <p data-lroute-memory="" class="lroute-muted"></p>
+    <p data-lroute-notice="" class="lroute-muted" role="status" aria-live="polite"></p>
+    <div data-lroute-path="" class="lroute-path"></div>
+  </div>
+  <script src="/assets/js/lean-learning-routes.js" data-routes-url="/rutas-lean/" defer=""></script>
+</section>
+
+</main>
+  
+  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
