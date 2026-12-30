@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Practica las demostraciones del curso de Álgebra Superior en Lean.">
+  <title>Ejercicios de Lean · Luis Turcio</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  
+  
+  
+  
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
+  <main id="contenido" class="container main-content"><link rel="stylesheet" href="/assets/css/lean-exercises.css" />
+
+<script src="/assets/js/lean-exercises.js" defer=""></script>
+
+<h1 id="ejercicios-de-lean">Ejercicios de Lean</h1>
+
+<p>Completa las demostraciones, consulta las pistas si las necesitas y comprueba tu código en Lean Web. El registro de formalizaciones verificadas del curso es independiente de estos ejercicios.</p>
+
+<p><a href="/formalizaciones/">Consultar el índice de formalizaciones</a></p>
+
+<h2 id="operaciones-básicas-con-conjuntos">Operaciones básicas con conjuntos</h2>
+
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="vacio_sub" data-lex-config="{&quot;title&quot;:&quot;El conjunto vacío está contenido en todo conjunto&quot;,&quot;level&quot;:&quot;Inicial&quot;,&quot;result&quot;:&quot;vacio_sub&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_vacio_sub&quot;,&quot;prompt&quot;:&quot;Demuestra que el conjunto vacío está contenido en cualquier conjunto A.&quot;,&quot;prelude&quot;:&quot;import Mathlib\n\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_vacio_sub {α : Type*} (A : Set α) : ∅ ⊆ A := by&quot;,&quot;starter&quot;:&quot;intro x hx\nsorry&quot;,&quot;hints&quot;:[&quot;La hipótesis hx afirma que x pertenece al conjunto vacío.&quot;,&quot;Busca una contradicción a partir de hx. La táctica contradiction puede cerrar la meta.&quot;],&quot;solution&quot;:&quot;intro x hx\ncontradiction&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">El conjunto vacío está contenido en todo conjunto</strong>
+    <span class="lex-level">Inicial</span>
+  </header>
+  <p class="lex-prompt">Demuestra que el conjunto vacío está contenido en cualquier conjunto A.</p>
+  
+  <p class="lex-related"><a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=vacio_sub">Consultar la formalización relacionada ↗</a></p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_vacio_sub {α : Type*} (A : Set α) : ∅ ⊆ A := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">intro x hx
+sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_vacio_sub</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>La hipótesis hx afirma que x pertenece al conjunto vacío.</li><li>Busca una contradicción a partir de hx. La táctica contradiction puede cerrar la meta.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>intro x hx
+contradiction</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="izq_cont_un" data-lex-config="{&quot;title&quot;:&quot;El primer conjunto está contenido en la unión&quot;,&quot;level&quot;:&quot;Inicial&quot;,&quot;result&quot;:&quot;izq_cont_un&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_izq_cont_un&quot;,&quot;prompt&quot;:&quot;Demuestra que todo elemento de A pertenece también a la unión de A y B.&quot;,&quot;prelude&quot;:&quot;import Mathlib\n\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_izq_cont_un {α : Type*} (A B : Set α) : A ⊆ A ∪ B := by&quot;,&quot;starter&quot;:&quot;intro x hx\nsorry&quot;,&quot;hints&quot;:[&quot;La meta de pertenencia a la unión es una disyunción.&quot;,&quot;Usa left para demostrar el miembro izquierdo de esa disyunción. Ya tienes la hipótesis necesaria.&quot;],&quot;solution&quot;:&quot;intro x hx\nleft\nexact hx&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">El primer conjunto está contenido en la unión</strong>
+    <span class="lex-level">Inicial</span>
+  </header>
+  <p class="lex-prompt">Demuestra que todo elemento de A pertenece también a la unión de A y B.</p>
+  
+  <p class="lex-related"><a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=izq_cont_un">Consultar la formalización relacionada ↗</a></p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_izq_cont_un {α : Type*} (A B : Set α) : A ⊆ A ∪ B := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">intro x hx
+sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_izq_cont_un</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>La meta de pertenencia a la unión es una disyunción.</li><li>Usa left para demostrar el miembro izquierdo de esa disyunción. Ya tienes la hipótesis necesaria.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>intro x hx
+left
+exact hx</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="un_cont" data-lex-config="{&quot;title&quot;:&quot;Propiedad universal de la unión&quot;,&quot;level&quot;:&quot;Intermedio&quot;,&quot;result&quot;:&quot;un_cont&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_un_cont&quot;,&quot;prompt&quot;:&quot;Si A y B están contenidos en C, demuestra que su unión también está contenida en C.&quot;,&quot;prelude&quot;:&quot;import Mathlib\n\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_un_cont {α : Type*} (A B C : Set α) (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by&quot;,&quot;starter&quot;:&quot;rintro x (hx | hx)\n· sorry\n· sorry&quot;,&quot;hints&quot;:[&quot;El argumento se divide en dos casos, según si x pertenece a A o a B.&quot;,&quot;Aplica hA en el primer caso y hB en el segundo. Ambas hipótesis son contenciones utilizables como funciones.&quot;],&quot;solution&quot;:&quot;rintro x (hx | hx)\n· exact hA hx\n· exact hB hx&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">Propiedad universal de la unión</strong>
+    <span class="lex-level">Intermedio</span>
+  </header>
+  <p class="lex-prompt">Si A y B están contenidos en C, demuestra que su unión también está contenida en C.</p>
+  
+  <p class="lex-related"><a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=un_cont">Consultar la formalización relacionada ↗</a></p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_un_cont {α : Type*} (A B C : Set α) (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">rintro x (hx | hx)
+· sorry
+· sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_un_cont</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>El argumento se divide en dos casos, según si x pertenece a A o a B.</li><li>Aplica hA en el primer caso y hB en el segundo. Ambas hipótesis son contenciones utilizables como funciones.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>rintro x (hx | hx)
+· exact hA hx
+· exact hB hx</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="cont_in" data-lex-config="{&quot;title&quot;:&quot;Propiedad universal de la intersección&quot;,&quot;level&quot;:&quot;Intermedio&quot;,&quot;result&quot;:&quot;cont_in&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_cont_in&quot;,&quot;prompt&quot;:&quot;Si C está contenido tanto en A como en B, demuestra que está contenido en su intersección.&quot;,&quot;prelude&quot;:&quot;import Mathlib\n\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_cont_in {α : Type*} (A B C : Set α) (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by&quot;,&quot;starter&quot;:&quot;intro x hx\nconstructor\n· sorry\n· sorry&quot;,&quot;hints&quot;:[&quot;La pertenencia a una intersección corresponde a una conjunción.&quot;,&quot;Usa constructor y demuestra cada componente con hA hx y hB hx.&quot;],&quot;solution&quot;:&quot;intro x hx\nconstructor\n· exact hA hx\n· exact hB hx&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">Propiedad universal de la intersección</strong>
+    <span class="lex-level">Intermedio</span>
+  </header>
+  <p class="lex-prompt">Si C está contenido tanto en A como en B, demuestra que está contenido en su intersección.</p>
+  
+  <p class="lex-related"><a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=cont_in">Consultar la formalización relacionada ↗</a></p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_cont_in {α : Type*} (A B C : Set α) (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">intro x hx
+constructor
+· sorry
+· sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_cont_in</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>La pertenencia a una intersección corresponde a una conjunción.</li><li>Usa constructor y demuestra cada componente con hA hx y hB hx.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>intro x hx
+constructor
+· exact hA hx
+· exact hB hx</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="cont_reflexiva" data-lex-config="{&quot;title&quot;:&quot;Reflexividad de la contención&quot;,&quot;level&quot;:&quot;Inicial&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_reflexividad&quot;,&quot;prompt&quot;:&quot;Demuestra que A está contenido en sí mismo.&quot;,&quot;prelude&quot;:&quot;import Mathlib\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_reflexividad\n    {α : Type*} (A : Set α) : A ⊆ A := by&quot;,&quot;starter&quot;:&quot;intro x hx\nsorry&quot;,&quot;hints&quot;:[&quot;Introduce un elemento arbitrario.&quot;,&quot;La hipótesis hx coincide con la meta.&quot;],&quot;solution&quot;:&quot;intro x hx\nexact hx&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">Reflexividad de la contención</strong>
+    <span class="lex-level">Inicial</span>
+  </header>
+  <p class="lex-prompt">Demuestra que A está contenido en sí mismo.</p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_reflexividad
+    {α : Type*} (A : Set α) : A ⊆ A := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">intro x hx
+sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_reflexividad</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>Introduce un elemento arbitrario.</li><li>La hipótesis hx coincide con la meta.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>intro x hx
+exact hx</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
+</main>
+  
+  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

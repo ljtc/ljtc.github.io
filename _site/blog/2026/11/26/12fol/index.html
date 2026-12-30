@@ -60,193 +60,6 @@ window.MathJax.tex.macros = {
   <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
-
-  
-  
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-        
-          <nav class="project-breadcrumb" aria-label="Ruta en Álgebra Superior">
-            <a href="/proyectos/">Proyectos</a><span aria-hidden="true"> / </span>
-            <a href="/proyectos/algebrasuperior/">Álgebra Superior</a><span aria-hidden="true"> / </span>
-            <span>Lógica · Tema 1.2</span>
-          </nav>
-        
-      
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-    
-  
-
-
 <p class="eyebrow">Publicación · <time datetime="2026-11-26">26/11/2026</time></p>
 <h1>Lógica de primer orden</h1>
 <p class="lead">Introducción de los cuantificadores universal y existencial</p>
@@ -263,6 +76,27 @@ window.MathJax.tex.macros = {
 
 
 <div class="prose" data-toc-content>
+  
+    <section class="lean-note-nav" data-lean-note-nav data-lx-note-topic="as-primer-orden" aria-label="Formalizaciones de esta nota" hidden markdown="0">
+  <link rel="stylesheet" href="/assets/css/lean-note-nav.css">
+  <div class="lx-nav-head">
+    <strong>Formalizaciones de esta nota</strong>
+    <span data-lx-count class="lx-count"></span>
+  </div>
+  <p data-lx-message class="lx-message" role="status" aria-live="polite" hidden></p>
+  <div data-lx-tools class="lx-nav-tools" hidden>
+    <button type="button" data-lx-expand>Mostrar todas</button>
+    <button type="button" data-lx-collapse>Ocultar todas</button>
+  </div>
+  <details class="lx-nav-list" data-lx-list-wrap>
+    <summary>Consultar formalizaciones</summary>
+    <ul data-lx-list></ul>
+  </details>
+  <p class="lx-disclaimer">Estado de las declaraciones vinculadas en esta nota, no una auditoría del texto matemático.</p>
+  <script src="/assets/js/lean-note-nav.js" defer></script>
+</section>
+
+  
   <h2 id="introducción">Introducción</h2>
 
 <p>Con lógica de proposiciones es posible estudiar la forma de algunos enunciados
@@ -393,198 +227,8 @@ discurso es una parte determinante en el valor de verdad de estas afirmaciones.<
 
 
 </div>
-
-  
-  
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-        
-          <nav class="project-sequence" aria-label="Navegación en Álgebra Superior">
-            <p class="eyebrow">CONTINUAR LEYENDO</p>
-            <h2>Álgebra Superior</h2>
-            <a class="project-sequence-index" href="/proyectos/algebrasuperior/#project-contents-title">Volver al índice del proyecto</a>
-            <div class="project-sequence-grid">
-              <a class="project-sequence-prev" rel="prev" href="/blog/2026/11/15/11prop/"><small>← Anterior · 1.1</small><strong>Lógica de proposiciones</strong></a>
-              <a class="project-sequence-next" rel="next" href="/blog/2026/12/24/21con/"><small>Siguiente · 2.1 →</small><strong>Operaciones básicas con conjuntos</strong></a>
-            </div>
-          </nav>
-        
-      
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-    
-  
-
-
-</article></main>
+</article>
+</main>
   
   <script>
     document.querySelectorAll('script[type="text/tikz"]')

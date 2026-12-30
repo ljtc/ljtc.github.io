@@ -1,0 +1,123 @@
+# Cada clave de tema coincide con topic_id de la nota.
+# starter y solution contienen solamente las tácticas, sin el "by" inicial.
+as-operaciones-conjuntos:
+  vacio_sub:
+    title: El conjunto vacío está contenido en todo conjunto
+    level: Inicial
+    result: vacio_sub
+    project: mathlib-stable
+    declaration: ejercicio_vacio_sub
+    prompt: Demuestra que el conjunto vacío está contenido en cualquier conjunto A.
+    prelude: |-
+      import Mathlib
+
+      open Set
+    header: |-
+      theorem ejercicio_vacio_sub {α : Type*} (A : Set α) : ∅ ⊆ A := by
+    starter: |-
+      intro x hx
+      sorry
+    hints:
+      - La hipótesis hx afirma que x pertenece al conjunto vacío.
+      - Busca una contradicción a partir de hx. La táctica contradiction puede cerrar la meta.
+    solution: |-
+      intro x hx
+      contradiction
+
+  izq_cont_un:
+    title: El primer conjunto está contenido en la unión
+    level: Inicial
+    result: izq_cont_un
+    project: mathlib-stable
+    declaration: ejercicio_izq_cont_un
+    prompt: Demuestra que todo elemento de A pertenece también a la unión de A y B.
+    prelude: |-
+      import Mathlib
+
+      open Set
+    header: |-
+      theorem ejercicio_izq_cont_un {α : Type*} (A B : Set α) : A ⊆ A ∪ B := by
+    starter: |-
+      intro x hx
+      sorry
+    hints:
+      - La meta de pertenencia a la unión es una disyunción.
+      - Usa left para demostrar el miembro izquierdo de esa disyunción. Ya tienes la hipótesis necesaria.
+    solution: |-
+      intro x hx
+      left
+      exact hx
+
+  un_cont:
+    title: Propiedad universal de la unión
+    level: Intermedio
+    result: un_cont
+    project: mathlib-stable
+    declaration: ejercicio_un_cont
+    prompt: Si A y B están contenidos en C, demuestra que su unión también está contenida en C.
+    prelude: |-
+      import Mathlib
+
+      open Set
+    header: |-
+      theorem ejercicio_un_cont {α : Type*} (A B C : Set α) (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by
+    starter: |-
+      rintro x (hx | hx)
+      · sorry
+      · sorry
+    hints:
+      - El argumento se divide en dos casos, según si x pertenece a A o a B.
+      - Aplica hA en el primer caso y hB en el segundo. Ambas hipótesis son contenciones utilizables como funciones.
+    solution: |-
+      rintro x (hx | hx)
+      · exact hA hx
+      · exact hB hx
+
+  cont_in:
+    title: Propiedad universal de la intersección
+    level: Intermedio
+    result: cont_in
+    project: mathlib-stable
+    declaration: ejercicio_cont_in
+    prompt: Si C está contenido tanto en A como en B, demuestra que está contenido en su intersección.
+    prelude: |-
+      import Mathlib
+
+      open Set
+    header: |-
+      theorem ejercicio_cont_in {α : Type*} (A B C : Set α) (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by
+    starter: |-
+      intro x hx
+      constructor
+      · sorry
+      · sorry
+    hints:
+      - La pertenencia a una intersección corresponde a una conjunción.
+      - Usa constructor y demuestra cada componente con hA hx y hB hx.
+    solution: |-
+      intro x hx
+      constructor
+      · exact hA hx
+      · exact hB hx
+    
+  cont_reflexiva:
+    title: Reflexividad de la contención
+    level: Inicial
+    project: mathlib-stable
+    declaration: ejercicio_reflexividad
+    prompt: Demuestra que A está contenido en sí mismo.
+    prelude: |-
+      import Mathlib
+      open Set
+    header: |-
+      theorem ejercicio_reflexividad
+          {α : Type*} (A : Set α) : A ⊆ A := by
+    starter: |-
+      intro x hx
+      sorry
+    hints:
+      - Introduce un elemento arbitrario.
+      - La hipótesis hx coincide con la meta.
+    solution: |-
+      intro x hx
+      exact hx

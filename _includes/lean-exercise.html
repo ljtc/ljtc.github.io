@@ -1,0 +1,62 @@
+{%- assign lex_topic = include.topic | default: page.topic_id -%}
+{%- assign lex_id = include.id -%}
+{%- assign lex_entry = site.data.lean.exercises[lex_topic][lex_id] -%}
+{% if lex_entry %}
+{%- assign lex_result = lex_entry.result | default: lex_id -%}
+{%- assign lex_record = site.data.lean.results[lex_topic][lex_result] -%}
+<section class="lean-exercise" data-lean-exercise data-lex-topic="{{ lex_topic | escape }}" data-lex-id="{{ lex_id | escape }}" data-lex-config="{{ lex_entry | jsonify | escape }}" markdown="0">
+  <header class="lex-head">
+    <strong class="lex-title">{{ lex_entry.title | escape }}</strong>
+    {% if lex_entry.level %}<span class="lex-level">{{ lex_entry.level | escape }}</span>{% endif %}
+  </header>
+  <p class="lex-prompt">{{ lex_entry.prompt | escape }}</p>
+  {% if lex_record %}
+  <p class="lex-related"><a href="{{ '/formalizacion/' | relative_url }}?tema={{ lex_topic | url_encode }}&amp;id={{ lex_result | url_encode }}">Consultar la formalización relacionada ↗</a></p>
+  {% endif %}
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>{{ lex_entry.prelude | default: 'import Mathlib' | escape }}
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>{{ lex_entry.header | escape }}</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">{{ lex_entry.starter | escape }}</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms {{ lex_entry.declaration | escape }}</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions hidden>
+    <a class="lex-button lex-primary" data-lex-open href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy hidden>Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  {% if lex_entry.hints and lex_entry.hints.size > 0 %}
+  <details class="lex-hints">
+    <summary>Pistas ({{ lex_entry.hints.size }})</summary>
+    <ol>{% for lex_hint in lex_entry.hints %}<li>{{ lex_hint | escape }}</li>{% endfor %}</ol>
+  </details>
+  {% endif %}
+  {% if lex_entry.solution %}
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>{{ lex_entry.solution | escape }}</code></pre>
+    <button type="button" data-lex-use-solution class="lex-button" hidden>Usar esta solución</button>
+  </details>
+  {% endif %}
+  <div class="lex-frame-panel" data-lex-frame-panel hidden>
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot></div>
+  </div>
+</section>
+{% else %}
+<p class="lean-exercise-missing">Ejercicio aún no registrado: <code>{{ lex_topic | escape }} / {{ lex_id | escape }}</code>.</p>
+{% endif %}

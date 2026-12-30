@@ -57,193 +57,6 @@ window.MathJax.tex.macros = {
   <header class="site-header"><div class="container header-inner"><a class="brand" href="/">Luis Turcio<span class="accent">.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">☰</button><nav id="site-nav" class="site-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/proyectos/">Proyectos</a><a href="/blog/">Notas</a><a href="/articulos/">Artículos</a><a href="/acerca/">Acerca de</a></nav></div></header>
   <main id="contenido" class="container main-content"><article class="article">
 <a class="back-link" href="/blog/">← Volver a las notas</a>
-
-  
-  
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-        
-          <nav class="project-breadcrumb" aria-label="Ruta en Álgebra Superior">
-            <a href="/proyectos/">Proyectos</a><span aria-hidden="true"> / </span>
-            <a href="/proyectos/algebrasuperior/">Álgebra Superior</a><span aria-hidden="true"> / </span>
-            <span>Conjuntos · Tema 2.1</span>
-          </nav>
-        
-      
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-    
-  
-
-
 <p class="eyebrow">Publicación · <time datetime="2026-12-24">24/12/2026</time></p>
 <h1>Operaciones básicas con conjuntos</h1>
 <p class="lead">Veremos las primeras propiedades con conjuntos</p>
@@ -260,7 +73,32 @@ window.MathJax.tex.macros = {
 
 
 <div class="prose" data-toc-content>
-  <h2 id="introducción">Introducción</h2>
+  
+    <section class="lean-note-nav" data-lean-note-nav data-lx-note-topic="as-operaciones-conjuntos" aria-label="Formalizaciones de esta nota" hidden markdown="0">
+  <link rel="stylesheet" href="/assets/css/lean-note-nav.css">
+  <div class="lx-nav-head">
+    <strong>Formalizaciones de esta nota</strong>
+    <span data-lx-count class="lx-count"></span>
+  </div>
+  <p data-lx-message class="lx-message" role="status" aria-live="polite" hidden></p>
+  <div data-lx-tools class="lx-nav-tools" hidden>
+    <button type="button" data-lx-expand>Mostrar todas</button>
+    <button type="button" data-lx-collapse>Ocultar todas</button>
+  </div>
+  <details class="lx-nav-list" data-lx-list-wrap>
+    <summary>Consultar formalizaciones</summary>
+    <ul data-lx-list></ul>
+  </details>
+  <p class="lx-disclaimer">Estado de las declaraciones vinculadas en esta nota, no una auditoría del texto matemático.</p>
+  <script src="/assets/js/lean-note-nav.js" defer></script>
+</section>
+
+  
+  <link rel="stylesheet" href="/assets/css/lean-exercises.css" />
+
+<script src="/assets/js/lean-exercises.js" defer=""></script>
+
+<h2 id="introducción">Introducción</h2>
 <p>Una definición intuitiva de conjunto es como una colección de objetos que
 satisfacen una propiedad. Si denotamos con $\varphi(x)$ una propiedad, entonces
 la notación para el “conjunto” de objetos que satisfacen $\varphi$ es</p>
@@ -275,26 +113,30 @@ la propiedad $\varphi$. En símbolos,</p>
 y\in\set{x \mid \varphi(x)} \iff \varphi(y).
 \end{equation}</p>
 
-<details class="lean-formalization">
-  <summary>Formalización en Lean · Mathlib</summary>
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="mem_set" data-lx-name="Set.mem_setOf" data-lx-label="Pertenencia a un conjunto por comprensión" data-lx-state="mathlib" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=mem_set">
+  <summary>Formalización en Lean · Mathlib
+    <span class="lx-state lx-state-mathlib">Mathlib comprobada</span>
+  </summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>mem_setOf</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    <p class="lean-meta"><code>Set.mem_setOf</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=mem_set">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=Set.mem_setOf">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L6-L8">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">mem_setOf</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L6-L8">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración de Mathlib comprobada</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración de Mathlib comprobada</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -337,6 +179,64 @@ con ella.</p>
 
 <h3 id="contención-e-igualdad">Contención e igualdad</h3>
 
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="vacio_sub" data-lex-config="{&quot;title&quot;:&quot;El conjunto vacío está contenido en todo conjunto&quot;,&quot;level&quot;:&quot;Inicial&quot;,&quot;result&quot;:&quot;vacio_sub&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_vacio_sub&quot;,&quot;prompt&quot;:&quot;Demuestra que el conjunto vacío está contenido en cualquier conjunto A.&quot;,&quot;prelude&quot;:&quot;import Mathlib\n\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_vacio_sub {α : Type*} (A : Set α) : ∅ ⊆ A := by&quot;,&quot;starter&quot;:&quot;intro x hx\nsorry&quot;,&quot;hints&quot;:[&quot;La hipótesis hx afirma que x pertenece al conjunto vacío.&quot;,&quot;Busca una contradicción a partir de hx. La táctica contradiction puede cerrar la meta.&quot;],&quot;solution&quot;:&quot;intro x hx\ncontradiction&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">El conjunto vacío está contenido en todo conjunto</strong>
+    <span class="lex-level">Inicial</span>
+  </header>
+  <p class="lex-prompt">Demuestra que el conjunto vacío está contenido en cualquier conjunto A.</p>
+  
+  <p class="lex-related"><a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=vacio_sub">Consultar la formalización relacionada ↗</a></p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_vacio_sub {α : Type*} (A : Set α) : ∅ ⊆ A := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">intro x hx
+sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_vacio_sub</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>La hipótesis hx afirma que x pertenece al conjunto vacío.</li><li>Busca una contradicción a partir de hx. La táctica contradiction puede cerrar la meta.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>intro x hx
+contradiction</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
 <p>Como mencionamos antes la pertenencia es la relación más importante entre
 conjuntos. Ahora veremos cómo definir nuevas relaciones a partir de esta.</p>
 
@@ -352,26 +252,31 @@ $B\subseteq A$. En esta situación escribimos $A=B$.</p>
 </div>
   
   <div class="statement-lean">
-    <details class="lean-formalization">
-  <summary>Formalización en Lean · Mathlib</summary>
+    
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="def-cont" data-lx-name="Set.subset_def" data-lx-label="Caracterización de la contención" data-lx-state="mathlib" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=def-cont">
+  <summary>Formalización en Lean · Mathlib
+    <span class="lx-state lx-state-mathlib">Mathlib comprobada</span>
+  </summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>subset_def</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    <p class="lean-meta"><code>Set.subset_def</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=def-cont">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=Set.subset_def">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L9-L11">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">subset_def</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L9-L11">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración de Mathlib comprobada</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración de Mathlib comprobada</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -394,28 +299,33 @@ que nadie es elemento de él. Es símbolos,</p>
 </div>
   
   <div class="statement-lean">
-    <details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
+    
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="vacio_sub" data-lx-name="vacio_sub" data-lx-label="El conjunto vacío está contenido en todo conjunto" data-lx-state="own" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=vacio_sub">
+  <summary>Formalización en Lean
+    <span class="lx-state lx-state-own">Verificado</span>
+  </summary>
   <div class="lean-formalization-body">
     <p class="lean-meta"><code>vacio_sub</code> · AS1Lean/Conjuntos/Basic.lean</p>
     
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=vacio_sub">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=vacio_sub">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L25-L29">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">vacio_sub</span> : <span class="err">∅</span> <span class="err">⊆</span> <span class="n">A</span> := <span class="k">by</span>
   <span class="n">intro</span> <span class="n">x</span> <span class="n">xe</span>
   <span class="n">contradiction</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L25-L29">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración verificada en Lean</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración verificada en Lean</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -451,6 +361,64 @@ queríamos.
 
 </details>
 
+<section class="lean-exercise" data-lean-exercise="" data-lex-topic="as-operaciones-conjuntos" data-lex-id="cont_reflexiva" data-lex-config="{&quot;title&quot;:&quot;Reflexividad de la contención&quot;,&quot;level&quot;:&quot;Inicial&quot;,&quot;project&quot;:&quot;mathlib-stable&quot;,&quot;declaration&quot;:&quot;ejercicio_reflexividad&quot;,&quot;prompt&quot;:&quot;Demuestra que A está contenido en sí mismo.&quot;,&quot;prelude&quot;:&quot;import Mathlib\nopen Set&quot;,&quot;header&quot;:&quot;theorem ejercicio_reflexividad\n    {α : Type*} (A : Set α) : A ⊆ A := by&quot;,&quot;starter&quot;:&quot;intro x hx\nsorry&quot;,&quot;hints&quot;:[&quot;Introduce un elemento arbitrario.&quot;,&quot;La hipótesis hx coincide con la meta.&quot;],&quot;solution&quot;:&quot;intro x hx\nexact hx&quot;}">
+  <header class="lex-head">
+    <strong class="lex-title">Reflexividad de la contención</strong>
+    <span class="lex-level">Inicial</span>
+  </header>
+  <p class="lex-prompt">Demuestra que A está contenido en sí mismo.</p>
+  
+  <details class="lex-context">
+    <summary>Contexto e importaciones</summary>
+    <pre><code>import Mathlib
+open Set
+
+set_option warningAsError true in</code></pre>
+  </details>
+  <div class="lex-fixed"><pre><code>theorem ejercicio_reflexividad
+    {α : Type*} (A : Set α) : A ⊆ A := by</code></pre></div>
+  <label class="lex-body-label">
+    <span>Tu demostración (tácticas después de <code>by</code>)</span>
+    <textarea data-lex-body="" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">intro x hx
+sorry</textarea>
+  </label>
+  <p class="lex-check-note">Se añadirá <code>#print axioms ejercicio_reflexividad</code> al programa. Sustituye <code>sorry</code> y revisa los mensajes de Lean.</p>
+  <div class="lex-actions" data-lex-actions="" hidden="">
+    <a class="lex-button lex-primary" data-lex-open="" href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Comprobar en Lean Web ↗</a>
+    <button type="button" data-lex-embed="" class="lex-button">Abrir panel en la nota</button>
+    <button type="button" data-lex-copy="" class="lex-button">Copiar programa</button>
+    <button type="button" data-lex-download="" class="lex-button">Descargar .lean</button>
+    <button type="button" data-lex-reset="" class="lex-button">Restaurar</button>
+  </div>
+  <noscript><p>Activa JavaScript para construir el programa completo a partir de tu demostración. También puedes copiarlo manualmente a <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Web</a>.</p></noscript>
+  <p class="lex-status" data-lex-status="" role="status" aria-live="polite">El editor local no compila Lean.</p>
+  <p class="lex-privacy" data-lex-privacy="" hidden="">Al abrir Lean Web, el código se envía a ese servicio externo para su comprobación. No incluyas información privada. Los cambios hechos en Lean Web no se sincronizan de vuelta.</p>
+  
+  <details class="lex-hints">
+    <summary>Pistas (2)</summary>
+    <ol><li>Introduce un elemento arbitrario.</li><li>La hipótesis hx coincide con la meta.</li></ol>
+  </details>
+  
+  
+  <details class="lex-solution">
+    <summary>Consultar una solución</summary>
+    <pre><code>intro x hx
+exact hx</code></pre>
+    <button type="button" data-lex-use-solution="" class="lex-button" hidden="">Usar esta solución</button>
+  </details>
+  
+  <div class="lex-frame-panel" data-lex-frame-panel="" hidden="">
+    <div class="lex-frame-toolbar">
+      <strong>Lean Web · sesión externa</strong>
+      <button type="button" data-lex-close-frame="" class="lex-button">Cerrar panel</button>
+    </div>
+    <p class="lex-check-note">Si el servicio no permite la vista incrustada o no carga, utiliza «Comprobar en Lean Web». El panel no devuelve una calificación al sitio.</p>
+    <div data-lex-frame-slot=""></div>
+  </div>
+</section>
+
+<p><a href="/ejercicios-lean/">Ejercicios interactivos de Lean</a></p>
+
 <h3 id="unión">Unión</h3>
 
 <p>La primera operación que veremos tiene una relación muy cercana con la
@@ -467,26 +435,31 @@ disyunción.</p>
 </div>
   
   <div class="statement-lean">
-    <details class="lean-formalization">
-  <summary>Formalización en Lean · Mathlib</summary>
+    
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="def-un" data-lx-name="Set.union_def" data-lx-label="Caracterización de la unión" data-lx-state="mathlib" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=def-un">
+  <summary>Formalización en Lean · Mathlib
+    <span class="lx-state lx-state-mathlib">Mathlib comprobada</span>
+  </summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>union_def</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    <p class="lean-meta"><code>Set.union_def</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=def-un">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=Set.union_def">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L14-L16">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">union_def</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L14-L16">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración de Mathlib comprobada</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración de Mathlib comprobada</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -503,26 +476,30 @@ disyunción.</p>
 x\in A\cup B\iff x\in A\lor x\in B.
 \end{equation}</p>
 
-<details class="lean-formalization">
-  <summary>Formalización en Lean · Mathlib</summary>
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="mem_union" data-lx-name="Set.mem_union" data-lx-label="Pertenencia a la unión" data-lx-state="mathlib" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=mem_union">
+  <summary>Formalización en Lean · Mathlib
+    <span class="lx-state lx-state-mathlib">Mathlib comprobada</span>
+  </summary>
   <div class="lean-formalization-body">
-    <p class="lean-meta"><code>mem_union</code> · AS1Lean/Conjuntos/Basic.lean</p>
+    <p class="lean-meta"><code>Set.mem_union</code> · AS1Lean/Conjuntos/Basic.lean</p>
     <p class="lean-meta">Consulta de una declaración existente; no es una demostración nueva.</p>
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=mem_union">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=Set.mem_union">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L17-L19">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">#check</span> <span class="n">mem_union</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L17-L19">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración de Mathlib comprobada</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración de Mathlib comprobada</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -536,11 +513,22 @@ x\in A\cup B\iff x\in A\lor x\in B.
 </div>
   
   <div class="statement-lean">
-    <details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
+    
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="izq_cont_un" data-lx-name="izq_cont_un" data-lx-label="El primer conjunto está contenido en la unión" data-lx-state="own" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=izq_cont_un">
+  <summary>Formalización en Lean
+    <span class="lx-state lx-state-own">Verificado</span>
+  </summary>
   <div class="lean-formalization-body">
     <p class="lean-meta"><code>izq_cont_un</code> · AS1Lean/Conjuntos/Basic.lean</p>
     
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=izq_cont_un">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=izq_cont_un">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L37-L42">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">izq_cont_un</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
   <span class="n">intro</span> <span class="n">x</span> <span class="n">xA</span>
@@ -548,17 +536,11 @@ x\in A\cup B\iff x\in A\lor x\in B.
   <span class="n">assumption</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L37-L42">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración verificada en Lean</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración verificada en Lean</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -602,11 +584,22 @@ demostración es análoga, no la veremos.</p>
 </div>
   
   <div class="statement-lean">
-    <details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
+    
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="der_cont_un" data-lx-name="der_cont_un" data-lx-label="El segundo conjunto está contenido en la unión" data-lx-state="own" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=der_cont_un">
+  <summary>Formalización en Lean
+    <span class="lx-state lx-state-own">Verificado</span>
+  </summary>
   <div class="lean-formalization-body">
     <p class="lean-meta"><code>der_cont_un</code> · AS1Lean/Conjuntos/Basic.lean</p>
     
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=der_cont_un">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=der_cont_un">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L44-L49">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">der_cont_un</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> := <span class="k">by</span>
   <span class="n">intro</span> <span class="n">x</span> <span class="n">xB</span>
@@ -614,17 +607,11 @@ demostración es análoga, no la veremos.</p>
   <span class="n">assumption</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L44-L49">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración verificada en Lean</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración verificada en Lean</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -645,11 +632,22 @@ demostrar que es el más pequeño con esta propiedad.</p>
 </div>
   
   <div class="statement-lean">
-    <details class="lean-formalization">
-  <summary>Formalización en Lean</summary>
+    
+<details class="lean-formalization" data-lx-block="" data-lx-topic="as-operaciones-conjuntos" data-lx-id="un_cont" data-lx-name="un_cont" data-lx-label="Propiedad universal de la unión" data-lx-state="own" data-lx-ficha="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=un_cont">
+  <summary>Formalización en Lean
+    <span class="lx-state lx-state-own">Verificado</span>
+  </summary>
   <div class="lean-formalization-body">
     <p class="lean-meta"><code>un_cont</code> · AS1Lean/Conjuntos/Basic.lean</p>
     
+    <p class="lx-block-links">
+      <a href="/formalizacion/?tema=as-operaciones-conjuntos&amp;id=un_cont">Abrir ficha de documentación ↗</a>
+      
+        <a href="/dependencias/?declaracion=un_cont">Ver dependencias ↗</a>
+      
+      
+      <a href="https://github.com/ljtc/AS1Lean/blob/a4870325dddfd867ec56c146bbd7b33eb996de79/AS1Lean/Conjuntos/Basic.lean#L51-L58">Ver fragmento fuente ↗</a>
+    </p>
     
     <div class="language-lean highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">theorem</span> <span class="n">un_cont</span> (<span class="n">hA</span> : <span class="n">A</span> <span class="err">⊆</span> <span class="n">C</span>) (<span class="n">hB</span> : <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span>) : <span class="n">A</span> <span class="err">∪</span> <span class="n">B</span> <span class="err">⊆</span> <span class="n">C</span> := <span class="k">by</span>
   <span class="n">rintro</span> <span class="n">x</span> (<span class="n">xA</span> <span class="o">|</span> <span class="n">xB</span>)
@@ -659,17 +657,11 @@ demostrar que es el más pequeño con esta propiedad.</p>
     <span class="n">exact</span> <span class="n">xB</span>
 </code></pre></div></div>
 
-    <p><a href="https://github.com/ljtc/AS1Lean/blob/f267742f953a056f9b79b3ca01bb9da65d86b490/AS1Lean/Conjuntos/Basic.lean#L51-L58">Ver fragmento fuente ↗</a></p>
     
-    <p class="lean-meta" style="color: inherit;">
-      <strong>✓ Declaración verificada en Lean</strong>
-      · sin sorryAx ni axiomas ajenos a la lista admitida.
-    </p>
-    <p class="lean-meta">
-      Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code>
-      · Commit: <code>f267742f953a</code>.
-      Sin dependencias axiomáticas.
-    </p>
+      <p class="lean-meta" style="color: inherit;"><strong>✓ Declaración verificada en Lean</strong> · sin sorryAx ni axiomas ajenos a la lista admitida.</p>
+      <p class="lean-meta">Toolchain: <code>leanprover/lean4:v4.38.0-rc2</code> · Commit: <code>a4870325dddf</code>.
+        Sin dependencias axiomáticas.
+      </p>
     
   </div>
 </details>
@@ -745,198 +737,8 @@ De esta manera concluimos que $x\in C$, como queríamos.
 
 
 </div>
-
-  
-  
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-        
-          <nav class="project-sequence" aria-label="Navegación en Álgebra Superior">
-            <p class="eyebrow">CONTINUAR LEYENDO</p>
-            <h2>Álgebra Superior</h2>
-            <a class="project-sequence-index" href="/proyectos/algebrasuperior/#project-contents-title">Volver al índice del proyecto</a>
-            <div class="project-sequence-grid">
-              <a class="project-sequence-prev" rel="prev" href="/blog/2026/11/26/12fol/"><small>← Anterior · 1.2</small><strong>Lógica de primer orden</strong></a>
-              
-            </div>
-          </nav>
-        
-      
-    
-      
-      
-      
-      
-      
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-          
-          
-        
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-        
-        
-        
-        
-        
-          
-          
-          
-          
-          
-          
-      
-      
-    
-  
-
-
-</article></main>
+</article>
+</main>
   
   <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Luis Turcio</span><span>Hecho con Jekyll y GitHub Pages</span></div></footer>
   <script src="/assets/js/main.js" defer></script>

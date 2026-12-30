@@ -176,7 +176,13 @@
     const actions=elem("div",undefined,"lwd-actions");
     const post=safeLink(r.postUrl,location.href,true);
     const source=safeLink(r.sourceUrl,location.href);
-    if(post)actions.append(anchor("Leer explicación en la nota",post));
+    if(post){
+      const note=new URL(post);
+      note.searchParams.set("lean_tema",r.topic);
+      note.searchParams.set("lean_id",r.id);
+      note.hash="";
+      actions.append(anchor("Ver formalización en la nota",note.href));
+    }
     if(source)actions.append(anchor(r.kind==="mathlib"?"Ver referencia registrada en AS1Lean":"Ver código fuente",source));
     const g=new URL(graph);g.searchParams.set("declaracion",r.name);
     actions.append(anchor("Ver en el grafo",g.href));
