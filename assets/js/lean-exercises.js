@@ -120,7 +120,10 @@
     });
     function replace(value){
       if(body.value!==c.starter&&body.value!==value&&!window.confirm("Se reemplazará tu demostración actual. ¿Continuar?"))return;
-      body.value=value;persist();body.focus();
+      body.value=value;persist();
+      // Stage 11: the optional editor mirrors the canonical textarea.
+      if(!body.hidden)body.focus();
+      body.dispatchEvent(new Event("lean-exercise:replace"));
     }
     $("[data-lex-reset]").addEventListener("click",()=>replace(c.starter));
     if(solution&&c.solution!==null)solution.addEventListener("click",()=>replace(c.solution));

@@ -1,0 +1,15 @@
+/* Only exercise editors. Does not change LaTeX CodeMirror or theorem boxes. */
+.lean-exercise .lex-cm-shell{min-width:0;margin:.4rem 0 .6rem}
+.lean-exercise .lex-cm-host{min-width:0;max-width:100%}
+.lean-exercise .lex-cm-toolbar{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0}
+.lean-exercise .lex-cm-symbol{display:inline-flex;align-items:center;justify-content:center;min-width:2.1rem;min-height:2rem;padding:.15rem .42rem;border:1px solid var(--lex-border,#383d48);background:var(--lex-btn,#232832);color:var(--lex-text,#e8ebee);border-radius:5px;font:normal 1.03rem/1.2 ui-monospace,monospace;cursor:pointer}
+.lean-exercise .lex-cm-symbol:hover{border-color:var(--lex-blue,#96c5ff)}
+.lean-exercise .lex-cm-help{margin:.45rem 0;font-size:.79rem;line-height:1.5;color:var(--lex-muted,#a7b0be)}
+.lean-exercise .lex-cm-more{margin:.35rem 0 .7rem;background:transparent}
+.lean-exercise .lex-cm-symbol-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.4rem;margin:.6rem 0}
+.lean-exercise .lex-cm-symbol-item{display:flex;align-items:center;gap:.35rem;min-width:0}
+.lean-exercise .lex-cm-symbol-item code{font-size:.76rem;white-space:nowrap;background:transparent;color:var(--lex-muted,#a7b0be);padding:0}
+.lean-exercise .cm-editor{box-sizing:border-box;max-width:100%;text-align:left}
+.lean-exercise .cm-editor .cm-line{overflow-wrap:anywhere}
+.lean-exercise .cm-editor .cm-tooltip{max-width:95vw}
+@media(max-width:560px){.lean-exercise .lex-cm-toolbar .lex-cm-symbol{min-height:2.4rem;min-width:2.4rem}}
