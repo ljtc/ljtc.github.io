@@ -1,0 +1,116 @@
+# Complemento del mapa. NO sustituye routes.yml ni results.yml.
+# Las flechas son propuestas didácticas, no dependencias demostradas por Lean.
+schema: 1
+topic_titles:
+  as-prop: Lógica de proposiciones
+  as-operaciones-conjuntos: Operaciones básicas con conjuntos
+annotations:
+  contencion:
+    kind: Definición
+  union:
+    kind: Definición
+    results: [def-un]
+  inclusion-union:
+    kind: Propiedad
+    results: [der_cont_un]
+  interseccion:
+    kind: Definición
+    results: [mem_inter, in_cont_der]
+  conjunto-vacio:
+    kind: Teorema
+  union-universal:
+    kind: Teorema
+  interseccion-universal:
+    kind: Teorema
+concepts:
+  logica-proposiciones:
+    title: Proposiciones y demostraciones
+    topic: as-prop
+    kind: Concepto
+    study: "Distingue una proposición p : Prop de una demostración h : p."
+    requires: []
+  logica-conjuncion:
+    title: Conjunción (∧)
+    topic: as-prop
+    kind: Concepto
+    study: Construye una conjunción y extrae cada una de sus componentes.
+    requires: [logica-proposiciones]
+  logica-disyuncion:
+    title: Disyunción (∨)
+    topic: as-prop
+    kind: Concepto
+    study: Introduce una disyunción y distingue sus casos.
+    requires: [logica-proposiciones]
+  logica-equivalencia:
+    title: Equivalencia lógica (↔)
+    topic: as-prop
+    kind: Concepto
+    study: Demuestra ambas direcciones de una equivalencia.
+    requires: [logica-proposiciones]
+  logica-conmutatividad:
+    title: Conmutatividad de ∧ y ∨
+    topic: as-prop
+    kind: Teorema
+    study: Intercambia las componentes de una conjunción o los casos de una disyunción.
+    requires: [logica-conjuncion, logica-disyuncion, logica-equivalencia]
+    results: [y_conm, o_conm]
+  logica-asociatividad:
+    title: Asociatividad de ∧ y ∨
+    topic: as-prop
+    kind: Teorema
+    study: Reagrupa tres proposiciones utilizando introducción y eliminación.
+    requires: [logica-conjuncion, logica-disyuncion, logica-equivalencia]
+    results: [y_asoc, o_asoc]
+  logica-distributividad:
+    title: Distributividad de ∧ y ∨
+    topic: as-prop
+    kind: Teorema
+    study: Analiza las dos equivalencias distributivas mediante casos.
+    requires: [logica-conjuncion, logica-disyuncion, logica-equivalencia]
+    results: [y_dist_o, o_dist_y]
+  logica-idempotencia:
+    title: Idempotencia de ∧ y ∨
+    topic: as-prop
+    kind: Teorema
+    study: Identifica cuándo repetir una misma proposición no cambia su contenido lógico.
+    requires: [logica-conjuncion, logica-disyuncion, logica-equivalencia]
+    results: [y_idem, o_idem]
+  logica-absorcion:
+    title: Absorción de ∧ y ∨
+    topic: as-prop
+    kind: Teorema
+    study: Simplifica expresiones que combinan una proposición con una conjunción o disyunción.
+    requires: [logica-conjuncion, logica-disyuncion, logica-equivalencia]
+    results: [y_abs_o, o_abs_y]
+  conjunto-total:
+    title: Contención en el conjunto total
+    topic: as-operaciones-conjuntos
+    kind: Teorema
+    study: Demuestra que todo conjunto está contenido en el universo.
+    requires: [contencion]
+    results: [sub_total]
+  complemento:
+    title: Pertenencia al complemento
+    topic: as-operaciones-conjuntos
+    kind: Definición
+    study: Relaciona la pertenencia al complemento con la negación de una pertenencia.
+    requires: [pertenencia]
+    results: [mem_compl]
+  union-conmutativa:
+    title: Conmutatividad de la unión
+    topic: as-operaciones-conjuntos
+    kind: Teorema
+    study: Compara las pertenencias a las dos uniones.
+    requires: [union]
+    results: [union_conm]
+# Relaciones conceptuales NO dirigidas: no alteran las rutas.
+connections:
+  - from: logica-disyuncion
+    to: union
+    label: La pertenencia a una unión se expresa con una disyunción.
+  - from: logica-conjuncion
+    to: interseccion
+    label: La pertenencia a una intersección se expresa con una conjunción.
+  - from: logica-conmutatividad
+    to: union-conmutativa
+    label: La conmutatividad de la disyunción explica la de la unión.

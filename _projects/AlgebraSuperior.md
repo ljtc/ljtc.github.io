@@ -51,6 +51,8 @@ modules:
   Explorar dependencias de Lean
 </a>
 
+[Mapa conceptual de Álgebra Superior]({{ '/mapa-lean/' | relative_url }})
+
 ## Descripción
 
 Este proyecto consiste en dar un resumen sobre los temas de los cursos de

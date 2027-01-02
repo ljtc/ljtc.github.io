@@ -1,0 +1,73 @@
+<section class="lcmap" data-lcmap data-routes="{{ site.data.lean.routes | jsonify | escape }}" data-config="{{ site.data.lean.concept_map | jsonify | escape }}"
+  data-doc-url="{{ '/formalizacion/' | relative_url }}" data-graph-url="{{ '/dependencias/' | relative_url }}"
+  data-routes-url="{{ '/rutas-lean/' | relative_url }}" data-catalog-url="{{ '/ejercicios-lean/' | relative_url }}" markdown="0">
+  <link rel="stylesheet" href="{{ '/assets/css/lean-concept-map.css' | relative_url }}">
+  <h1>Mapa conceptual de Álgebra Superior</h1>
+  <p>Explora cómo se relacionan los conceptos del curso, sus notas, formalizaciones y ejercicios.</p>
+  <nav class="lcmap-nav" aria-label="Recursos del curso">
+    <a href="{{ '/rutas-lean/' | relative_url }}">Rutas de aprendizaje</a>
+    <a href="{{ '/formalizaciones/' | relative_url }}">Índice de formalizaciones</a>
+    <a href="{{ '/dependencias/' | relative_url }}">Dependencias en Lean</a>
+    <a href="{{ '/ejercicios-lean/' | relative_url }}">Ejercicios</a>
+  </nav>
+  <template data-lcmap-results>
+    {% for cm_topic in site.data.lean.results %}
+      {% for cm_pair in cm_topic[1] %}
+        {% assign cm_r = cm_pair[1] %}
+        <span data-topic="{{ cm_topic[0] | escape }}" data-id="{{ cm_pair[0] | escape }}"
+          data-name="{{ cm_r.verification.resolved_declaration | default: cm_r.declaration | escape }}"
+          data-kind="{{ cm_r.kind | escape }}" data-status="{{ cm_r.verification.status | escape }}"
+          data-commit="{{ cm_r.verification.commit | escape }}"></span>
+      {% endfor %}
+    {% endfor %}
+  </template>
+  <template data-lcmap-exercises>
+    {% for cm_topic in site.data.lean.exercises %}
+      {% for cm_pair in cm_topic[1] %}
+        <span data-topic="{{ cm_topic[0] | escape }}" data-id="{{ cm_pair[0] | escape }}"
+          data-title="{{ cm_pair[1].title | default: cm_pair[0] | escape }}"></span>
+      {% endfor %}
+    {% endfor %}
+  </template>
+  <template data-lcmap-posts>
+    {% for cm_post in site.posts %}
+      {% if cm_post.topic_id %}
+        <span data-topic="{{ cm_post.topic_id | escape }}" data-url="{{ cm_post.url | relative_url | escape }}" data-title="{{ cm_post.title | escape }}"></span>
+      {% endif %}
+    {% endfor %}
+  </template>
+  <template data-lcmap-goals>
+    {% for cm_plan in site.data.lean.plans %}
+      {% for cm_topic in cm_plan[1].topics %}
+        {% for cm_goal in cm_topic[1].goals %}
+          <span data-topic="{{ cm_topic[0] | escape }}" data-topic-title="{{ cm_topic[1].title | escape }}" data-id="{{ cm_goal.id | escape }}" data-title="{{ cm_goal.label | default: cm_goal.id | escape }}"></span>
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+  </template>
+  <p data-lcmap-message role="status">Cargando mapa…</p>
+  <noscript><p>Activa JavaScript para consultar el mapa. Puedes abrir las notas y el índice desde los enlaces anteriores.</p></noscript>
+  <div data-lcmap-app hidden>
+    <div class="lcmap-controls">
+      <label>Tema <select data-lcmap-topic><option value="">Todos los temas</option></select></label>
+      <label>Buscar concepto o resultado <input type="search" data-lcmap-search placeholder="Ej. conjunción, unión, y_conm"></label>
+      <label>Vista <select data-lcmap-view><option value="graph">Mapa</option><option value="list">Lista</option></select></label>
+      <button type="button" data-lcmap-clear>Limpiar</button>
+    </div>
+    <p class="lcmap-legend"><span><i></i> Prerrequisito didáctico (previo → posterior)</span><span><i class="lcmap-dashed"></i> Relación conceptual</span></p>
+    <p class="lcmap-muted">Las conexiones son orientativas. No son las referencias técnicas de Lean. Selecciona un concepto para consultar sus recursos. Puedes desplazar el mapa horizontalmente.</p>
+    <p data-lcmap-summary class="lcmap-muted" role="status"></p>
+    <p data-lcmap-warning class="lcmap-warn" role="status" hidden></p>
+    <div class="lcmap-workspace">
+      <div class="lcmap-scroll" data-lcmap-canvas tabindex="0" aria-label="Mapa conceptual desplazable"></div>
+      <section class="lcmap-detail" data-lcmap-detail aria-label="Detalle del concepto"></section>
+    </div>
+    <p data-lcmap-progress class="lcmap-muted"></p>
+    <details class="lcmap-unlinked">
+      <summary data-lcmap-unlinked-title>Recursos sin concepto asignado</summary>
+      <p>Los resultados y ejercicios que aún no tienen un vínculo explícito aparecen aquí. No se inventan relaciones automáticamente.</p>
+      <div data-lcmap-unlinked></div>
+    </details>
+  </div>
+  <script src="{{ '/assets/js/lean-concept-map.js' | relative_url }}" defer></script>
+</section>
