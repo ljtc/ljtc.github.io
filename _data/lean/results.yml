@@ -4,17 +4,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check mem_setOf'
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L56-L58
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L56-L58
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: Set.mem_setOf
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_setOf
       type_refs:
       - Iff
@@ -26,7 +26,7 @@ as-operaciones-conjuntos:
       - Set.mem_ofPred
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_setOf
       signature: 'Set.mem_setOf.{u} {α : Type u} {a : α} {p : α → Prop} : a ∈ {x | p x} ↔ p a'
   def-cont:
@@ -34,17 +34,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check subset_def'
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L60-L62
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L60-L62
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: Set.subset_def
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.subset_def
       type_refs:
       - Eq
@@ -60,7 +60,7 @@ as-operaciones-conjuntos:
       - rfl
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.subset_def
       signature: 'Set.subset_def.{u} {α : Type u} {s t : Set α} : (s ⊆ t) = ∀ x ∈ s, x ∈ t'
   def-un:
@@ -68,17 +68,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check union_def'
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L64-L66
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L64-L66
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: Set.union_def
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.union_def
       type_refs:
       - Eq
@@ -96,7 +96,7 @@ as-operaciones-conjuntos:
       - rfl
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.union_def
       signature: 'Set.union_def.{u} {α : Type u} {s₁ s₂ : Set α} : s₁ ∪ s₂ = {a | a ∈ s₁ ∨ a ∈ s₂}'
   mem_inter:
@@ -104,17 +104,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check mem_inter_iff'
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L68-L70
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L68-L70
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: Set.mem_inter_iff
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_inter_iff
       type_refs:
       - And
@@ -133,7 +133,7 @@ as-operaciones-conjuntos:
       - Set.instMin
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_inter_iff
       signature: 'Set.mem_inter_iff.{u} {α : Type u} (x : α) (a b : Set α) : x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b'
   mem_union:
@@ -141,17 +141,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check mem_union'
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L72-L74
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L72-L74
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: Set.mem_union
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_union
       type_refs:
       - Iff
@@ -170,7 +170,7 @@ as-operaciones-conjuntos:
       - Set.instMembership
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_union
       signature: 'Set.mem_union.{u} {α : Type u} (x : α) (a b : Set α) : x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b'
   mem_compl:
@@ -178,17 +178,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: mathlib
     code: '#check mem_compl_iff'
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L76-L78
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L76-L78
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: Set.mem_compl_iff
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_compl_iff
       type_refs:
       - Compl.compl
@@ -207,7 +207,7 @@ as-operaciones-conjuntos:
       - Set.instMembership
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: Set.mem_compl_iff
       signature: 'Set.mem_compl_iff.{u} {α : Type u} (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s'
   izq_cont_un:
@@ -215,10 +215,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem izq_cont_un : A ⊆ A ∪ B := by\n  intro x xA\n  rw [mem_union]\n  left\n  assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L86-L92
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L86-L92
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.izq_cont_un
@@ -226,7 +226,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.izq_cont_un
       type_refs:
       - LE.le
@@ -250,7 +250,7 @@ as-operaciones-conjuntos:
       - propext
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.izq_cont_un
       signature: 'MyCon.izq_cont_un.{u_1} (α : Type u_1) (A B : Set α) : A ⊆ A ∪ B'
   der_cont_un:
@@ -258,10 +258,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem der_cont_un : B ⊆ A ∪ B := by\n  intro x xB\n  rw [mem_union]\n  right\n  assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L94-L100
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L94-L100
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.der_cont_un
@@ -269,7 +269,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.der_cont_un
       type_refs:
       - LE.le
@@ -293,7 +293,7 @@ as-operaciones-conjuntos:
       - propext
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.der_cont_un
       signature: 'MyCon.der_cont_un.{u_1} (α : Type u_1) (A B : Set α) : B ⊆ A ∪ B'
   un_cont:
@@ -301,10 +301,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem un_cont (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C := by\n  intro x h\n  rw [mem_union] at h\n  rcases h with (ha | hb)\n  · apply hA\n    assumption\n  · apply hB\n    assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L102-L111
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L102-L111
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.un_cont
@@ -312,7 +312,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.un_cont
       type_refs:
       - LE.le
@@ -336,7 +336,7 @@ as-operaciones-conjuntos:
       - propext
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.un_cont
       signature: 'MyCon.un_cont.{u_1} (α : Type u_1) (A B C : Set α) (hA : A ⊆ C) (hB : B ⊆ C) : A ∪ B ⊆ C'
   in_cont_izq:
@@ -344,10 +344,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem in_cont_izq : A ∩ B ⊆ A := by\n  intro x h\n  rw [mem_inter_iff] at h\n  rcases h with ⟨xa, _⟩\n  assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L115-L121
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L115-L121
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.in_cont_izq
@@ -355,7 +355,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.in_cont_izq
       type_refs:
       - LE.le
@@ -377,7 +377,7 @@ as-operaciones-conjuntos:
       - propext
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.in_cont_izq
       signature: 'MyCon.in_cont_izq.{u_1} (α : Type u_1) (A B : Set α) : A ∩ B ⊆ A'
   in_cont_der:
@@ -385,10 +385,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem in_cont_der : A ∩ B ⊆ B := by\n  intro x h\n  rw [mem_inter_iff] at h\n  rcases h with ⟨_, xb⟩\n  assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L123-L129
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L123-L129
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.in_cont_der
@@ -396,7 +396,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.in_cont_der
       type_refs:
       - LE.le
@@ -418,7 +418,7 @@ as-operaciones-conjuntos:
       - propext
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.in_cont_der
       signature: 'MyCon.in_cont_der.{u_1} (α : Type u_1) (A B : Set α) : A ∩ B ⊆ B'
   cont_in:
@@ -426,10 +426,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem cont_in (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B := by\n  intro x xc\n  rw [mem_inter_iff]\n  constructor\n  · apply hA\n    assumption\n  · apply hB\n    assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L131-L140
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L131-L140
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.cont_in
@@ -437,7 +437,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.cont_in
       type_refs:
       - LE.le
@@ -463,7 +463,7 @@ as-operaciones-conjuntos:
       - propext
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.cont_in
       signature: 'MyCon.cont_in.{u_1} (α : Type u_1) (A B C : Set α) (hA : C ⊆ A) (hB : C ⊆ B) : C ⊆ A ∩ B'
   vacio_sub:
@@ -471,17 +471,17 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem vacio_sub : ∅ ⊆ A := by\n  intro x xe\n  contradiction"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L145-L149
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L145-L149
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.vacio_sub
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.vacio_sub
       type_refs:
       - EmptyCollection.emptyCollection
@@ -500,7 +500,7 @@ as-operaciones-conjuntos:
       - Set.instMembership
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.vacio_sub
       signature: 'MyCon.vacio_sub.{u_1} (α : Type u_1) (A : Set α) : ∅ ⊆ A'
   sub_total:
@@ -508,10 +508,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem sub_total : A ⊆ ⊤ := by\n  intro x xA\n  trivial"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L151-L155
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L151-L155
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.sub_total
@@ -521,7 +521,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.sub_total
       type_refs:
       - BooleanAlgebra.toTop
@@ -537,7 +537,7 @@ as-operaciones-conjuntos:
       - True.intro
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.sub_total
       signature: 'MyCon.sub_total.{u_1} (α : Type u_1) (A : Set α) : A ⊆ ⊤'
   union_conm:
@@ -545,10 +545,10 @@ as-operaciones-conjuntos:
     file: AS1Lean/Conjuntos/Basic.lean
     kind: own
     code: "theorem union_conm : A ∪ B = B ∪ A := by\n  ext x\n  calc x ∈ A ∪ B\n   _ ↔ x ∈ A ∨ x ∈ B := by rw [mem_union]\n   _ ↔ x ∈ B ∨ x ∈ A := by rw [o_conm]\n   _ ↔ x ∈ B ∪ A := by rw [mem_union]"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Conjuntos/Basic.lean#L158-L165
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Conjuntos/Basic.lean#L158-L165
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyCon.union_conm
@@ -557,7 +557,7 @@ as-operaciones-conjuntos:
       - propext
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.union_conm
       type_refs:
       - Eq
@@ -587,7 +587,7 @@ as-operaciones-conjuntos:
       - rfl
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyCon.union_conm
       signature: 'MyCon.union_conm.{u_1} (α : Type u_1) (A B : Set α) : A ∪ B = B ∪ A'
 as-prop:
@@ -596,17 +596,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem y_conm : p ∧ q ↔ q ∧ p := by\n  constructor\n  · intro ⟨hp, hq⟩\n    exact ⟨hq, hp⟩\n  · intro ⟨hq, hp⟩\n    exact ⟨hp, hq⟩"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L50-L57
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L50-L57
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.y_conm
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_conm
       type_refs:
       - And
@@ -619,7 +619,7 @@ as-prop:
       - MyProp.y_conm.match_1_3
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_conm
       signature: 'MyProp.y_conm (p q : Prop) : p ∧ q ↔ q ∧ p'
   o_conm:
@@ -627,17 +627,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem o_conm : p ∨ q ↔ q ∨ p := by\n  constructor\n  · rintro (hp | hq)\n    · right; assumption\n    · left; assumption\n  · rintro (hq | hp)\n    · right; assumption\n    · left; assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L59-L68
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L59-L68
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.o_conm
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_conm
       type_refs:
       - Iff
@@ -650,7 +650,7 @@ as-prop:
       - Or.inr
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_conm
       signature: 'MyProp.o_conm (p q : Prop) : p ∨ q ↔ q ∨ p'
   y_asoc:
@@ -658,17 +658,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem y_asoc : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) := by\n  constructor\n  · intro ⟨⟨hp, hq⟩, hr⟩\n    exact ⟨hp, ⟨hq, hr⟩⟩\n  · intro ⟨hp, ⟨hq, hr⟩⟩\n    exact ⟨⟨hp, hq⟩, hr⟩"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L71-L78
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L71-L78
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.y_asoc
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_asoc
       type_refs:
       - And
@@ -681,7 +681,7 @@ as-prop:
       - MyProp.y_asoc.match_1_3
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_asoc
       signature: 'MyProp.y_asoc (p q r : Prop) : (p ∧ q) ∧ r ↔ p ∧ q ∧ r'
   o_asoc:
@@ -689,17 +689,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem o_asoc : (p ∨ q) ∨ r ↔ p ∨ (q ∨ r) := by\n  constructor\n  · rintro ((hp | hq) | hr)\n    · left; assumption\n    · right; left; assumption\n    · right; right; assumption\n  · rintro (hp | (hq | hr))\n    · left; left; assumption\n    · left; right; assumption\n    · right; assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L80-L91
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L80-L91
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.o_asoc
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_asoc
       type_refs:
       - Iff
@@ -712,7 +712,7 @@ as-prop:
       - Or.inr
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_asoc
       signature: 'MyProp.o_asoc (p q r : Prop) : (p ∨ q) ∨ r ↔ p ∨ q ∨ r'
   y_dist_o:
@@ -720,17 +720,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem y_dist_o : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by\n  constructor\n  · rintro ⟨hp, (hq | hr)⟩\n    · left; exact ⟨hp, hq⟩\n    · right; exact ⟨hp, hr⟩\n  · rintro (⟨hp, hq⟩ | ⟨hp, hr⟩)\n    · constructor\n      · assumption\n      · left; assumption\n    · constructor\n      · assumption\n      · right; assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L94-L107
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L94-L107
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.y_dist_o
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_dist_o
       type_refs:
       - And
@@ -747,7 +747,7 @@ as-prop:
       - Or.inr
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_dist_o
       signature: 'MyProp.y_dist_o (p q r : Prop) : p ∧ (q ∨ r) ↔ p ∧ q ∨ p ∧ r'
   o_dist_y:
@@ -755,17 +755,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem o_dist_y : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := by\n  constructor\n  · rintro (hp | ⟨hq, hr⟩)\n    · constructor\n      · left; assumption\n      · left; assumption\n    · constructor\n      · right; assumption\n      · right;  assumption\n  · rintro ⟨(hp | hq), (_ | hr)⟩\n    · left; assumption\n    · left; assumption\n    · left; assumption\n    · right; exact ⟨hq, hr⟩"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L109-L124
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L109-L124
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.o_dist_y
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_dist_y
       type_refs:
       - And
@@ -782,7 +782,7 @@ as-prop:
       - Or.inr
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_dist_y
       signature: 'MyProp.o_dist_y (p q r : Prop) : p ∨ q ∧ r ↔ (p ∨ q) ∧ (p ∨ r)'
   y_idem:
@@ -790,17 +790,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem y_idem : p ∧ p ↔ p := by\n  constructor\n  · intro ⟨hp, _⟩\n    assumption\n  · intro hp\n    exact ⟨hp, hp⟩"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L127-L134
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L127-L134
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.y_idem
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_idem
       type_refs:
       - And
@@ -812,7 +812,7 @@ as-prop:
       - MyProp.y_idem.match_1_1
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_idem
       signature: 'MyProp.y_idem (p : Prop) : p ∧ p ↔ p'
   o_idem:
@@ -820,17 +820,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem o_idem : p ∨ p ↔ p := by\n  constructor\n  · rintro (hp | hp)\n    assumption'\n  · intro hp\n    left; assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L136-L143
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L136-L143
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.o_idem
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_idem
       type_refs:
       - Iff
@@ -842,7 +842,7 @@ as-prop:
       - Or.inl
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_idem
       signature: 'MyProp.o_idem (p : Prop) : p ∨ p ↔ p'
   y_abs_o:
@@ -850,17 +850,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem y_abs_o : p ∧ (q ∨ p) ↔ p := by\n  constructor\n  · intro ⟨hp, _⟩\n    assumption\n  · intro hp\n    constructor\n    · assumption\n    · right; assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L146-L155
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L146-L155
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.y_abs_o
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_abs_o
       type_refs:
       - And
@@ -875,7 +875,7 @@ as-prop:
       - Or.inr
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.y_abs_o
       signature: 'MyProp.y_abs_o (p q : Prop) : p ∧ (q ∨ p) ↔ p'
   o_abs_y:
@@ -883,17 +883,17 @@ as-prop:
     file: AS1Lean/Logica/prop.lean
     kind: own
     code: "theorem o_abs_y : p ∨ (q ∧ p) ↔ p := by\n  constructor\n  · rintro (hp | ⟨hq, hp⟩)\n    assumption'\n  · intro hp\n    left; assumption"
-    source_url: https://github.com/ljtc/AS1Lean/blob/25e1db3c3e6ae7287eea352e65d4a8abe6398e31/AS1Lean/Logica/prop.lean#L157-L164
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L157-L164
     verification:
       status: verified
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       toolchain: leanprover/lean4:v4.38.0-rc2
       lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
       resolved_declaration: MyProp.o_abs_y
       axioms: []
     dependencies:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_abs_y
       type_refs:
       - And
@@ -908,6 +908,493 @@ as-prop:
       - Or.inl
     documentation:
       schema: 1
-      commit: 25e1db3c3e6ae7287eea352e65d4a8abe6398e31
+      commit: 604bea6836528a11aa640b368b54c98150065387
       declaration: MyProp.o_abs_y
       signature: 'MyProp.o_abs_y (p q : Prop) : p ∨ q ∧ p ↔ p'
+  no_y:
+    declaration: no_y
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem no_y : ¬(p ∧ q) ↔ (¬p ∨ ¬q) := by\n  constructor\n  · intro h\n    by_cases hp : p --lógica clásica\n    · by_cases hq : q --lógica clásica\n      · left\n        intro _\n        apply h\n        exact ⟨hp, hq⟩\n      · right; assumption\n    · left; assumption\n  · rintro (hnp | hnq) ⟨hp, hq⟩\n    · apply hnp\n      assumption\n    · apply hnq\n      assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L182-L199
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.no_y
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_y
+      type_refs:
+      - And
+      - Iff
+      - Not
+      - Or
+      body_refs:
+      - And
+      - And.casesOn
+      - And.intro
+      - Classical.propDecidable
+      - 'False'
+      - Iff.intro
+      - Not
+      - Or
+      - Or.casesOn
+      - Or.inl
+      - Or.inr
+      - dite
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_y
+      signature: 'MyProp.no_y (p q : Prop) : ¬(p ∧ q) ↔ ¬p ∨ ¬q'
+  no_imp:
+    declaration: no_imp
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem no_imp : ¬(p → q) ↔ (p ∧ ¬q) := by\n  rw [imp_eq, no_o, no_no]"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L243-L246
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.no_imp
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_imp
+      type_refs:
+      - And
+      - Iff
+      - Not
+      body_refs:
+      - And
+      - Eq
+      - Eq.mpr
+      - Iff
+      - Iff.rfl
+      - MyProp.imp_eq
+      - MyProp.no_no
+      - MyProp.no_o
+      - Not
+      - Or
+      - congrArg
+      - id
+      - propext
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_imp
+      signature: 'MyProp.no_imp (p q : Prop) : ¬(p → q) ↔ p ∧ ¬q'
+as_prop:
+  ter_ex:
+    declaration: ter_ex
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem ter_ex : p ∨ ¬p ↔ ⊤ := by\n  constructor\n  · rintro (hp | hnp)\n    · trivial\n    · trivial\n  · intro h\n    by_cases h : p --esto es lógica clásica\n    · left; assumption\n    · right; assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L168-L178
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.ter_ex
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.ter_ex
+      type_refs:
+      - BooleanAlgebra.toTop
+      - Iff
+      - Not
+      - Or
+      - Prop.instBooleanAlgebra
+      - Top.top
+      body_refs:
+      - BooleanAlgebra.toTop
+      - Classical.propDecidable
+      - Iff.intro
+      - Not
+      - Or
+      - Or.casesOn
+      - Or.inl
+      - Or.inr
+      - Prop.instBooleanAlgebra
+      - Top.top
+      - True.intro
+      - dite
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.ter_ex
+      signature: 'MyProp.ter_ex (p : Prop) : p ∨ ¬p ↔ ⊤'
+  np_no:
+    declaration: no_no
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem no_no : ¬¬p ↔ p := by\n  constructor\n  · intro h\n    by_cases hp : p\n    · assumption\n    · contradiction\n  · intro hp h\n    contradiction"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L203-L212
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.no_no
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_no
+      type_refs:
+      - Iff
+      - Not
+      body_refs:
+      - Classical.propDecidable
+      - 'False'
+      - False.elim
+      - Iff.intro
+      - Not
+      - dite
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_no
+      signature: 'MyProp.no_no (p : Prop) : ¬¬p ↔ p'
+  no_o:
+    declaration: no_o
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem no_o : ¬(p ∨ q) ↔ (¬p ∧ ¬q) := by\n  constructor\n  · intro h\n    constructor\n    · intro hp\n      apply h\n      left; assumption\n    · intro hq\n      apply h\n      right; assumption\n  · rintro ⟨hnp, hnq⟩ (hp | hq)\n    · contradiction\n    · contradiction"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L214-L228
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.no_o
+      axioms: []
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_o
+      type_refs:
+      - And
+      - Iff
+      - Not
+      - Or
+      body_refs:
+      - And
+      - And.casesOn
+      - And.intro
+      - 'False'
+      - False.elim
+      - Iff.intro
+      - Not
+      - Or
+      - Or.casesOn
+      - Or.inl
+      - Or.inr
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.no_o
+      signature: 'MyProp.no_o (p q : Prop) : ¬(p ∨ q) ↔ ¬p ∧ ¬q'
+  imp_eq:
+    declaration: imp_eq
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem imp_eq : (p → q) ↔ (¬p ∨ q) := by\n  constructor\n  · intro h\n    by_cases hp : p --lógica clásica\n    · specialize h hp\n      right; assumption\n    · left; assumption\n  · rintro (hnp | hq) hp\n    · contradiction\n    · assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L230-L241
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.imp_eq
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.imp_eq
+      type_refs:
+      - Iff
+      - Not
+      - Or
+      body_refs:
+      - Classical.propDecidable
+      - False.elim
+      - Iff.intro
+      - Not
+      - Or
+      - Or.casesOn
+      - Or.inl
+      - Or.inr
+      - dite
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.imp_eq
+      signature: 'MyProp.imp_eq (p q : Prop) : p → q ↔ ¬p ∨ q'
+  contra:
+    declaration: contra
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem contra : ((¬p → q) ∧ (¬p → ¬q)) → p := by\n  intro ⟨h, h'⟩\n  by_contra\n  specialize h this\n  specialize h' this\n  contradiction"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L253-L260
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.contra
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.contra
+      type_refs:
+      - And
+      - Not
+      body_refs:
+      - And
+      - Classical.byContradiction
+      - 'False'
+      - False.elim
+      - MyProp.contra.match_1_1
+      - Not
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.contra
+      signature: 'MyProp.contra (p q : Prop) : (¬p → q) ∧ (¬p → ¬q) → p'
+  contrapuesta:
+    declaration: contrapuesta
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem contrapuesta : (p → q) ↔ (¬q → ¬p) := by\n  constructor\n  · intro h hnq hp\n    specialize h hp\n    contradiction\n  · intro h hp\n    by_cases hq : q --lógica clásica\n    · assumption\n    · specialize h hq\n      contradiction"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L264-L275
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.contrapuesta
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.contrapuesta
+      type_refs:
+      - Iff
+      - Not
+      body_refs:
+      - Classical.propDecidable
+      - 'False'
+      - False.elim
+      - Iff.intro
+      - Not
+      - dite
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.contrapuesta
+      signature: 'MyProp.contrapuesta (p q : Prop) : p → q ↔ ¬q → ¬p'
+  dem_imp:
+    declaration: dem_imp
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem dem_imp : (p → (q → r)) ↔ ((p ∧ q) → r) := by\n  constructor\n  · intro h ⟨hp, hq⟩\n    specialize h hp\n    specialize h hq\n    assumption\n  · intro h hp hq\n    apply h\n    exact ⟨hp, hq⟩"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L279-L289
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.dem_imp
+      axioms: []
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_imp
+      type_refs:
+      - And
+      - Iff
+      body_refs:
+      - And
+      - And.intro
+      - Iff.intro
+      - MyProp.dem_imp.match_1_1
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_imp
+      signature: 'MyProp.dem_imp (p q r : Prop) : p → q → r ↔ p ∧ q → r'
+  Not:
+    declaration: Not
+    file: AS1Lean/Logica/prop.lean
+    kind: mathlib
+    code: '#check Not'
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L293-L295
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: Not
+      axioms: []
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: Not
+      type_refs: []
+      body_refs:
+      - 'False'
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: Not
+      signature: 'Not (a : Prop) : Prop'
+  dem_y:
+    declaration: dem_y
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem dem_y : (p → (q ∧ r)) ↔ ((p → q) ∧ (p → r)) := by\n  constructor\n  · intro h\n    constructor\n    · intro hp\n      specialize h hp\n      exact h.1\n    · intro hp\n      specialize h hp\n      exact h.2\n  · intro ⟨h, h'⟩ hp\n    specialize h hp\n    specialize h' hp\n    exact ⟨h, h'⟩"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L299-L314
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.dem_y
+      axioms: []
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_y
+      type_refs:
+      - And
+      - Iff
+      body_refs:
+      - And
+      - And.intro
+      - And.left
+      - And.right
+      - Iff.intro
+      - MyProp.dem_y.match_1_1
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_y
+      signature: 'MyProp.dem_y (p q r : Prop) : p → q ∧ r ↔ (p → q) ∧ (p → r)'
+  dem_o:
+    declaration: dem_o
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem dem_o : (p → (q ∨ r)) ↔ ((p ∧ ¬q) → r) := by\n  constructor\n  · intro h ⟨hp, hnq⟩\n    specialize h hp\n    by_contra hnr --lógica clásica\n    have : ¬(q ∨ r) := by\n      rw [no_o]\n      exact ⟨hnq, hnr⟩\n    contradiction\n  · intro h hp\n    by_cases hq : q\n    · left; assumption\n    · right\n      apply h\n      exact ⟨hp, hq⟩"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L318-L334
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.dem_o
+      axioms:
+      - Classical.choice
+      - Quot.sound
+      - propext
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_o
+      type_refs:
+      - And
+      - Iff
+      - Not
+      - Or
+      body_refs:
+      - And
+      - And.intro
+      - Classical.byContradiction
+      - Classical.propDecidable
+      - Eq
+      - Eq.mpr
+      - 'False'
+      - False.elim
+      - Iff.intro
+      - MyProp.dem_o.match_1_1
+      - MyProp.no_o
+      - Not
+      - Or
+      - Or.inl
+      - Or.inr
+      - congrArg
+      - dite
+      - id
+      - propext
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_o
+      signature: 'MyProp.dem_o (p q r : Prop) : p → q ∨ r ↔ p ∧ ¬q → r'
+  dem_casos:
+    declaration: dem_casos
+    file: AS1Lean/Logica/prop.lean
+    kind: own
+    code: "theorem dem_casos : ((p ∨ q) → r) ↔ ((p → r) ∧ (q → r)) := by\n  constructor\n  · intro h\n    constructor\n    · intro hp\n      apply h\n      left; assumption\n    · intro hq\n      apply h\n      right; assumption\n  · rintro ⟨h, h'⟩ (hp | hq)\n    · apply h\n      assumption\n    · apply h'\n      assumption"
+    source_url: https://github.com/ljtc/AS1Lean/blob/604bea6836528a11aa640b368b54c98150065387/AS1Lean/Logica/prop.lean#L338-L354
+    verification:
+      status: verified
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      toolchain: leanprover/lean4:v4.38.0-rc2
+      lean_version: Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+      resolved_declaration: MyProp.dem_casos
+      axioms: []
+    dependencies:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_casos
+      type_refs:
+      - And
+      - Iff
+      - Or
+      body_refs:
+      - And
+      - And.casesOn
+      - And.intro
+      - Iff.intro
+      - Or
+      - Or.casesOn
+      - Or.inl
+      - Or.inr
+    documentation:
+      schema: 1
+      commit: 604bea6836528a11aa640b368b54c98150065387
+      declaration: MyProp.dem_casos
+      signature: 'MyProp.dem_casos (p q r : Prop) : p ∨ q → r ↔ (p → r) ∧ (q → r)'
